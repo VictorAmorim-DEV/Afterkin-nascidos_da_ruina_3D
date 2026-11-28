@@ -9,19 +9,20 @@ Os marcos se chamam M3D-xx. Cada marco termina com algo jogável ou medível e u
 - Guardar as 4 imagens de referência em `docs/referencias/` (o Victor envia de novo).
 - Sugerido no 2D, só com o ok do Victor: a tag `v2d-final` no commit `99125e4`, que é só leitura.
 
-## M3D-01 — Esqueleto 3D  🔄 implementado, aguardando o playtest do Victor
+## M3D-01 — Esqueleto 3D  ✅ aprovado pelo Victor (28/11/2026)
+Playtest: 13/13 critérios da base + todos os complementos aprovados. 94 testes automatizados headless passando.
 Escopo pedido em 28/11/2026: projeto Forward+ sem efeitos pesados, chão de 100 × 100 m com obstáculos, jogador (andar, correr, agachar, gravidade, colisão, aceleração, relativo à câmera), controles remapeáveis, câmera em perspectiva (55°, FOV 32°, giro 45°, zoom, giro em passos de 90°), ponte em metros, sol com sombra, monitor de desempenho (F3) e testes headless.
-Ficaram fora deste pedido (ver `PENDENCIAS.md`): relógio de 6 fases, deitar e pular, benchmark dos três renderers.
+Complementos depois do playtest: pular, deitar, subir degraus/escadas/meios-fios, não levantar sob obstáculo, velocidades configuráveis, novos controles no remapeamento.
+Transferidos para o M3D-02 (decisão do Victor): relógio de 6 fases, ciclo e fases do sol, benchmark dos três renderers.
 
 - Câmera isométrica (rig), cápsula do jogador com `CharacterBody3D` e movimento relativo à câmera.
 - Posturas (correr, agachar, deitar, pular) e controles remapeáveis (copiar `Controles`).
 - Adaptador `Plano` e lista `Jogadores` (por jogador desde o início).
-- Sol e ambiente com o relógio de 6 fases (copiar a lógica de `dia_noite`).
-- Cena de teste em blocos cinza. **Medir fps no PC do Victor.**
-- Rotação da câmera em passos de 45°/90° como opção, para testar.
-- Benchmark comparando Forward+, Mobile e Compatibility (Baixo/Médio), com texturas CC0 do Poly Haven; resultado em `docs/DESEMPENHO.md`.
+- Cena de teste em blocos cinza.
+- Rotação da câmera em passos de 45°/90° como opção, para testar (ficou 90°, teclas `,` e `.`).
 
 ## M3D-02 — Núcleo copiado (sem arte)
+- Vindos do M3D-01: relógio de 6 fases (`core/mundo/relogio.gd`, lógica do `dia_noite`), ciclo e fases do sol (WorldEnvironment por fase) e benchmark Forward+/Mobile/Compatibility (Baixo/Médio) com texturas CC0 → `docs/DESEMPENHO.md`. **Medir fps no PC do Victor.**
 - `PersonagemDados`: vitais, fome, sede, fôlego, cansaço, peso.
 - Itens, inventário e UI da mochila, loot e fabricar.
 - Água, fogueira, cama, doenças e infecção (+ sangue).
@@ -39,6 +40,7 @@ Ficaram fora deste pedido (ver `PENDENCIAS.md`): relógio de 6 fases, deitar e p
 ## M3D-04 — Fatia visual (decide o visual e o orçamento)
 - A rua da Vila com arte final: muro, portões, torres, casas, carros, postes, mato.
 - Um humano e um vampiro animados.
+- Rever a colisão do personagem deitado com o modelo definitivo (pendência do M3D-01).
 - Luz das 6 fases.
 - **Teste de desempenho:** a noite do ataque com 15 vampiros e 7 NPCs, na meta de `PADRAO_TECNICO.md` §5.
 - Presets Baixo, Médio e Alto no menu.

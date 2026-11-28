@@ -27,6 +27,13 @@ var obstaculos: Array = [
 	["Tunel_Parede_A", Vector3(0.3, 1.3, 6), Vector3(16.5, 0.65, 8), Vector3.ZERO, 0],
 	["Tunel_Parede_B", Vector3(0.3, 1.3, 6), Vector3(19.5, 0.65, 8), Vector3.ZERO, 0],
 	["Tunel_Teto", Vector3(3.3, 0.3, 6), Vector3(18, 1.45, 8), Vector3.ZERO, 1],
+	# meio-fio (0,15 m) e degrau alto (0,45 m: não sobe andando, sobe pulando)
+	["Meio_Fio", Vector3(10, 0.15, 0.3), Vector3(0, 0.075, 24), Vector3.ZERO, 1],
+	["Degrau_Alto", Vector3(2, 0.45, 2), Vector3(-8, 0.225, 20), Vector3.ZERO, 1],
+	# fresta de 0,9 m: só passa deitado (deitado 0,7 m; agachado 1,2 m)
+	["Fresta_Parede_A", Vector3(0.3, 0.9, 4), Vector3(-18.5, 0.45, 20), Vector3.ZERO, 0],
+	["Fresta_Parede_B", Vector3(0.3, 0.9, 4), Vector3(-15.5, 0.45, 20), Vector3.ZERO, 0],
+	["Fresta_Teto", Vector3(3.3, 0.3, 4), Vector3(-17, 1.05, 20), Vector3.ZERO, 1],
 	# plataforma alta para a rampa suave
 	["Plataforma", Vector3(6, 2.73, 6), Vector3(-24, 1.365, -18.4), Vector3.ZERO, 1],
 ]
@@ -80,6 +87,11 @@ func _initialize() -> void:
 		_bloco(obst, o[0], o[1], o[2], giro * (PI / 180.0), mats[int(o[4])])
 	for r in rampas:
 		_rampa(obst, r, mats[1])
+	# escada: 5 degraus de 0,18 × 0,30 m subindo para -Z, com patamar de 0,90 m
+	for i in 5:
+		var h: float = 0.18 * float(i + 1)
+		_bloco(obst, "Escada_%d" % (i + 1), Vector3(2, h, 0.3), Vector3(8, h * 0.5, 20.0 - 0.3 * float(i)), Vector3.ZERO, mats[i % 2])
+	_bloco(obst, "Escada_Patamar", Vector3(2, 0.9, 2), Vector3(8, 0.45, 20.0 - 1.5 - 0.85), Vector3.ZERO, mats[1])
 
 	_dono(raiz, raiz)
 	var cena := PackedScene.new()

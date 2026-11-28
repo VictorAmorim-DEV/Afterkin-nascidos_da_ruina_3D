@@ -21,8 +21,14 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if corpo != null and evento.is_action_pressed("crouch"):
+	if corpo == null:
+		return
+	if evento.is_action_pressed("crouch"):
 		corpo.alternar_agachar()
+	elif evento.is_action_pressed("prone"):
+		corpo.alternar_deitar()
+	elif evento.is_action_pressed("jump"):
+		corpo.pedir_pulo()
 
 
 ## Entrada (x = direita, y = cima na tela) → direção no plano do chão (x, z), usando só o giro da câmera.

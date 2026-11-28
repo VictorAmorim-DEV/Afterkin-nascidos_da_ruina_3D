@@ -13,7 +13,9 @@
 - ✅ Fontes de arte (`.blend`, `.spp`) em `art_source/`, fora de `assets/`, com `.gdignore` e Git LFS.
 - ⬜ Renomear a pasta para `Afterkin_nascidos_da_ruina_3D`.
 
-## M3D-01 — Esqueleto 3D  🔄 implementado, aguardando o playtest do Victor
+## M3D-01 — Esqueleto 3D  ✅ aprovado pelo Victor (28/11/2026)
+Commit da base: `ab43604`. Complementos: ver o commit `feat: M3D-01 — complementos` no histórico.
+- ✅ Testes automatizados: 94 verificações headless passando (`_teste_ponte` 15, `_teste_controles` 16, `_teste_camera` 21, `_teste_jogador` 42).
 - ✅ `ponte/`: `Plano` (metros, XZ, conversão do 2D), `Jogadores` (lista por jogador) e `Controles` (copiado do 2D, teclas originais + câmera e monitor). Testes `_teste_ponte`, `_teste_controles`.
 - ✅ `entidades/jogador/`: cápsula `CharacterBody3D`; andar 1,58, correr 2,59 e agachado 0,85 m/s (valores do 2D); aceleração/frenagem; gravidade; agachar alterna e não levanta embaixo de teto. O corpo só recebe intenções; o `ControladorLocal` lê teclas e câmera. Teste `_teste_jogador`.
 - ✅ `mundo3d/camera/`: rig em perspectiva, 55°, FOV 32°, giro inicial 45°, zoom 10–40 m na rodinha, segue suave (interpolação de física), giro em passos de 90° (opção `giro_ativo`, passo ajustável para 45°). Teste `_teste_camera`.
@@ -21,13 +23,25 @@
 - ✅ Cena `mundo3d/lugares/teste_cinza/` (100 × 100 m, gerada por `tools/gerar_teste_cinza.gd`): muros, caixas, pilares, túnel baixo (1,3 m), rampas de 20° e 55°, plataforma.
 - ✅ Monitor de desempenho (F3): FPS, tempo de frame (média e pior), objetos, draw calls, primitivas, RAM, VRAM e posição do jogador.
 - ✅ Tela provisória de controles (ESC) para remapear e restaurar; pausa o jogo.
-- ⬜ Playtest do Victor e medição de fps no PC dele (cena vazia não prova o desempenho do jogo).
-- ⬜ `core/mundo/relogio.gd` (lógica do `dia_noite`) e sol/WorldEnvironment das 6 fases — previsto no roadmap, fora do pedido de 28/11; confirmar se entra neste marco.
-- ⬜ Posturas deitar (Z) e pular (Espaço) — previstas no roadmap, fora do pedido; as teclas já estão reservadas.
-- ⬜ Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md` — fora do pedido; precisa de uma cena representativa.
-- 💭 Degraus: o `CharacterBody3D` sobe rampa, mas não degrau (meio-fio, escada). Resolver quando houver construções (M3D-03).
-- 💭 Velocidade de andar do 2D (1,58 m/s) pode parecer lenta com a câmera 3D; avaliar no playtest.
-- 💭 Teclas de girar a câmera: `,` e `.` (Q e E já são do 2D). Confirmar no playtest.
+- ✅ Playtest do Victor: 13/13 critérios da base e todos os complementos, sem erros nem travamentos.
+- ✅ Teclas de girar a câmera mantidas: `,` e `.`.
+- ✅ Complementos (aprovados no playtest):
+  - Pular (Espaço, 0,55 m no ápice); agachado ou deitado, o pulo primeiro levanta (como no 2D).
+  - Deitar (Z, alterna): 0,38 m/s (19 u/s do 2D), colisão de 0,7 m; Ctrl deitado → agachado.
+  - Subir degraus até 0,35 m andando (meio-fio, escada); 0,45 m só pulando; rampa íngreme continua barrada.
+  - Não levanta (nem agacha a partir de deitado, nem pula) com obstáculo acima.
+  - Velocidades, alturas, pulo e degrau como `@export` no Inspetor do `jogador.tscn` (grupos Velocidades, Corpo, Pulo e degraus).
+  - Pular e Deitar na tela de controles (ESC).
+  - Cena: meio-fio, escada de 5 degraus, degrau alto de 0,45 m e fresta de 0,9 m. `_teste_jogador`: 42 verificações.
+- 💭 Velocidade de andar do 2D (1,58 m/s): avaliar em playtests futuros.
+
+## M3D-04 — itens vindos do M3D-01
+- ⬜ Rever a colisão do personagem deitado com o modelo definitivo: hoje é a cápsula mínima (0,7 m) no lugar do corpo, e as pernas do visual podem entrar em paredes.
+
+## M3D-02 — itens vindos do M3D-01
+- ⬜ `core/mundo/relogio.gd` (lógica do `dia_noite`) + teste.
+- ⬜ Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases).
+- ⬜ Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`.
 
 ## Decisões em aberto
 Ver `docs/DECISOES_DESIGN.md` A6 (1, 2 parcial, 4, 5, 6).

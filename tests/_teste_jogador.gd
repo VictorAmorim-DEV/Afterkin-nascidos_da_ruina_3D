@@ -115,6 +115,67 @@ func rodar() -> void:
 	checa(j.global_position.y < 0.8, "não sobe a rampa de 55° (y = %.2f)" % j.global_position.y)
 	_soltar_tudo()
 
+	# (a partir daqui a câmera está com giro 0: "cima" = -Z)
+	# --- pulo ---
+	_posicionar(Vector3(0, 0, 4))
+	await fisica(5)
+	_apertar_uma_vez("jump")
+	r = await _segurar([], 1.2)
+	checa(perto(r["ymax"], j.altura_pulo, 0.06) and j.is_on_floor() and perto(j.global_position.y, 0.0, 0.05), "Espaço pula %.2f m e volta ao chão" % r["ymax"])
+	j.definir_agachado(true)
+	checa(j.pedir_pulo() and j.postura == Jogador.Postura.EM_PE and j.velocity.y <= 0.0, "pular agachado primeiro levanta (como no 2D)")
+
+	# --- degraus ---
+	_posicionar(Vector3(0, 0, 25.5))
+	var d0: int = j.degraus_subidos
+	r = await _segurar(["move_up"], 2.0)
+	checa(perto(r["ymax"], 0.15, 0.03) and j.degraus_subidos > d0 and j.global_position.z < 23.0, "passa o meio-fio de 0,15 m (subiu %.2f m, z = %.2f, degraus %d)" % [r["ymax"], j.global_position.z, j.degraus_subidos - d0])
+	_posicionar(Vector3(8, 0, 21.5))
+	r = await _segurar(["move_up"], 2.5)
+	checa(perto(j.global_position.y, 0.9, 0.03), "sobe a escada de 5 degraus até o patamar (y = %.2f)" % j.global_position.y)
+	_posicionar(Vector3(4, 0, 6))
+	r = await _segurar(["move_up", "run"], 2.0)
+	checa(r["ymax"] < 0.05 and j.global_position.z > 4.7, "não sobe andando numa caixa de 1 m (z = %.2f)" % j.global_position.z)
+	_posicionar(Vector3(-8, 0, 22.5))
+	r = await _segurar(["move_up"], 2.0)
+	checa(r["ymax"] < 0.05 and j.global_position.z > 21.2, "não sobe andando no degrau de 0,45 m (z = %.2f, ymax = %.3f)" % [j.global_position.z, r["ymax"]])
+	_apertar_uma_vez("jump")
+	r = await _segurar(["move_up"], 1.5)
+	checa(perto(j.global_position.y, 0.45, 0.03), "sobe pulando no degrau de 0,45 m (y = %.2f)" % j.global_position.y)
+	_soltar_tudo()
+
+	# --- deitar ---
+	_posicionar(Vector3(0, 0, 4))
+	await fisica(2)
+	_apertar_uma_vez("prone")
+	await fisica(2)
+	checa(j.deitado and perto(j.altura_atual(), 0.7, 0.01), "Z deita (altura 0,7 m)")
+	r = await _segurar(["move_up", "run"], 1.5)
+	checa(perto(r["vel"], j.vel_deitado, 0.03) and not j.correndo, "deitado anda a %.2f m/s, mesmo com Shift" % r["vel"])
+	_soltar_tudo()
+	_apertar_uma_vez("prone")
+	await fisica(2)
+	checa(j.postura == Jogador.Postura.EM_PE, "Z de novo levanta")
+	j.definir_postura(Jogador.Postura.DEITADO)
+	checa(j.alternar_agachar() and j.agachado, "deitado + Ctrl fica agachado (como no 2D)")
+	j.definir_postura(Jogador.Postura.EM_PE)
+
+	# --- fresta de 0,9 m: agachado não passa, deitado passa e não levanta embaixo ---
+	_posicionar(Vector3(-17, 0, 22.8))
+	j.definir_agachado(true)
+	r = await _segurar(["move_up"], 2.0)
+	checa(j.global_position.z > 22.2, "agachado bate na fresta (z = %.2f)" % j.global_position.z)
+	_posicionar(Vector3(-17, 0, 22.8))
+	j.definir_postura(Jogador.Postura.DEITADO)
+	r = await _segurar(["move_up"], 6.0)
+	checa(j.global_position.z < 21.0, "deitado entra na fresta (z = %.2f)" % j.global_position.z)
+	_soltar_tudo()
+	await fisica(5)
+	checa(not j.alternar_agachar() and not j.alternar_deitar() and not j.pedir_pulo() and j.deitado, "embaixo da fresta não agacha, não levanta e não pula")
+	_posicionar(Vector3(0, 0, 4))
+	await fisica(2)
+	checa(j.alternar_deitar() and j.postura == Jogador.Postura.EM_PE, "fora da fresta levanta")
+
 	# --- câmera segue ---
 	cam.encaixar()
 	_posicionar(Vector3(10, 0, 10))
@@ -147,8 +208,11 @@ func _segurar(acoes: Array, t: float) -> Dictionary:
 	for a in acoes:
 		Input.action_press(a)
 	var ini: Vector2 = Plano.de(j)
-	await fisica(int(t * 60.0))
-	return {"desloc": Plano.de(j) - ini, "vel": j.vel_plano.length()}
+	var ymax: float = j.global_position.y
+	for i in int(t * 60.0):
+		await physics_frame
+		ymax = maxf(ymax, j.global_position.y)
+	return {"desloc": Plano.de(j) - ini, "vel": j.vel_plano.length(), "ymax": ymax}
 
 
 func _soltar_tudo() -> void:

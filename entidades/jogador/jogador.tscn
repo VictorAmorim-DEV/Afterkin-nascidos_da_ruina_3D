@@ -36,11 +36,13 @@ shape = SubResource("forma")
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="Corpo" type="MeshInstance3D" parent="Visual"]
+[node name="Pose" type="Node3D" parent="Visual"]
+
+[node name="Corpo" type="MeshInstance3D" parent="Visual/Pose"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("malha_corpo")
 
-[node name="Frente" type="MeshInstance3D" parent="Visual"]
+[node name="Frente" type="MeshInstance3D" parent="Visual/Pose"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.3)
 mesh = SubResource("malha_frente")
 
