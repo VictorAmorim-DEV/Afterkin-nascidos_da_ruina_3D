@@ -1,0 +1,215 @@
+# Portado de: scripts/systems/controles.gd (2D v2d-final)
+class_name Controles
+extends RefCounted
+## Controles remapeáveis e configurações salvas (V13: defaultBindings, bindingLabels, setBinding, resetBindings
+## e o localStorage — aqui um ConfigFile em user://). Trabalha direto no InputMap da Godot: quem lê
+## is_action_pressed("run") passa a ouvir a tecla nova sem mudar nada.
+## 3D: as teclas padrão moram em PADROES (as mesmas do project.godot do 2D) e vêm as ações da câmera e do monitor.
+
+## Arquivo das configurações. É variável só para os testes usarem outro arquivo.
+static var arquivo: String = "user://configuracoes.cfg"
+
+## [ação, rótulo] na ordem do menu (V13: bindingLabels). "guard" fica de fora: ainda não tem guarda.
+const ACOES := [
+	["move_up", "Mover para cima"], ["move_down", "Mover para baixo"], ["move_left", "Mover para a esquerda"],
+	["move_right", "Mover para a direita"], ["run", "Correr (segurar)"], ["crouch", "Agachar (alterna)"],
+	["prone", "Deitar (alterna)"], ["jump", "Pular"], ["interact", "Interagir / vasculhar / pegar"],
+	["attack", "Atacar / colher"], ["morder", "Beber sangue (infectado)"], ["transform", "Alternar forma (ratos)"], ["flashlight", "Lanterna"],
+	["inventory", "Inventário"], ["diario", "Diário"], ["minimapa", "Mapa do mundo"], ["salvar_rapido", "Salvar a partida"],
+	["carregar_rapido", "Carregar a partida salva"], ["menu", "Menu / configurações"],
+	["camera_girar_esq", "Girar a câmera para a esquerda"], ["camera_girar_dir", "Girar a câmera para a direita"],
+	["camera_zoom_mais", "Aproximar a câmera"], ["camera_zoom_menos", "Afastar a câmera"],
+	["monitor_desempenho", "Monitor de desempenho"]]
+
+## Tecla padrão de cada ação: {"tecla": código físico} ou {"mouse": botão}. As do 2D são as do project.godot dele.
+const PADROES := {
+	"move_up": {"tecla": KEY_W}, "move_down": {"tecla": KEY_S}, "move_left": {"tecla": KEY_A}, "move_right": {"tecla": KEY_D},
+	"run": {"tecla": KEY_SHIFT}, "crouch": {"tecla": KEY_CTRL}, "prone": {"tecla": KEY_Z}, "jump": {"tecla": KEY_SPACE},
+	"interact": {"tecla": KEY_E}, "attack": {"mouse": MOUSE_BUTTON_LEFT}, "morder": {"tecla": KEY_B},
+	"transform": {"tecla": KEY_Q}, "flashlight": {"tecla": KEY_F}, "inventory": {"tecla": KEY_I}, "diario": {"tecla": KEY_J},
+	"minimapa": {"tecla": KEY_M}, "salvar_rapido": {"tecla": KEY_F5}, "carregar_rapido": {"tecla": KEY_F8},
+	"menu": {"tecla": KEY_ESCAPE},
+	"camera_girar_esq": {"tecla": KEY_COMMA}, "camera_girar_dir": {"tecla": KEY_PERIOD},
+	"camera_zoom_mais": {"mouse": MOUSE_BUTTON_WHEEL_UP}, "camera_zoom_menos": {"mouse": MOUSE_BUTTON_WHEEL_DOWN},
+	"monitor_desempenho": {"tecla": KEY_F3}}
+
+static var _padroes: Dictionary = {}        ## ação -> Array[InputEvent] padrão
+static var _carregado: bool = false
+
+
+## Cria as ações que faltam com a tecla padrão, guarda os padrões e aplica o que estiver salvo. Idempotente.
+static func iniciar() -> void:
+	if _carregado:
+		return
+	_carregado = true
+	for a in ACOES:
+		var acao: String = a[0]
+		if not InputMap.has_action(acao):
+			InputMap.add_action(acao)
+			var ev: InputEvent = _de_dict(PADROES.get(acao, {}))
+			if ev != null:
+				InputMap.action_add_event(acao, ev)
+		_padroes[acao] = InputMap.action_get_events(acao).duplicate()
+	var cfg := ConfigFile.new()
+	if cfg.load(arquivo) != OK:
+		return
+	for a in ACOES:
+		var acao2: String = a[0]
+		var ev2: InputEvent = _de_dict(cfg.get_value("controles", acao2, {}))
+		if ev2 != null:
+			_definir(acao2, ev2)
+	aplicar_video_audio(cfg)
+
+
+## Evento principal de uma ação (o que o menu mostra e troca).
+static func evento(acao: String) -> InputEvent:
+	if not InputMap.has_action(acao):
+		return null
+	var evs: Array[InputEvent] = InputMap.action_get_events(acao)
+	return evs[0] if not evs.is_empty() else null
+
+
+static func nome(acao: String) -> String:
+	return nome_evento(evento(acao))
+
+
+static func rotulo(acao: String) -> String:
+	for a in ACOES:
+		if a[0] == acao:
+			return a[1]
+	return acao
+
+
+static func nome_evento(ev: InputEvent) -> String:
+	if ev == null:
+		return "—"
+	if ev is InputEventMouseButton:
+		match (ev as InputEventMouseButton).button_index:
+			MOUSE_BUTTON_LEFT: return "Botão esquerdo"
+			MOUSE_BUTTON_RIGHT: return "Botão direito"
+			MOUSE_BUTTON_MIDDLE: return "Botão do meio"
+			MOUSE_BUTTON_WHEEL_UP: return "Rodinha para cima"
+			MOUSE_BUTTON_WHEEL_DOWN: return "Rodinha para baixo"
+			_: return "Mouse %d" % (ev as InputEventMouseButton).button_index
+	if ev is InputEventKey:
+		var k := ev as InputEventKey
+		var code: Key = k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
+		if k.physical_keycode != KEY_NONE and DisplayServer.get_name() != "headless":
+			code = DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)   # nome no layout do teclado
+		match code:
+			KEY_SPACE: return "Espaço"
+			KEY_ESCAPE: return "ESC"
+			KEY_CTRL: return "Ctrl"
+			KEY_SHIFT: return "Shift"
+			KEY_ALT: return "Alt"
+			KEY_TAB: return "Tab"
+			KEY_ENTER: return "Enter"
+		return OS.get_keycode_string(code).to_upper()
+	return ev.as_text()
+
+
+## Troca a tecla da ação. Se outra ação usava a mesma tecla, ela perde a tecla; devolve o rótulo dela ("" = nenhuma).
+static func trocar(acao: String, ev: InputEvent) -> String:
+	var limpo: InputEvent = _limpar(ev)
+	var tirada: String = ""
+	for a in ACOES:
+		var outra: String = a[0]
+		if outra != acao and _igual(evento(outra), limpo):
+			InputMap.action_erase_events(outra)
+			tirada = a[1]
+	_definir(acao, limpo)
+	salvar()
+	return tirada
+
+
+static func restaurar() -> void:
+	for a in ACOES:
+		var acao: String = a[0]
+		InputMap.action_erase_events(acao)
+		for ev in _padroes.get(acao, []):
+			InputMap.action_add_event(acao, ev)
+	salvar()
+
+
+static func salvar(cfg: ConfigFile = null) -> void:
+	if cfg == null:
+		cfg = ConfigFile.new()
+		cfg.load(arquivo)                          # mantém vídeo e áudio
+	for a in ACOES:
+		var acao: String = a[0]
+		cfg.set_value("controles", acao, _para_dict(evento(acao)))
+	cfg.save(arquivo)
+
+
+## Forma simples e estável no arquivo: {"tecla": código físico} ou {"mouse": botão}.
+static func _para_dict(ev: InputEvent) -> Dictionary:
+	if ev is InputEventMouseButton:
+		return {"mouse": (ev as InputEventMouseButton).button_index}
+	if ev is InputEventKey:
+		var k := ev as InputEventKey
+		return {"tecla": k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode}
+	return {}
+
+
+static func _de_dict(d: Variant) -> InputEvent:
+	if not (d is Dictionary):
+		return null
+	var dd: Dictionary = d
+	if dd.has("mouse"):
+		var m := InputEventMouseButton.new()
+		m.button_index = int(dd["mouse"]) as MouseButton
+		return m
+	if dd.has("tecla"):
+		var k := InputEventKey.new()
+		k.physical_keycode = int(dd["tecla"]) as Key
+		return k
+	return null
+
+
+static func ler_cfg() -> ConfigFile:
+	var cfg := ConfigFile.new()
+	cfg.load(arquivo)
+	return cfg
+
+
+## Vídeo e áudio salvos (tela cheia, V-Sync, volume).
+static func aplicar_video_audio(cfg: ConfigFile) -> void:
+	var cheia: bool = cfg.get_value("video", "tela_cheia", false)
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if cheia else DisplayServer.WINDOW_MODE_WINDOWED)
+		var vsync: bool = cfg.get_value("video", "vsync", true)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	var vol: float = cfg.get_value("audio", "volume", 0.7)
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(vol, 0.0001)))
+	AudioServer.set_bus_mute(0, vol <= 0.001)
+
+
+## Só a tecla/botão, sem estado de "pressionado" nem modificadores (é isso que vai para o InputMap e o arquivo).
+static func _limpar(ev: InputEvent) -> InputEvent:
+	if ev is InputEventMouseButton:
+		var m := InputEventMouseButton.new()
+		m.button_index = (ev as InputEventMouseButton).button_index
+		return m
+	var k := InputEventKey.new()
+	var ek := ev as InputEventKey
+	k.physical_keycode = ek.physical_keycode if ek.physical_keycode != KEY_NONE else ek.keycode
+	return k
+
+
+static func _igual(a: InputEvent, b: InputEvent) -> bool:
+	if a == null or b == null:
+		return false
+	if a is InputEventMouseButton and b is InputEventMouseButton:
+		return (a as InputEventMouseButton).button_index == (b as InputEventMouseButton).button_index
+	if a is InputEventKey and b is InputEventKey:
+		var ka := a as InputEventKey
+		var kb := b as InputEventKey
+		var ca: Key = ka.physical_keycode if ka.physical_keycode != KEY_NONE else ka.keycode
+		var cb: Key = kb.physical_keycode if kb.physical_keycode != KEY_NONE else kb.keycode
+		return ca == cb
+	return false
+
+
+static func _definir(acao: String, ev: InputEvent) -> void:
+	InputMap.action_erase_events(acao)
+	InputMap.action_add_event(acao, ev)

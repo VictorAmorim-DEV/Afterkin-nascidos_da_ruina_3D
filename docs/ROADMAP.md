@@ -9,7 +9,10 @@ Os marcos se chamam M3D-xx. Cada marco termina com algo jogável ou medível e u
 - Guardar as 4 imagens de referência em `docs/referencias/` (o Victor envia de novo).
 - Sugerido no 2D, só com o ok do Victor: a tag `v2d-final` no commit `99125e4`, que é só leitura.
 
-## M3D-01 — Esqueleto 3D
+## M3D-01 — Esqueleto 3D  🔄 implementado, aguardando o playtest do Victor
+Escopo pedido em 28/11/2026: projeto Forward+ sem efeitos pesados, chão de 100 × 100 m com obstáculos, jogador (andar, correr, agachar, gravidade, colisão, aceleração, relativo à câmera), controles remapeáveis, câmera em perspectiva (55°, FOV 32°, giro 45°, zoom, giro em passos de 90°), ponte em metros, sol com sombra, monitor de desempenho (F3) e testes headless.
+Ficaram fora deste pedido (ver `PENDENCIAS.md`): relógio de 6 fases, deitar e pular, benchmark dos três renderers.
+
 - Câmera isométrica (rig), cápsula do jogador com `CharacterBody3D` e movimento relativo à câmera.
 - Posturas (correr, agachar, deitar, pular) e controles remapeáveis (copiar `Controles`).
 - Adaptador `Plano` e lista `Jogadores` (por jogador desde o início).

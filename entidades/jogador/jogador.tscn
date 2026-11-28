@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://entidades/jogador/jogador.gd" id="1"]
+[ext_resource type="Script" path="res://entidades/jogador/controlador_local.gd" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="forma"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="mat_corpo"]
+albedo_color = Color(0.85, 0.45, 0.15, 1)
+roughness = 0.8
+
+[sub_resource type="CapsuleMesh" id="malha_corpo"]
+material = SubResource("mat_corpo")
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="mat_frente"]
+albedo_color = Color(0.15, 0.15, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="malha_frente"]
+material = SubResource("mat_frente")
+size = Vector3(0.3, 0.12, 0.25)
+
+[node name="Jogador" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+floor_max_angle = 0.785398
+floor_snap_length = 0.3
+script = ExtResource("1")
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("forma")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Corpo" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("malha_corpo")
+
+[node name="Frente" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.3)
+mesh = SubResource("malha_frente")
+
+[node name="ControladorLocal" type="Node" parent="."]
+script = ExtResource("2")
