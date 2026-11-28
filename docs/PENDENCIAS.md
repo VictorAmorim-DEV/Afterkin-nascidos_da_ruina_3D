@@ -14,7 +14,7 @@
 - ⬜ Renomear a pasta para `Afterkin_nascidos_da_ruina_3D`.
 
 ## M3D-01 — Esqueleto 3D  ✅ aprovado pelo Victor (28/11/2026)
-Commit da base: `ab43604`. Complementos: ver o commit `feat: M3D-01 — complementos` no histórico.
+Commit da base: `ab43604`. Complementos: `36990e1`.
 - ✅ Testes automatizados: 94 verificações headless passando (`_teste_ponte` 15, `_teste_controles` 16, `_teste_camera` 21, `_teste_jogador` 42).
 - ✅ `ponte/`: `Plano` (metros, XZ, conversão do 2D), `Jogadores` (lista por jogador) e `Controles` (copiado do 2D, teclas originais + câmera e monitor). Testes `_teste_ponte`, `_teste_controles`.
 - ✅ `entidades/jogador/`: cápsula `CharacterBody3D`; andar 1,58, correr 2,59 e agachado 0,85 m/s (valores do 2D); aceleração/frenagem; gravidade; agachar alterna e não levanta embaixo de teto. O corpo só recebe intenções; o `ControladorLocal` lê teclas e câmera. Teste `_teste_jogador`.

@@ -9,7 +9,7 @@ Os marcos se chamam M3D-xx. Cada marco termina com algo jogável ou medível e u
 - Guardar as 4 imagens de referência em `docs/referencias/` (o Victor envia de novo).
 - Sugerido no 2D, só com o ok do Victor: a tag `v2d-final` no commit `99125e4`, que é só leitura.
 
-## M3D-01 — Esqueleto 3D  ✅ aprovado pelo Victor (28/11/2026)
+## M3D-01 — Esqueleto 3D  ✅ aprovado pelo Victor (28/11/2026) — `ab43604`, `36990e1`
 Playtest: 13/13 critérios da base + todos os complementos aprovados. 94 testes automatizados headless passando.
 Escopo pedido em 28/11/2026: projeto Forward+ sem efeitos pesados, chão de 100 × 100 m com obstáculos, jogador (andar, correr, agachar, gravidade, colisão, aceleração, relativo à câmera), controles remapeáveis, câmera em perspectiva (55°, FOV 32°, giro 45°, zoom, giro em passos de 90°), ponte em metros, sol com sombra, monitor de desempenho (F3) e testes headless.
 Complementos depois do playtest: pular, deitar, subir degraus/escadas/meios-fios, não levantar sob obstáculo, velocidades configuráveis, novos controles no remapeamento.
