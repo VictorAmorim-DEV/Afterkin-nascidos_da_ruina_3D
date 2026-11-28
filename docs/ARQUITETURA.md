@@ -43,7 +43,7 @@ res://
     comum/  temas/  hud/  telas/<tela>/
   rede/                  só no M3D de rede; separada da loja (enet/, eos/, steam/)
   data/                  JSON: comunidades/, dialogos/, rumores.json; depois itens/, lugares/, graficos/
-  assets/                SÓ ARQUIVOS DE ARTE (sem lógica)
+  assets/                SÓ ARTE PRONTA PARA A GODOT (.glb, texturas finais, .tres, .gdshader, áudio; sem lógica)
     LICENCAS.md          fonte, autor e licença de tudo que entra
     modelos/<categoria>/<asset>/   <asset>.glb + texturas próprias + material .tres próprio
                          categorias: personagens, criaturas, construcoes, props, veiculos, vegetacao
@@ -54,12 +54,14 @@ res://
     ui/                  icones/, fontes/
   tests/                 _teste_<sistema>.gd (regressão; não se apagam), util/, benchmark/
   tools/                 scripts de importação, geração e conversão
+  art_source/            ARQUIVOS-FONTE DE ARTE (.blend, .spp, .psd, texturas em alta), com .gdignore e no Git LFS
+    <categoria>/<asset>/ espelha assets/modelos/; exporta para lá
   docs/                  documentos + PENDENCIAS.md + DESEMPENHO.md + referencias/
   .claude/skills/        skills do projeto
 ```
 - **Fora do Git e do Godot:** `PACOTE_TRANSICAO_3D/` (backup da transição, com `.gdignore`) e `.godot/`.
 - **No Git, fora do Godot:** `docs/` (tem `.gdignore`, então as imagens de referência não viram textura do jogo).
-- **Arquivos-fonte de arte** (`.blend`, `.spp`, texturas em 4K) não entram em `res://`. O LFS já está configurado para esses formatos; falta decidir a pasta deles (fora de `res://` ou com `.gdignore`) antes do primeiro pacote de modelos.
+- **No Git (LFS), fora do Godot:** `art_source/` (tem `.gdignore`). Os arquivos-fonte de arte (`.blend`, `.spp`, `.psd`, texturas em alta) ficam lá, nunca em `assets/`. Em `assets/` entra só o exportado e pronto para a Godot.
 
 ## 3. Onde fica (busca rápida)
 | Procuro | Vá em |

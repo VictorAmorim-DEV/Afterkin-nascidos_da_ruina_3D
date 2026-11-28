@@ -77,7 +77,7 @@ Meta (Victor, 28/11/2026): **1080p, 40 fps estáveis no preset Médio**, buscand
 
 ## 8. Git
 - Repositório novo. Commits em português (`feat:`, `fix:`, `docs:`), terminando com `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
-- `.uid` e `.import` vão junto. `.godot/` fica fora. Git LFS ativo (`.gitattributes`): `.glb/.gltf/.bin/.fbx/.obj/.blend/.exr/.hdr/.psd/.kra`, áudio e texturas dentro de `assets/`. Imagens de `docs/` ficam no Git normal.
+- `.uid` e `.import` vão junto. `.godot/` fica fora. Git LFS ativo (`.gitattributes`): `.glb/.gltf/.bin/.fbx/.obj/.blend/.exr/.hdr/.psd/.kra`, `.spp/.sbs/.sbsar/.ztl/.tif`, áudio e imagens dentro de `assets/` e `art_source/`. Fontes de arte ficam em `art_source/` (com `.gdignore`); `assets/` só tem arquivos prontos para a Godot. Imagens de `docs/` ficam no Git normal.
 - Remoto: `origin` → GitHub `VictorAmorim-DEV/Afterkin-nascidos_da_ruina_3D`, branch `main`. Commit + push ao fechar cada marco aprovado e testado; sem force push.
 
 ## 9. Economia de tokens
