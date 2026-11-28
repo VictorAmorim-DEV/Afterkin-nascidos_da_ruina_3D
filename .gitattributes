@@ -1,0 +1,16 @@
+# Texto com LF (padrão do Godot)
+* text=auto eol=lf
+
+# Binários (o Git LFS será avaliado antes do primeiro pacote de modelos)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.exr binary
+*.hdr binary
+*.glb binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary

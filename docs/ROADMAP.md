@@ -1,0 +1,77 @@
+# Afterkin 3D — Roadmap
+
+Os marcos se chamam M3D-xx. Cada marco termina com algo jogável ou medível e um commit. Cada marco de design termina com playtest do Victor. As perguntas em aberto estão em `DECISOES_DESIGN.md` A6; pergunte antes da etapa que depender delas.
+
+## M3D-00 — Preparação (sem gameplay)
+- Criar o projeto Godot 4.7 (Forward+) na pasta nova, com Git novo.
+- Colocar o `CLAUDE.md` na raiz, os documentos em `docs/`, `dados_reaproveitaveis/` em `data/` e `skills/` em `.claude/skills/`.
+- Criar `docs/PENDENCIAS.md` a partir deste roadmap.
+- Guardar as 4 imagens de referência em `docs/referencias/` (o Victor envia de novo).
+- Sugerido no 2D, só com o ok do Victor: a tag `v2d-final` no commit `99125e4`, que é só leitura.
+
+## M3D-01 — Esqueleto 3D
+- Câmera isométrica (rig), cápsula do jogador com `CharacterBody3D` e movimento relativo à câmera.
+- Posturas (correr, agachar, deitar, pular) e controles remapeáveis (copiar `Controles`).
+- Adaptador `Plano` e lista `Jogadores` (por jogador desde o início).
+- Sol e ambiente com o relógio de 6 fases (copiar a lógica de `dia_noite`).
+- Cena de teste em blocos cinza. **Medir fps no PC do Victor.**
+- Rotação da câmera em passos de 45°/90° como opção, para testar.
+- Benchmark comparando Forward+, Mobile e Compatibility (Baixo/Médio), com texturas CC0 do Poly Haven; resultado em `docs/DESEMPENHO.md`.
+
+## M3D-02 — Núcleo copiado (sem arte)
+- `PersonagemDados`: vitais, fome, sede, fôlego, cansaço, peso.
+- Itens, inventário e UI da mochila, loot e fabricar.
+- Água, fogueira, cama, doenças e infecção (+ sangue).
+- HUD, diário (J), painel Missões, menu ESC, modo dev (F1) e save/load.
+- Testes headless de cada sistema portado.
+
+## M3D-03 — Ato 1 inteiro em blocos cinza (o jogo de verdade, sem arte)
+- Vila dos Pescadores em blocos: muro, 2 portões, torres, casas, enfermaria, praça, fogueira, mural.
+- O ninho, a estrada da costa e o Santuário do Sol.
+- NPCs com navegação e rotina; comunidades, conversas, reputação, escambo, simulação, Medicina, vida na comunidade, portaria, vigilância, consequências.
+- Inimigos (zumbi, rato, vampiro, Mãe da Colônia) com sentidos, caça e mordida.
+- Cutscene, enfermaria, missão principal e a noite do ataque.
+- **Playtest do ato 1 em 3D.** Ele substitui ou complementa o 3.8, conforme a resposta à A6.1.
+
+## M3D-04 — Fatia visual (decide o visual e o orçamento)
+- A rua da Vila com arte final: muro, portões, torres, casas, carros, postes, mato.
+- Um humano e um vampiro animados.
+- Luz das 6 fases.
+- **Teste de desempenho:** a noite do ataque com 15 vampiros e 7 NPCs, na meta de `PADRAO_TECNICO.md` §5.
+- Presets Baixo, Médio e Alto no menu.
+- Aprovação do Victor do estilo realista mid-poly.
+
+## M3D-05 — Mundo
+- Mapa menor aprovado pelo Victor (tamanho e lista de lugares).
+- Porto Atlântico (kit modular), estradas, lago, rio, mangue, semiárido.
+- Vegetação com MultiMesh e LOD; streaming por área.
+- Errantes e bandos; rumores com regiões em metros.
+- Mapa do mundo (M), minimapa e descobertas.
+- Calibrar as distâncias que dependiam do tamanho do mapa (A4).
+
+## M3D-06 — Teste de rede
+- Sala no host (ENet), 2 a 4 jogadores.
+- Depois Epic Online Services (lobby, amigos, retransmissão), código da sala e convite da Steam.
+- Configurações da sala; caído e reanimação.
+- Medir 10 jogadores.
+
+## M3D-07 — Marcos de design que faltam (no 3D)
+1. **Níveis de habilidade** (hobbies e trabalhos dão nível; a missão do mestre dá o máximo). Trabalhos com algo para fazer (💭).
+2. **Etapa 2b:** Mangue Vermelho (Assassinos), Vila Nova da Serra, Rancho do Cânion, Lago da Águia; skill `afterkin-npc`.
+3. **Marco 4 — vida de vampiro:**
+   - sangue, sol, território vampírico, Furtividade, ecos das especializações e bônus ao voltar a ser humano;
+   - trégua de 2 dias com o amigo que virou, e cativo;
+   - NPC mordido vira em 24 h.
+4. **Marco 5 — guerra das raças:**
+   - bases e bosses por espécie, base-mestra com totem, Ancestral e fortaleza humana;
+   - ritual, os quatro finais e raça extinta;
+   - o NPC do ato 2.
+5. **Marco 6 — base e cercos:** construção, Engenharia, cercos noturnos, cela de quarentena.
+6. **Cutscene completa de abertura**, com arte.
+
+## Fora do escopo por enquanto
+- Servidor dedicado 24 h.
+- PvP fora dos casos da guerra das raças.
+- Bestiais e Necróticos jogáveis.
+- Estações do ano.
+- Sistemas novos de veículo.

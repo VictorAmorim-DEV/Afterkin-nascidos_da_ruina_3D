@@ -1,0 +1,11 @@
+# Godot
+.godot/
+*.tmp
+/android/
+/export/
+
+# Backup da transição (fica só no disco)
+PACOTE_TRANSICAO_3D/
+
+# Configurações locais do Claude Code
+.claude/settings.local.json

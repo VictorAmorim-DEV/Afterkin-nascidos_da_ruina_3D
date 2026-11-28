@@ -1,0 +1,50 @@
+# Afterkin: Nascidos da Ruína (versão 3D)
+
+RPG de sobrevivência cooperativo (1 a 10 jogadores), 3D isométrico realista, em Godot 4.7. Pitch: *"Um RPG de
+sobrevivência em que o mundo lembra do que você fez, e quer te transformar no monstro que você jurou combater."*
+
+Este projeto recomeça em 3D o que o Afterkin 2D já provou. O 2D fica intacto e serve de referência, sem nunca ser alterado:
+`C:\Projetos-jogos\Afterkin-nascidos_da_ruina\Afterkin_Nascidos_da_Ruina_Godot4` (GitHub VictorAmorim-DEV/Afterkin-nascidos_da_ruina, último commit `99125e4`).
+
+## Regras do Victor (valem sempre)
+- Português do Brasil em comentários, commits, documentos e texto do jogo.
+- GDScript com TABS. Tipos explícitos em valores sem tipo conhecido (`var x: float = dic["k"]`); nada de `:=` com Dictionary/Variant.
+- Commits `feat: ...`, `fix: ...`, `docs: ...`, em português. Commitar `.uid` e `.import` junto do script ou asset. `.godot/` fora do Git.
+- **Quem dá `git push` é o Victor.** Não faça push sem ele pedir.
+- Rodar headless e ler os erros ANTES de commitar. Classes novas com `class_name` pedem `godot --headless --import` antes dos testes.
+- `docs/PENDENCIAS.md` é a lista viva: ⬜ falta · 🔄 em andamento · ✅ feito (com o hash) · 💭 ideia em avaliação (não começar sem ele confirmar).
+- Ideia nova, "e se...", lista de coisas do playtest: passar pelo filtro da skill `afterkin-ideia` antes de programar.
+- **Os gráficos nunca mudam sozinhos.** Nada de qualidade automática; efeitos pesados ficam atrás de uma opção do menu.
+- **Regra do co-op:** nada no mundo depende de um único jogador. O que é pessoal fica no personagem; o que é do mundo pode ser feito por qualquer um.
+- Dados (comunidades, NPCs, diálogos, rumores, itens) ficam em arquivos, nunca em código. Uma comunidade nova = só escrever dados.
+- Itens que o Victor disser que "ficam para depois" saem da tarefa atual.
+- Nunca mandar e-mail ou dados pessoais do Victor para serviços externos.
+
+## Hardware de referência (orçamento de desempenho)
+Acer Nitro 5, Ryzen 7 4800 (2,9 GHz), **GTX 1650 4 GB**, 16 GB de RAM. Meta: 1080p, 40 fps estáveis no preset Médio, buscando 50–60. Orçamento em `PADRAO_TECNICO.md`.
+
+## Godot
+- Executável: `C:\Users\victo\OneDrive\Área de Trabalho\Godot\Godot_v4.7.2-stable_win64_console.exe`
+- Sem janela: `<exe> --headless --path . --quit-after 300`. Testes: `<exe> --headless --path . --script tests/<teste>.gd`.
+
+## Marcos
+Os marcos se chamam **M3D-xx** (M3D-00, M3D-01...), um por vez, cada um aprovado pelo Victor antes do próximo.
+
+## Qual documento ler (só o necessário para a tarefa)
+| Tarefa | Ler |
+|---|---|
+| Entender o jogo, a história, as raças, os personagens | `docs/VISAO_DO_JOGO.md` |
+| Saber o que já existe no 2D e em que estado | `docs/SISTEMAS_EXISTENTES.md` |
+| Valor, regra ou decisão de design específica | `docs/DECISOES_DESIGN.md` (procure a seção com grep; o original do 2D vem anexado, sem cortes) |
+| Visual, modelos, materiais, luz, câmera | `docs/DIRECAO_ARTISTICA.md` |
+| O que fazer agora e depois | `docs/ROADMAP.md` + `docs/PENDENCIAS.md` |
+| Onde fica cada coisa, pastas, convenções de nomes e assets | `docs/ARQUITETURA.md` |
+| Unidades, desempenho, rede, testes | `docs/PADRAO_TECNICO.md` |
+| Portar um sistema do 2D | `docs/INDICE_CODIGO_2D.md` → depois abra só o script indicado no 2D |
+
+## Como consultar o 2D sem gastar tokens
+- Nunca releia o projeto 2D inteiro. Use o índice, depois `grep -n` e `sed -n 'A,Bp'` em trechos.
+- Para portar: copie o arquivo inteiro do 2D, rode o headless e deixe o compilador apontar o que quebrou.
+- As trocas repetidas (ex.: `IsoMath.tela_para_mundo(no.global_position)` → `Plano.de(no)`) se fazem com script, não à mão.
+- O 2D tem a tag local `v2d-final` no commit `99125e4`.
+- Os dados do 2D já estão em `data/`. O pacote original da transição fica em `PACOTE_TRANSICAO_3D/` como backup, fora do Git e do Godot.
