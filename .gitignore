@@ -1,11 +1,57 @@
-# Godot
+# --- Godot 4 ---
+# Cache do editor e das importações (o Godot recria sozinho)
 .godot/
-*.tmp
+# Resto do Godot 3, caso algum asset antigo traga junto
+.import/
+# Credenciais de exportação (o Godot 4 guarda aqui, mas por garantia)
+export_credentials.cfg
+# C#/Mono, caso um dia seja usado
+.mono/
+mono_crash.*.json
+/data_*/
+
+# --- Builds e exportações ---
 /android/
 /export/
+/builds/
+*.apk
+*.aab
+*.exe
+*.pck
+*.zip
+*.7z
 
+# --- Credenciais e chaves ---
+.env
+.env.*
+*.keystore
+*.jks
+*.pem
+*.key
+*.p12
+
+# --- Temporários e backups ---
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+*.blend1
+*.blend2
+*.log
+__pycache__/
+*.pyc
+
+# --- Sistema operacional ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Projeto ---
 # Backup da transição (fica só no disco)
 PACOTE_TRANSICAO_3D/
+# Diários de partida de playtest (dados de testadores, ficam fora do Git)
+diarios/
 
 # Configurações locais do Claude Code
 .claude/settings.local.json

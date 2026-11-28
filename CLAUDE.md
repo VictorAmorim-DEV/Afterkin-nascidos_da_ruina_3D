@@ -10,7 +10,8 @@ Este projeto recomeça em 3D o que o Afterkin 2D já provou. O 2D fica intacto e
 - Português do Brasil em comentários, commits, documentos e texto do jogo.
 - GDScript com TABS. Tipos explícitos em valores sem tipo conhecido (`var x: float = dic["k"]`); nada de `:=` com Dictionary/Variant.
 - Commits `feat: ...`, `fix: ...`, `docs: ...`, em português. Commitar `.uid` e `.import` junto do script ou asset. `.godot/` fora do Git.
-- **Quem dá `git push` é o Victor.** Não faça push sem ele pedir.
+- **Git:** remoto `origin` = https://github.com/VictorAmorim-DEV/Afterkin-nascidos_da_ruina_3D (branch `main`). O Claude está autorizado a fazer commit e push ao concluir cada marco **aprovado pelo Victor e testado** (headless sem erros). Fora disso, push só quando ele pedir. **Nunca** `push --force` nem reescrever histórico publicado. **Nunca** commitar, dar push ou mudar remotos no repositório 2D.
+- Git LFS ativo para modelos, HDR, áudio e texturas de `assets/` (regras no `.gitattributes`). Formato novo de arquivo pesado: adicionar a regra LFS **antes** do primeiro commit dele.
 - Rodar headless e ler os erros ANTES de commitar. Classes novas com `class_name` pedem `godot --headless --import` antes dos testes.
 - `docs/PENDENCIAS.md` é a lista viva: ⬜ falta · 🔄 em andamento · ✅ feito (com o hash) · 💭 ideia em avaliação (não começar sem ele confirmar).
 - Ideia nova, "e se...", lista de coisas do playtest: passar pelo filtro da skill `afterkin-ideia` antes de programar.

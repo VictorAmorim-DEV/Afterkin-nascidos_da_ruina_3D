@@ -59,7 +59,7 @@ res://
 ```
 - **Fora do Git e do Godot:** `PACOTE_TRANSICAO_3D/` (backup da transição, com `.gdignore`) e `.godot/`.
 - **No Git, fora do Godot:** `docs/` (tem `.gdignore`, então as imagens de referência não viram textura do jogo).
-- **Arquivos-fonte de arte** (`.blend`, `.spp`, texturas em 4K) não entram em `res://`. Onde guardá-los fica para decidir junto com o Git LFS, antes do primeiro pacote de modelos.
+- **Arquivos-fonte de arte** (`.blend`, `.spp`, texturas em 4K) não entram em `res://`. O LFS já está configurado para esses formatos; falta decidir a pasta deles (fora de `res://` ou com `.gdignore`) antes do primeiro pacote de modelos.
 
 ## 3. Onde fica (busca rápida)
 | Procuro | Vá em |
