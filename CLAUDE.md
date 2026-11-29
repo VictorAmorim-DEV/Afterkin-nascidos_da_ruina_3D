@@ -38,10 +38,18 @@ Os marcos se chamam **M3D-xx** (M3D-00, M3D-01...), um por vez, cada um aprovado
 | Saber o que já existe no 2D e em que estado | `docs/SISTEMAS_EXISTENTES.md` |
 | Valor, regra ou decisão de design específica | `docs/DECISOES_DESIGN.md` (procure a seção com grep; o original do 2D vem anexado, sem cortes) |
 | Visual, modelos, materiais, luz, câmera | `docs/DIRECAO_ARTISTICA.md` |
+| Imagem de referência de arte (modelo, cenário, UI, VFX) | `docs/referencias/3d/INDICE_REFERENCIAS.md` → abrir só as imagens da tarefa |
 | O que fazer agora e depois | `docs/ROADMAP.md` + `docs/PENDENCIAS.md` |
 | Onde fica cada coisa, pastas, convenções de nomes e assets | `docs/ARQUITETURA.md` |
 | Unidades, desempenho, rede, testes | `docs/PADRAO_TECNICO.md` |
 | Portar um sistema do 2D | `docs/INDICE_CODIGO_2D.md` → depois abra só o script indicado no 2D |
+
+## Referências artísticas (`docs/referencias/3d/`)
+- Consulte o `INDICE_REFERENCIAS.md` antes de abrir imagens; abra só as da tarefa atual e nunca carregue a biblioteca inteira.
+- São referência de arte, não de gameplay: mecânicas, atributos, receitas, espécies, bosses e valores das imagens não se implementam sem decisão oficial. Em conflito, valem os documentos do Afterkin.
+- Interface: a referência principal é a Ref. 20 Rev. 02 (`11_interface/ref20_interface_hud_rev02_PRINCIPAL.png`).
+- Personagens: corpo-base independente, roupas modulares, equipamentos trocáveis, esqueletos compatíveis. Realismo com mid-poly, PBR e luz equilibrada, dentro do orçamento da GTX 1650.
+- Imagens novas: entram na pasta da categoria, com uma linha no índice. Duplicatas e versões antigas só saem com a autorização do Victor.
 
 ## Como consultar o 2D sem gastar tokens
 - Nunca releia o projeto 2D inteiro. Use o índice, depois `grep -n` e `sed -n 'A,Bp'` em trechos.

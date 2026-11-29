@@ -43,5 +43,9 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ⬜ Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases).
 - ⬜ Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`.
 
+## Referências artísticas 3D (28/11/2026)
+- ✅ Biblioteca (folhas 00 a 44 e folhas conjuntas) organizada em `docs/referencias/3d/` (12 categorias, 45 imagens) com `INDICE_REFERENCIAS.md`; imagens no Git LFS. Aprovada pelo Victor. (hash no commit da biblioteca)
+- ✅ Duplicata exata dos sobreviventes removida com autorização; a Ref. 20 Rev. 01 fica como referência secundária; a Rev. 02 (principal) foi conferida visualmente.
+
 ## Decisões em aberto
 Ver `docs/DECISOES_DESIGN.md` A6 (1, 2 parcial, 4, 5, 6).

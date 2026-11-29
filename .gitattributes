@@ -41,6 +41,12 @@ assets/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
 assets/**/*.webp filter=lfs diff=lfs merge=lfs -text
 assets/**/*.tga filter=lfs diff=lfs merge=lfs -text
 
+# Biblioteca de referências artísticas 3D (~126 MB): imagens no LFS; o índice .md fica no Git normal.
+docs/referencias/3d/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/referencias/3d/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/referencias/3d/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+docs/referencias/3d/**/*.webp filter=lfs diff=lfs merge=lfs -text
+
 # Arquivos-fonte de arte (art_source/, fora da Godot): imagens também no LFS.
 art_source/**/*.png filter=lfs diff=lfs merge=lfs -text
 art_source/**/*.jpg filter=lfs diff=lfs merge=lfs -text
