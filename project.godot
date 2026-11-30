@@ -12,6 +12,8 @@ config_version=5
 
 config/name="Afterkin: Nascidos da Ruína"
 run/main_scene="res://mundo3d/lugares/teste_cinza/teste_cinza.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="afterkin_3d"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

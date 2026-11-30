@@ -58,7 +58,7 @@ Meta (Victor, 28/11/2026): **1080p, 40 fps estáveis no preset Médio**, buscand
   - occlusion culling, visibility ranges (HLOD), MultiMesh na vegetação;
   - streaming de lugares (cena por área).
 - Presets **Baixo, Médio e Alto** no menu Vídeo, com cada opção ajustável à mão. Nada muda sozinho.
-- Medir sempre com o monitor de desempenho do Godot no PC do Victor e anotar em `docs/DESEMPENHO.md` (cena, fps, draw calls, VRAM).
+- Medir sempre com o benchmark padronizado do laboratório (`docs/DESEMPENHO.md`, metodologia em `data/graficos/benchmark.json`) no PC do Victor, com a janela em foco. Perfis gráficos em `data/graficos/perfis.json` (`ponte/graficos.gd`).
 
 ## 6. Rede (depois do esqueleto e do núcleo; validação técnica)
 - **Sala no PC do host, até 10 jogadores.** Autoridade no host; os clientes mandam intenção (andar, atacar, usar).

@@ -5,7 +5,7 @@ extends CanvasLayer
 
 ## Só as ações que já fazem algo neste marco. As outras continuam com as teclas do 2D, guardadas no arquivo.
 const ACOES_VISIVEIS: Array[String] = ["move_up", "move_down", "move_left", "move_right", "run", "crouch", "prone", "jump",
-	"camera_girar_esq", "camera_girar_dir", "camera_zoom_mais", "camera_zoom_menos", "monitor_desempenho"]
+	"camera_girar_esq", "camera_girar_dir", "camera_zoom_mais", "camera_zoom_menos", "monitor_desempenho", "graficos"]
 
 var _botoes: Dictionary = {}       ## ação -> Button
 var _esperando: String = ""        ## ação que espera a tecla nova

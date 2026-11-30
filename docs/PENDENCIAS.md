@@ -38,10 +38,23 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 ## M3D-04 — itens vindos do M3D-01
 - ⬜ Rever a colisão do personagem deitado com o modelo definitivo: hoje é a cápsula mínima (0,7 m) no lugar do corpo, e as pernas do visual podem entrar em paredes.
 
-## M3D-02 — itens vindos do M3D-01
-- ⬜ `core/mundo/relogio.gd` (lógica do `dia_noite`) + teste.
-- ⬜ Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases).
-- ⬜ Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`.
+## M3D-02.1 — Preparação gráfica ✅ aprovada pelo Victor após playtest (30/11/2026)
+- ✅ Laboratório `mundo3d/lugares/benchmark/benchmark.tscn`: terreno de 100 × 100 m e 260 blocos de carga, determinístico; reaproveita jogador, câmera, controles e monitor. A cena do M3D-01 ficou intacta.
+- ✅ `ponte/graficos.gd` + `data/graficos/perfis.json`: perfis Baixo/Médio/Alto e opções de sombras, escala, AA, distância, SSAO, brilho, neblina simples e V-Sync. Nada automático; avisos por renderizador. Tela F2 (`ui/telas/graficos/`). Ação "graficos" nos Controles.
+- ✅ Benchmark padronizado (`data/graficos/benchmark.json`, coletor com média, mínimo e 1% low); pela tela ou pela linha de comando, nos três renderizadores. Resultados em `docs/DESEMPENHO.md`.
+- ✅ Pasta de dados própria (`afterkin_3d`): o 3D usava a mesma pasta `user://` do 2D, e o `configuracoes.cfg` tinha o mesmo nome. O arquivo do 2D não foi alterado.
+- ✅ `_teste_graficos`: 41 verificações. Regressão: 161 na Godot + 15 no Blender.
+- ✅ Conflito de escopo decidido: vale o escopo oficial. Subetapas reorganizadas no `ROADMAP.md` (02.2 núcleo + lógica do relógio, 02.3 itens, 02.4 sobrevivência, 02.5 HUD/diário/save, 02.6 ciclo solar, 02.7 benchmark CC0 e integração). Arte definitiva fica no M3D-04/05.
+- ✅ Forward+ mantido como renderizador principal experimental; perfis seguem configuráveis. Os números do benchmark são referência inicial, não o desempenho do jogo final.
+- 💭 Revisar os valores dos perfis no benchmark final (02.7), com carga representativa.
+
+## M3D-02 — próximas subetapas
+- ⬜ 02.2 `PersonagemDados` e núcleo de gameplay + `core/mundo/relogio.gd` (lógica do `dia_noite`, vinda do M3D-01) e testes.
+- ⬜ 02.3 Itens, inventário, loot e fabricar.
+- ⬜ 02.4 Água, fogueira, cama, doenças e infecção (+ sangue).
+- ⬜ 02.5 HUD, diário, Missões, menu ESC, modo dev (F1) e save/load.
+- ⬜ 02.6 Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases), vindo do M3D-01.
+- 🔄 02.7 Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`: metodologia e ferramenta prontas (02.1). Baixar as texturas pede o ok do Victor.
 
 ## Referências artísticas 3D (28/11/2026)
 - ✅ Biblioteca (folhas 00 a 44 e folhas conjuntas) organizada em `docs/referencias/3d/` (12 categorias, 45 imagens) com `INDICE_REFERENCIAS.md`; imagens no Git LFS. Aprovada pelo Victor (`20535ac`).

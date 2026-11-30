@@ -22,6 +22,18 @@ Transferidos para o M3D-02 (decisão do Victor): relógio de 6 fases, ciclo e fa
 - Rotação da câmera em passos de 45°/90° como opção, para testar (ficou 90°, teclas `,` e `.`).
 
 ## M3D-02 — Núcleo copiado (sem arte)
+Subetapas internas (decididas pelo Victor em 30/11/2026; o escopo oficial do marco não muda):
+- **02.1** Preparação gráfica ✅ aprovada (laboratório, perfis Baixo/Médio/Alto, benchmark padronizado). Forward+ segue como renderizador principal experimental.
+- **02.2** `PersonagemDados` e núcleo de gameplay, **com a lógica do relógio de 6 fases** (`core/mundo/relogio.gd`, sem visual). Ajuste de dependência: sede no calor da tarde, sono de 6–7 h, infecção de 48 h e as necessidades por hora contam o tempo de jogo, então o relógio vem antes da sobrevivência.
+- **02.3** Itens e inventário (mochila, loot, fabricar).
+- **02.4** Sobrevivência: água, fogueira, cama, doenças e infecção (+ sangue).
+- **02.5** HUD, diário, painel Missões, menu ESC, modo dev e salvamento.
+- **02.6** Ciclo solar: sol/lua e WorldEnvironment das 6 fases, ligados ao relógio da 02.2.
+- **02.7** Benchmark com texturas CC0 e integração (comparação final Forward+/Mobile/Compatibility). Baixar as texturas CC0 pede o ok do Victor na hora.
+
+Modelos, terrenos e vegetação definitivos continuam no M3D-04 e no M3D-05.
+
+Escopo oficial do marco:
 - Vindos do M3D-01: relógio de 6 fases (`core/mundo/relogio.gd`, lógica do `dia_noite`), ciclo e fases do sol (WorldEnvironment por fase) e benchmark Forward+/Mobile/Compatibility (Baixo/Médio) com texturas CC0 → `docs/DESEMPENHO.md`. **Medir fps no PC do Victor.**
 - `PersonagemDados`: vitais, fome, sede, fôlego, cansaço, peso.
 - Itens, inventário e UI da mochila, loot e fabricar.

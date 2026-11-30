@@ -19,7 +19,7 @@ const ACOES := [
 	["carregar_rapido", "Carregar a partida salva"], ["menu", "Menu / configurações"],
 	["camera_girar_esq", "Girar a câmera para a esquerda"], ["camera_girar_dir", "Girar a câmera para a direita"],
 	["camera_zoom_mais", "Aproximar a câmera"], ["camera_zoom_menos", "Afastar a câmera"],
-	["monitor_desempenho", "Monitor de desempenho"]]
+	["monitor_desempenho", "Monitor de desempenho"], ["graficos", "Configurações gráficas"]]
 
 ## Tecla padrão de cada ação: {"tecla": código físico} ou {"mouse": botão}. As do 2D são as do project.godot dele.
 const PADROES := {
@@ -31,7 +31,7 @@ const PADROES := {
 	"menu": {"tecla": KEY_ESCAPE},
 	"camera_girar_esq": {"tecla": KEY_COMMA}, "camera_girar_dir": {"tecla": KEY_PERIOD},
 	"camera_zoom_mais": {"mouse": MOUSE_BUTTON_WHEEL_UP}, "camera_zoom_menos": {"mouse": MOUSE_BUTTON_WHEEL_DOWN},
-	"monitor_desempenho": {"tecla": KEY_F3}}
+	"monitor_desempenho": {"tecla": KEY_F3}, "graficos": {"tecla": KEY_F2}}
 
 static var _padroes: Dictionary = {}        ## ação -> Array[InputEvent] padrão
 static var _carregado: bool = false

@@ -1,0 +1,19 @@
+{
+	"_comentario": "Metodologia padronizada do benchmark (M3D-02.1). Mesma cena, semente, câmera, percurso e duração em todas as medições. V-Sync é desligado só durante a medição e volta ao valor do jogador no fim.",
+	"versao": 1,
+	"resolucao": [1920, 1080],
+	"semente_cena": 2026,
+	"aquecimento_s": 5.0,
+	"duracao_s": 60.0,
+	"vsync_durante": false,
+	"camera": {"inclinacao": 55.0, "fov": 32.0, "giro": 45.0},
+	"velocidade_m_s": 6.0,
+	"percurso": [
+		{"p": [0, 0], "distancia": 22},
+		{"p": [35, -35], "distancia": 22},
+		{"p": [35, 35], "distancia": 30},
+		{"p": [-35, 35], "distancia": 40},
+		{"p": [-35, -35], "distancia": 40},
+		{"p": [0, 0], "distancia": 22}
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"_comentario": "Perfis gráficos EXPERIMENTAIS (M3D-02.1). O jogador escolhe; nada muda sozinho. Efeitos pesados (SDFGI, VoxelGI, SSR, neblina volumétrica) não entram em nenhum perfil. Valores revisados no benchmark final (M3D-02.7).",
+	"padrao": "medio",
+	"opcoes": {
+		"sombras": ["desligadas", "baixa", "media", "alta"],
+		"escala_render": [0.5, 0.67, 0.75, 0.85, 1.0],
+		"modo_escala": ["bilinear", "fsr1"],
+		"antialiasing": ["nenhum", "fxaa", "msaa2", "msaa4", "taa"],
+		"distancia_render": [80, 120, 180, 250],
+		"oclusao_ambiental": ["desligada", "baixa", "media"],
+		"brilho": [false, true],
+		"neblina": [false, true],
+		"vsync": [false, true]
+	},
+	"perfis": {
+		"baixo": {"sombras": "baixa", "escala_render": 0.75, "modo_escala": "fsr1", "antialiasing": "fxaa", "distancia_render": 120, "oclusao_ambiental": "desligada", "brilho": false, "neblina": false, "vsync": true},
+		"medio": {"sombras": "media", "escala_render": 1.0, "modo_escala": "bilinear", "antialiasing": "msaa2", "distancia_render": 180, "oclusao_ambiental": "desligada", "brilho": true, "neblina": false, "vsync": true},
+		"alto": {"sombras": "alta", "escala_render": 1.0, "modo_escala": "bilinear", "antialiasing": "taa", "distancia_render": 250, "oclusao_ambiental": "baixa", "brilho": true, "neblina": true, "vsync": true}
+	},
+	"sombras": {
+		"desligadas": {"ativa": false},
+		"baixa": {"ativa": true, "atlas": 1024, "cascatas": 1, "distancia": 40, "filtro": 0},
+		"media": {"ativa": true, "atlas": 2048, "cascatas": 2, "distancia": 60, "filtro": 1},
+		"alta": {"ativa": true, "atlas": 4096, "cascatas": 4, "distancia": 100, "filtro": 2}
+	}
+}
