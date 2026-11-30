@@ -1,6 +1,6 @@
 # Afterkin 3D — Roadmap
 
-Os marcos se chamam M3D-xx. Cada marco termina com algo jogável ou medível e um commit. Cada marco de design termina com playtest do Victor. As perguntas em aberto estão em `DECISOES_DESIGN.md` A6; pergunte antes da etapa que depender delas.
+Os marcos oficiais são M3D-00 a M3D-07. Um marco pode ser dividido em subetapas internas (M3D-02.1, M3D-02.2...), que só organizam a implementação e os testes, sem mudar o escopo. Cada marco termina com algo jogável ou medível e um commit. Cada marco de design termina com playtest do Victor. As perguntas em aberto estão em `DECISOES_DESIGN.md` A6; pergunte antes da etapa que depender delas.
 
 ## M3D-00 — Preparação (sem gameplay)
 - Criar o projeto Godot 4.7 (Forward+) na pasta nova, com Git novo.

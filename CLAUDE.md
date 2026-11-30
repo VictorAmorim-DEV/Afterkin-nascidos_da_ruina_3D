@@ -33,7 +33,7 @@ Acer Nitro 5, Ryzen 7 4800 (2,9 GHz), **GTX 1650 4 GB**, 16 GB de RAM. Meta: 108
 - Fonte em `art_source/`, saída GLB em `assets/modelos/`, scripts em `tools/blender/`. Detalhes em `docs/PIPELINE_BLENDER.md`.
 
 ## Marcos
-Os marcos se chamam **M3D-xx** (M3D-00, M3D-01...), um por vez, cada um aprovado pelo Victor antes do próximo.
+Os marcos oficiais são **M3D-00 a M3D-07** (`docs/ROADMAP.md`), um por vez, cada um aprovado pelo Victor antes do próximo. **Subetapas internas** (M3D-02.1, M3D-02.2...) só organizam a implementação e os testes dentro de um marco: não mudam o escopo nem a numeração oficial.
 
 ## Qual documento ler (só o necessário para a tarefa)
 | Tarefa | Ler |
