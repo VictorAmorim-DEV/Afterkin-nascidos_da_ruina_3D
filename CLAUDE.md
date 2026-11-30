@@ -28,6 +28,10 @@ Acer Nitro 5, Ryzen 7 4800 (2,9 GHz), **GTX 1650 4 GB**, 16 GB de RAM. Meta: 108
 - Executável: `C:\Users\victo\OneDrive\Área de Trabalho\Godot\Godot_v4.7.2-stable_win64_console.exe`
 - Sem janela: `<exe> --headless --path . --quit-after 300`. Testes: `<exe> --headless --path . --script tests/<teste>.gd`.
 
+## Blender (pipeline de assets)
+- Executável: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (5.3.0). Sem janela: `<blender> -b --factory-startup -P tools/blender/<script>.py -- <args>`.
+- Fonte em `art_source/`, saída GLB em `assets/modelos/`, scripts em `tools/blender/`. Detalhes em `docs/PIPELINE_BLENDER.md`.
+
 ## Marcos
 Os marcos se chamam **M3D-xx** (M3D-00, M3D-01...), um por vez, cada um aprovado pelo Victor antes do próximo.
 
@@ -41,6 +45,7 @@ Os marcos se chamam **M3D-xx** (M3D-00, M3D-01...), um por vez, cada um aprovado
 | Imagem de referência de arte (modelo, cenário, UI, VFX) | `docs/referencias/3d/INDICE_REFERENCIAS.md` → abrir só as imagens da tarefa |
 | O que fazer agora e depois | `docs/ROADMAP.md` + `docs/PENDENCIAS.md` |
 | Onde fica cada coisa, pastas, convenções de nomes e assets | `docs/ARQUITETURA.md` |
+| Preparar/importar um modelo 3D (Blender → GLB → Godot) | `docs/PIPELINE_BLENDER.md` |
 | Unidades, desempenho, rede, testes | `docs/PADRAO_TECNICO.md` |
 | Portar um sistema do 2D | `docs/INDICE_CODIGO_2D.md` → depois abra só o script indicado no 2D |
 

@@ -1,0 +1,10 @@
+{
+	"_comentario": "Teto de triângulos do LOD 0 por categoria (preset Médio). Fonte: docs/PADRAO_TECNICO.md §5. 'provisorio' = ainda não decidido no padrão; revisar na fatia visual (M3D-04). O pipeline só AVISA quando passa; reduz só com --reduzir.",
+	"personagens": {"tris": 25000, "nota": "personagem principal 15–25 mil; NPC com nome 8–15 mil"},
+	"criaturas": {"tris": 8000, "nota": "criatura de horda 4–8 mil"},
+	"props": {"tris": 3000, "nota": "prop comum 0,5–3 mil"},
+	"construcoes": {"tris": 20000, "nota": "provisorio: por módulo/casa inteira"},
+	"veiculos": {"tris": 15000, "nota": "provisorio"},
+	"vegetacao": {"tris": 5000, "nota": "provisorio: por árvore; MultiMesh e LOD agressivo"},
+	"_teste": {"tris": 6000, "nota": "assets de teste do pipeline"}
+}

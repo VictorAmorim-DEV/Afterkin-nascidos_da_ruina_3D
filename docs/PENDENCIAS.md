@@ -47,5 +47,29 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ✅ Biblioteca (folhas 00 a 44 e folhas conjuntas) organizada em `docs/referencias/3d/` (12 categorias, 45 imagens) com `INDICE_REFERENCIAS.md`; imagens no Git LFS. Aprovada pelo Victor (`20535ac`).
 - ✅ Duplicata exata dos sobreviventes removida com autorização; a Ref. 20 Rev. 01 fica como referência secundária; a Rev. 02 (principal) foi conferida visualmente.
 
+## Pipeline Blender (29–30/11/2026)
+- ✅ Blender 5.3.0 verificado (headless + bpy). `tools/blender/`:
+  - `preparar_asset` com padrão **preservar** (partes, hierarquia, origens, vazios, esqueletos, pesos, shape keys, animações);
+  - `--juntar` e `--reduzir` opcionais, nunca em malha com esqueleto;
+  - teto de triângulos por categoria em `orcamento_tris.json`;
+  - fonte nunca sobrescrita (hash conferido);
+  - licença registrada automaticamente.
+  - Testes: `teste_pipeline` (prop), `teste_preservacao` (15 verificações) e `_teste_pipeline_glb` na Godot (26). Doc: `docs/PIPELINE_BLENDER.md`. Aprovado pelo Victor. (hash no commit do pipeline)
+
+## M3D-04 — itens do pipeline de arte (personagens, rig, animação, texturas)
+- ⬜ Rig humanoide padrão e retarget no `SkeletonProfileHumanoid`; o mesmo esqueleto para humano e vampiro (corpo-base independente).
+- ⬜ Animações por rig (biblioteca em `assets/animacoes/<rig>/`): parado, andar, correr, agachar, deitar e pular, as posturas do M3D-01.
+- ⬜ Roupas e equipamentos modulares no mesmo esqueleto (pesos transferidos), trocáveis em jogo.
+- ⬜ Texturização PBR: bake alta → baixa, mapas `_albedo/_normal/_orm`, tamanhos de `ARQUITETURA.md` §4, atlas e trim sheets.
+- ⬜ Troca automática dos materiais do GLB pelos `.tres` compartilhados (script de importação da Godot).
+- ⬜ Trocar a cápsula pelo modelo do jogador: o visual atual olha para -Z, e os modelos chegam olhando para +Z (MODEL_FRONT). Girar o nó `Visual` 180°.
+- ⬜ Revisar os tetos provisórios de `orcamento_tris.json` (construções, veículos, vegetação) com o teste de desempenho da fatia.
+
+## M3D-05 — itens do pipeline de arte
+- ⬜ Vegetação: kits em MultiMesh, LOD agressivo e impostores; texturas de terreno.
+
+## M3D-07 — itens do pipeline de arte
+- ⬜ Rigs próprios das espécies Bestiais (lobisomem, homem-rato) e animações de transformação (marcos 4 e 5).
+
 ## Decisões em aberto
 Ver `docs/DECISOES_DESIGN.md` A6 (1, 2 parcial, 4, 5, 6).

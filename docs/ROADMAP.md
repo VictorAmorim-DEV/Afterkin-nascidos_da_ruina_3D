@@ -40,6 +40,7 @@ Transferidos para o M3D-02 (decisão do Victor): relógio de 6 fases, ciclo e fa
 ## M3D-04 — Fatia visual (decide o visual e o orçamento)
 - A rua da Vila com arte final: muro, portões, torres, casas, carros, postes, mato.
 - Um humano e um vampiro animados.
+- Pipeline avançado de personagens no Blender: rig padrão e retarget, biblioteca de animações, roupas modulares, bake de texturas PBR (ver `PIPELINE_BLENDER.md` e `PENDENCIAS.md`).
 - Rever a colisão do personagem deitado com o modelo definitivo (pendência do M3D-01).
 - Luz das 6 fases.
 - **Teste de desempenho:** a noite do ataque com 15 vampiros e 7 NPCs, na meta de `PADRAO_TECNICO.md` §5.

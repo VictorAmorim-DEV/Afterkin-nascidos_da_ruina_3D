@@ -19,16 +19,15 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 
-[physics]
-
-common/physics_interpolation=true
-
-3d/physics_engine="Jolt Physics"
-
 [layer_names]
 
 3d_physics/layer_1="mundo"
 3d_physics/layer_2="jogadores"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 

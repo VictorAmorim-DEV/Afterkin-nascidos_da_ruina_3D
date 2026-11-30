@@ -53,7 +53,7 @@ res://
     audio/               musica/, efeitos/, ambiente/
     ui/                  icones/, fontes/
   tests/                 _teste_<sistema>.gd (regressão; não se apagam), util/, benchmark/
-  tools/                 scripts de importação, geração e conversão
+  tools/                 scripts de importação, geração e conversão (blender/: pipeline de assets, ver PIPELINE_BLENDER.md)
   art_source/            ARQUIVOS-FONTE DE ARTE (.blend, .spp, .psd, texturas em alta), com .gdignore e no Git LFS
     <categoria>/<asset>/ espelha assets/modelos/; exporta para lá
   docs/                  documentos + PENDENCIAS.md + DESEMPENHO.md + referencias/
