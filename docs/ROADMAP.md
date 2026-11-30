@@ -23,7 +23,7 @@ Transferidos para o M3D-02 (decisão do Victor): relógio de 6 fases, ciclo e fa
 
 ## M3D-02 — Núcleo copiado (sem arte)
 Subetapas internas (decididas pelo Victor em 30/11/2026; o escopo oficial do marco não muda):
-- **02.1** Preparação gráfica ✅ aprovada (laboratório, perfis Baixo/Médio/Alto, benchmark padronizado). Forward+ segue como renderizador principal experimental.
+- **02.1** Preparação gráfica ✅ aprovada, `c858ab5` (laboratório, perfis Baixo/Médio/Alto, benchmark padronizado). Forward+ segue como renderizador principal experimental.
 - **02.2** `PersonagemDados` e núcleo de gameplay, **com a lógica do relógio de 6 fases** (`core/mundo/relogio.gd`, sem visual). Ajuste de dependência: sede no calor da tarde, sono de 6–7 h, infecção de 48 h e as necessidades por hora contam o tempo de jogo, então o relógio vem antes da sobrevivência.
 - **02.3** Itens e inventário (mochila, loot, fabricar).
 - **02.4** Sobrevivência: água, fogueira, cama, doenças e infecção (+ sangue).

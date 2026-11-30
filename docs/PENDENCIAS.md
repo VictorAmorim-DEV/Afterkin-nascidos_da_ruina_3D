@@ -38,7 +38,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 ## M3D-04 — itens vindos do M3D-01
 - ⬜ Rever a colisão do personagem deitado com o modelo definitivo: hoje é a cápsula mínima (0,7 m) no lugar do corpo, e as pernas do visual podem entrar em paredes.
 
-## M3D-02.1 — Preparação gráfica ✅ aprovada pelo Victor após playtest (30/11/2026)
+## M3D-02.1 — Preparação gráfica ✅ aprovada pelo Victor após playtest (30/11/2026) — `c858ab5`
 - ✅ Laboratório `mundo3d/lugares/benchmark/benchmark.tscn`: terreno de 100 × 100 m e 260 blocos de carga, determinístico; reaproveita jogador, câmera, controles e monitor. A cena do M3D-01 ficou intacta.
 - ✅ `ponte/graficos.gd` + `data/graficos/perfis.json`: perfis Baixo/Médio/Alto e opções de sombras, escala, AA, distância, SSAO, brilho, neblina simples e V-Sync. Nada automático; avisos por renderizador. Tela F2 (`ui/telas/graficos/`). Ação "graficos" nos Controles.
 - ✅ Benchmark padronizado (`data/graficos/benchmark.json`, coletor com média, mínimo e 1% low); pela tela ou pela linha de comando, nos três renderizadores. Resultados em `docs/DESEMPENHO.md`.
