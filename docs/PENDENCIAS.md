@@ -54,7 +54,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - teto de triângulos por categoria em `orcamento_tris.json`;
   - fonte nunca sobrescrita (hash conferido);
   - licença registrada automaticamente.
-  - Testes: `teste_pipeline` (prop), `teste_preservacao` (15 verificações) e `_teste_pipeline_glb` na Godot (26). Doc: `docs/PIPELINE_BLENDER.md`. Aprovado pelo Victor. (hash no commit do pipeline)
+  - Testes: `teste_pipeline` (prop), `teste_preservacao` (15 verificações) e `_teste_pipeline_glb` na Godot (26). Doc: `docs/PIPELINE_BLENDER.md`. Aprovado pelo Victor (`f537e08`).
 
 ## M3D-04 — itens do pipeline de arte (personagens, rig, animação, texturas)
 - ⬜ Rig humanoide padrão e retarget no `SkeletonProfileHumanoid`; o mesmo esqueleto para humano e vampiro (corpo-base independente).
