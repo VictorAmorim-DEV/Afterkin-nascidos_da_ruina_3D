@@ -73,7 +73,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ⬜ 02.6 Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases), vindo do M3D-01.
 - 🔄 02.7 Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`: metodologia e ferramenta prontas (02.1). Baixar as texturas pede o ok do Victor.
 
-## M3D-02.2 — PersonagemDados, núcleo e lógica temporal ✅ aprovada pelo Victor após playtest (30/11/2026)
+## M3D-02.2 — PersonagemDados, núcleo e lógica temporal ✅ aprovada pelo Victor após playtest (30/11/2026) — `55588b5`
 - ✅ `core/mundo/relogio.gd` (do `dia_noite.gd` do 2D, só a lógica): 6 fases e horários, dia de 40 min (0,6 min/s), 08:00 no dia 1, temperatura e calor.
   - É a única contagem de tempo de jogo: `tempo_passou(horas, pulado)`, `hora_mudou`, `fase_mudou` e `dia_mudou`.
   - Avanço controlado com `avancar()`, que vale mesmo pausado; pausa e escala para playtest; `para_dict()`.
