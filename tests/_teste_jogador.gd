@@ -12,6 +12,8 @@ func rodar() -> void:
 	root.add_child(cena)
 	j = cena.get_node("Jogador")
 	cam = cena.get_node("CameraRig")
+	# Aqui se testa só o corpo: os vitais (fôlego, M3D-02.2) ficam desligados. A ligação está no _teste_personagem.
+	(j.get_node("Vitais") as Node).process_mode = Node.PROCESS_MODE_DISABLED
 	await fisica(2)
 	checa(Jogadores.local() == j, "o jogador da cena é o local")
 
@@ -46,7 +48,7 @@ func rodar() -> void:
 	# --- correr ---
 	_posicionar(Vector3(0, 0, 4))
 	r = await _segurar(["move_down", "run"], 1.5)
-	checa(perto(r["vel"], j.vel_correr, 0.05) and j.correndo, "correndo a %.2f m/s" % r["vel"])
+	checa(perto(r["vel"], j.vel_correr, 0.05) and j.correndo and j.estado_movimento == Jogador.EstadoMov.CORRENDO, "correndo a %.2f m/s (estado: correndo)" % r["vel"])
 	checa(_alinhado(r["desloc"], -_frente_da_camera()), "S anda para trás da câmera")
 	_soltar_tudo()
 
@@ -76,9 +78,14 @@ func rodar() -> void:
 	_apertar_uma_vez("crouch")
 	await fisica(2)
 	checa(j.agachado and perto(j.altura_atual(), 1.2, 0.01), "Ctrl agacha (altura 1,2 m)")
+	r = await _segurar(["move_up"], 1.5)
+	checa(perto(r["vel"], j.vel_agachado, 0.05) and j.estado_movimento == Jogador.EstadoMov.AGACHADO_ANDANDO, "agachado anda a %.2f m/s" % r["vel"])
 	r = await _segurar(["move_up", "run"], 1.5)
-	checa(perto(r["vel"], j.vel_agachado, 0.05) and not j.correndo, "agachado anda a %.2f m/s, mesmo segurando Shift" % r["vel"])
+	checa(perto(r["vel"], j.vel_agachado_rapido, 0.05) and j.rapido and not j.correndo, "agachado + Shift: rápido a %.2f m/s" % r["vel"])
+	checa(j.agachado and perto(j.altura_atual(), 1.2, 0.01) and j.estado_movimento == Jogador.EstadoMov.AGACHADO_RAPIDO, "o Shift não levanta (altura 1,2 m, estado agachado rápido)")
 	_soltar_tudo()
+	await fisica(40)
+	checa(j.estado_movimento == Jogador.EstadoMov.AGACHADO_PARADO, "parado agachado")
 	_apertar_uma_vez("crouch")
 	await fisica(2)
 	checa(not j.agachado and perto(j.altura_atual(), 1.8, 0.01), "Ctrl de novo levanta (1,8 m)")
@@ -90,8 +97,8 @@ func rodar() -> void:
 	checa(j.global_position.z > 10.8, "em pé bate no teto do túnel (z = %.2f)" % j.global_position.z)
 	_soltar_tudo()
 	j.definir_agachado(true)
-	r = await _segurar(["move_up"], 3.5)
-	checa(j.global_position.z < 9.0, "agachado entra no túnel (z = %.2f)" % j.global_position.z)
+	r = await _segurar(["move_up", "run"], 2.0)
+	checa(j.global_position.z < 9.0 and j.agachado and perto(j.altura_atual(), 1.2, 0.01), "agachado rápido entra no túnel sem levantar (z = %.2f)" % j.global_position.z)
 	_soltar_tudo()
 	await fisica(5)
 	checa(not j.cabe_em_pe() and not j.definir_agachado(false) and j.agachado, "embaixo do teto não levanta")
@@ -107,8 +114,8 @@ func rodar() -> void:
 
 	# --- rampa de 20° sobe; de 55° não ---
 	_posicionar(Vector3(-24, 0, -6))
-	r = await _segurar(["move_up", "run"], 4.5)
-	checa(j.global_position.y > 2.5, "sobe a rampa de 20° até a plataforma (y = %.2f)" % j.global_position.y)
+	r = await _segurar(["move_up", "run"], 2.8)     # a 4,5 m/s: tempo para subir sem passar da plataforma
+	checa(j.global_position.y > 2.5, "sobe a rampa de 20° até a plataforma (y = %.2f, ymax %.2f, z %.2f)" % [j.global_position.y, r["ymax"], j.global_position.z])
 	_soltar_tudo()
 	_posicionar(Vector3(26, 0, -2.5))
 	r = await _segurar(["move_up", "run"], 3.0)
@@ -150,8 +157,11 @@ func rodar() -> void:
 	_apertar_uma_vez("prone")
 	await fisica(2)
 	checa(j.deitado and perto(j.altura_atual(), 0.7, 0.01), "Z deita (altura 0,7 m)")
+	r = await _segurar(["move_up"], 1.5)
+	checa(perto(r["vel"], j.vel_deitado, 0.03) and j.estado_movimento == Jogador.EstadoMov.RASTEJANDO, "rasteja a %.2f m/s" % r["vel"])
 	r = await _segurar(["move_up", "run"], 1.5)
-	checa(perto(r["vel"], j.vel_deitado, 0.03) and not j.correndo, "deitado anda a %.2f m/s, mesmo com Shift" % r["vel"])
+	checa(perto(r["vel"], j.vel_deitado_rapido, 0.03) and j.rapido and not j.correndo, "deitado + Shift: rasteja rápido a %.2f m/s" % r["vel"])
+	checa(j.deitado and perto(j.altura_atual(), 0.7, 0.01) and j.estado_movimento == Jogador.EstadoMov.RASTEJANDO_RAPIDO, "o Shift não levanta (altura 0,7 m, estado rastejando rápido)")
 	_soltar_tudo()
 	_apertar_uma_vez("prone")
 	await fisica(2)

@@ -2,18 +2,28 @@ class_name Jogador
 extends CharacterBody3D
 ## Corpo 3D do jogador. Só aplica INTENÇÕES (direção no chão, correr, postura, pulo): não lê teclado nem câmera.
 ## Quem preenche as intenções é um controlador (controlador_local.gd agora; um de rede depois).
-## Não conhece sistemas de gameplay (fôlego, peso, doença...). Eles entram depois como fatores de velocidade.
+## Não conhece sistemas de gameplay (fôlego, peso, doença...): o VitaisJogador escreve só os fatores abaixo.
 
 signal postura_mudou(postura: int)
+signal pulou
+signal estado_movimento_mudou(estado: int)
 
 enum Postura { EM_PE, AGACHADO, DEITADO }
+## Estado de movimento para as animações 3D futuras (postura x parado / normal / rápido, e no ar).
+enum EstadoMov { PARADO, ANDANDO, CORRENDO, AGACHADO_PARADO, AGACHADO_ANDANDO, AGACHADO_RAPIDO,
+	DEITADO_PARADO, RASTEJANDO, RASTEJANDO_RAPIDO, NO_AR }
+const NOMES_ESTADO: Array[String] = ["parado", "andando", "correndo", "agachado parado", "agachado andando",
+	"agachado rápido", "deitado parado", "rastejando", "rastejando rápido", "no ar"]
 
-## Velocidades do 2D convertidas (78, 128, 42 e 19 u/s; aceleração 300 e frenagem 420 u/s²; 1 m = 49,48 u).
+## Velocidades EXPERIMENTAIS do 3D (decisão do Victor, 30/11/2026; substituem as do 2D). O Shift é o modo rápido
+## da postura atual e nunca muda a postura. Aceleração e frenagem continuam as do 2D (300 e 420 u/s²).
 @export_group("Velocidades")
-@export var vel_andar: float = 1.58         ## m/s
-@export var vel_correr: float = 2.59        ## m/s
-@export var vel_agachado: float = 0.85      ## m/s
-@export var vel_deitado: float = 0.38       ## m/s
+@export var vel_andar: float = 1.8           ## m/s
+@export var vel_correr: float = 4.5          ## m/s (em pé + Shift)
+@export var vel_agachado: float = 0.9        ## m/s
+@export var vel_agachado_rapido: float = 1.8 ## m/s (agachado + Shift, sem levantar)
+@export var vel_deitado: float = 0.38        ## m/s (rastejar)
+@export var vel_deitado_rapido: float = 0.75 ## m/s (deitado + Shift, sem levantar)
 @export var aceleracao: float = 6.06        ## m/s²
 @export var frenagem: float = 8.49          ## m/s²
 @export_group("Corpo")
@@ -39,13 +49,23 @@ var agachado: bool:
 	get: return postura == Postura.AGACHADO
 var deitado: bool:
 	get: return postura == Postura.DEITADO
-var correndo: bool = false
+## Modo rápido ligado (Shift + direção, com fôlego), em qualquer postura.
+var rapido: bool = false
+## Correr = modo rápido em pé (nome do 2D).
+var correndo: bool:
+	get: return rapido and postura == Postura.EM_PE
+var estado_movimento: EstadoMov = EstadoMov.PARADO
 ## Velocidade horizontal no plano do chão (m/s).
 var vel_plano: Vector2 = Vector2.ZERO
 ## Para onde o corpo olha (radianos, em torno de Y; 0 = -Z).
 var face: float = 0.0
 ## Quantas vezes subiu um degrau (para os testes e o monitor).
 var degraus_subidos: int = 0
+
+# --- fatores dos sistemas de gameplay (escritos pelo VitaisJogador; padrão = sem efeito) ---
+var pode_correr: bool = true
+var pode_pular: bool = true
+var fator_velocidade: float = 1.0
 
 @onready var _colisao: CollisionShape3D = $Colisao
 @onready var _visual: Node3D = $Visual
@@ -74,7 +94,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var dir: Vector2 = intencao_dir.limit_length(1.0)
 	var movendo: bool = dir.length_squared() > 0.0001
-	correndo = intencao_correr and movendo and postura == Postura.EM_PE
+	rapido = intencao_correr and movendo and pode_correr
 
 	var alvo: Vector2 = dir * velocidade_atual()
 	vel_plano = Jogador.acelerar(vel_plano, alvo, aceleracao if movendo else frenagem, delta)
@@ -82,9 +102,10 @@ func _physics_process(delta: float) -> void:
 	var no_chao: bool = is_on_floor()
 	if _pulo_pedido:
 		_pulo_pedido = false
-		if no_chao and postura == Postura.EM_PE:
+		if no_chao and postura == Postura.EM_PE and pode_pular:
 			velocity.y = sqrt(2.0 * _gravidade * altura_pulo)
 			no_chao = false
+			pulou.emit()
 	if not no_chao:
 		velocity.y -= _gravidade * delta
 	velocity.x = vel_plano.x
@@ -99,21 +120,52 @@ func _physics_process(delta: float) -> void:
 
 	if movendo:
 		_virar_para(dir, delta)
+	var novo: EstadoMov = _calcular_estado()
+	if novo != estado_movimento:
+		estado_movimento = novo
+		estado_movimento_mudou.emit(novo)
 
 
-## Velocidade máxima do estado atual (m/s). Os sistemas futuros entram aqui como fatores.
+## Velocidade máxima do estado atual (m/s), já com o fator dos sistemas de gameplay.
 func velocidade_atual() -> float:
+	var v: float = vel_correr if rapido else vel_andar
+	match postura:
+		Postura.AGACHADO: v = vel_agachado_rapido if rapido else vel_agachado
+		Postura.DEITADO: v = vel_deitado_rapido if rapido else vel_deitado
+	return v * fator_velocidade
+
+
+## Velocidade normal (sem Shift) da postura atual, sem fatores.
+func velocidade_normal_postura() -> float:
 	match postura:
 		Postura.AGACHADO: return vel_agachado
 		Postura.DEITADO: return vel_deitado
-	return vel_correr if correndo else vel_andar
+	return vel_andar
+
+
+## Está mesmo se deslocando no modo rápido? Segurar Shift parado, ou empurrando uma parede, não conta.
+## É isto que gasta o fôlego.
+func deslocando_rapido() -> bool:
+	return rapido and vel_plano.length() > velocidade_normal_postura() * 0.5
+
+
+func _calcular_estado() -> EstadoMov:
+	if not is_on_floor() and absf(velocity.y) > 0.5:
+		return EstadoMov.NO_AR
+	var base: int = 0
+	match postura:
+		Postura.AGACHADO: base = EstadoMov.AGACHADO_PARADO
+		Postura.DEITADO: base = EstadoMov.DEITADO_PARADO
+	if vel_plano.length() <= 0.1:
+		return base as EstadoMov
+	return (base + (2 if deslocando_rapido() else 1)) as EstadoMov
 
 
 ## Pede um pulo. Se não está em pé, primeiro levanta (como no 2D). Devolve se fez algo.
 func pedir_pulo() -> bool:
 	if postura != Postura.EM_PE:
 		return definir_postura(Postura.EM_PE)
-	if not is_on_floor():
+	if not is_on_floor() or not pode_pular:
 		return false
 	_pulo_pedido = true
 	return true

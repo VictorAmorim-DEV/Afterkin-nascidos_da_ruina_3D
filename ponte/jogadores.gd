@@ -4,6 +4,7 @@ extends RefCounted
 ## Os corpos se registram ao entrar na árvore e saem ao sair. Use no lugar de get_first_node_in_group("player").
 
 static var _lista: Array[Node3D] = []
+static var _dados: Dictionary = {}          ## corpo -> PersonagemDados (o estado lógico de cada jogador)
 
 
 static func registrar(corpo: Node3D) -> void:
@@ -13,6 +14,17 @@ static func registrar(corpo: Node3D) -> void:
 
 static func remover(corpo: Node3D) -> void:
 	_lista.erase(corpo)
+	_dados.erase(corpo)
+
+
+## O componente do corpo registra aqui os dados do personagem (VitaisJogador).
+static func definir_dados(corpo: Node3D, d: PersonagemDados) -> void:
+	_dados[corpo] = d
+
+
+## Estado lógico do personagem de um corpo (null se não tiver). A UI lê por aqui, sem tocar no corpo.
+static func dados_de(corpo: Node3D) -> PersonagemDados:
+	return _dados.get(corpo, null) as PersonagemDados
 
 
 ## Todos os jogadores válidos.
@@ -50,9 +62,13 @@ static func mais_perto(p: Vector2) -> Node3D:
 
 static func zerar() -> void:
 	_lista.clear()
+	_dados.clear()
 
 
 static func _limpar_invalidos() -> void:
 	for i in range(_lista.size() - 1, -1, -1):
 		if not is_instance_valid(_lista[i]):
 			_lista.remove_at(i)
+	for c in _dados.keys():
+		if not is_instance_valid(c):
+			_dados.erase(c)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://mundo3d/ambiente/ambiente.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://mundo3d/lugares/teste_cinza/geometria.tscn" id="2"]
@@ -6,8 +6,13 @@
 [ext_resource type="PackedScene" path="res://mundo3d/camera/camera_rig.tscn" id="4"]
 [ext_resource type="Script" path="res://ui/hud/monitor_desempenho.gd" id="5"]
 [ext_resource type="Script" path="res://ui/telas/controles/tela_controles.gd" id="6"]
+[ext_resource type="Script" path="res://mundo3d/ambiente/tempo_mundo.gd" id="7"]
+[ext_resource type="Script" path="res://ui/hud/diagnostico_personagem.gd" id="8"]
 
 [node name="TesteCinza" type="Node3D"]
+
+[node name="TempoMundo" type="Node" parent="."]
+script = ExtResource("7")
 
 [node name="Ambiente" parent="." instance=ExtResource("1")]
 
@@ -24,3 +29,6 @@ script = ExtResource("5")
 
 [node name="TelaControles" type="CanvasLayer" parent="."]
 script = ExtResource("6")
+
+[node name="DiagnosticoPersonagem" type="CanvasLayer" parent="."]
+script = ExtResource("8")

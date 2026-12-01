@@ -74,6 +74,77 @@ O código nasce "por jogador" desde o primeiro dia (regra do co-op, Parte B).
 | Co-op, vocabulário, raças, guerra, finais, infecção, cura, começo, ato 1, noite do ataque | "Marco 3 e o formato do jogo" |
 | Portão, controle, vistoria, disfarce, quarentena, quem nota | "Marco 3.5 — reação social" |
 
+## A8. Decisões do 3D que substituem regras do 2D
+Valem sobre a Parte B. Os valores **experimentais** se revisam em playtest.
+
+### Fôlego e movimento por postura (Victor, 30/11/2026, M3D-02.2; experimental)
+- **Shift = modo rápido da postura atual.** Nunca muda a postura e respeita a altura e as colisões dela.
+  - Substitui o 2D, em que só se corria em pé e correr levantava quem estava agachado ou deitado.
+  - Sem fôlego, volta à velocidade normal da postura, sem levantar.
+
+| Postura | WASD | Shift + WASD | Gasto de fôlego no modo rápido |
+|---|---|---|---|
+| Em pé | andar 1,8 m/s | correr 4,5 m/s | 100% da taxa de referência |
+| Agachado | 0,9 m/s | 1,8 m/s | 75% |
+| Deitado | rastejar 0,38 m/s | 0,75 m/s | 50% |
+
+- Substitui as velocidades do 2D (1,58 / 2,59 / 0,85 / 0,38 m/s). A aceleração e a frenagem continuam as do 2D.
+- **Fôlego** (humano saudável, descansado, sem modificadores):
+  - ~30 s de corrida com o fôlego cheio; recupera tudo em ~15 s parado e em ~30 s andando;
+  - depois da exaustão, volta a correr com **20%** do fôlego;
+  - exausto, anda 15% mais devagar.
+  - Substitui o 2D: 20/s correndo, recarga de 13 parado e 8 andando, saída da exaustão com 30.
+  - Agachado e deitado recarregam mais, na proporção do 2D (18 e 24 contra 13).
+- Só gasta fôlego o **deslocamento rápido efetivo**. Segurar Shift parado, ou empurrar uma parede, não gasta.
+- **Modificadores do 2D mantidos:**
+  - calor (+30% de gasto), sobrecarga e pulo (10);
+  - teto pelo cansaço, sede abaixo de 20 (recarga ×0,6) e exaustão (recarga ×0,8);
+  - espécie (zumbi −15%, rato +25%) e doença.
+- O extra de sede (+30%) e de cansaço (+60%) do 2D "correndo" agora vale para o modo rápido, escalado pelo gasto da postura (100%, 75%, 50%).
+- Sem condicionamento físico nem progressão.
+- Parâmetros:
+  - fôlego em `core/personagem/personagem_dados.gd` (`gasto_correr`, `consumo_*`, `regen_*`, `limite_exaustao`);
+  - velocidades em `entidades/jogador/jogador.gd` (`vel_*`).
+
+### Movimento e mira (Victor, 30/11/2026; a mira se implementa no M3D-03)
+- **Sem mirar (vale desde o M3D-01):**
+  - WASD é relativo à câmera, e o personagem se vira para onde anda;
+  - o cursor não gira o personagem nem muda a direção do deslocamento;
+  - o Shift é o modo rápido da postura.
+  - Substitui o 2D, em que o corpo seguia o mouse o tempo todo (`mirar_com_mouse`) e só se corria para a frente da mira.
+- **Mirando (segurar o botão direito):**
+  - o personagem gira só no plano horizontal para o cursor;
+  - WASD continua relativo à câmera, não à mira, e dá para andar de frente, de costas, de lado ou na diagonal mirando;
+  - girar a câmera mantém essa lógica;
+  - ao soltar, volta ao comportamento normal.
+- **Animações:** escolhem o clipe pela direção do deslocamento em relação à orientação do corpo (frente, costas, lados, diagonais).
+- A ação do botão direito é a **ação contextual de combate** (abaixo); a guarda do 2D deixa de ser uma tecla própria.
+
+### Ação contextual de combate (Victor, 30/11/2026; implementação no M3D-03)
+- **Uma ação só, remapeável (botão direito por padrão), para mira, guarda e escudo.** Sem tecla separada de guarda (nada de Alt).
+  - Substitui o `guard` do 2D.
+- **O que o botão direito faz depende do equipamento:**
+  - arma de fogo, arco ou outra arma de disparo → **mira**;
+  - punhos ou arma branca → **guarda** (postura de preparação para o combate);
+  - escudo na mão, com uma combinação de equipamentos compatível → **erguer o escudo** (postura defensiva).
+- **Movimento em combate:**
+  - com o botão direito pressionado, o corpo acompanha o cursor (só no plano horizontal);
+  - WASD continua relativo à câmera, com deslocamento para frente, de lado, de costas e na diagonal;
+  - sem o botão direito, vale o movimento normal já aprovado.
+- **Guarda e ataque:**
+  - a guarda **sem escudo não reduz dano** sozinha;
+  - o botão esquerdo ataca conforme o equipamento, e atacar tira o personagem da guarda durante o ataque;
+  - depois da animação e da recuperação, volta à guarda se o botão direito continuar pressionado; senão, volta ao normal.
+- **Escudos:**
+  - proteção **direcional frontal**, só quando o impacto acerta mesmo o escudo;
+  - a redução depende do material, da condição, da resistência e do tipo de ataque;
+  - impactos físicos, golpes corpo a corpo e projéteis se tratam de formas diferentes;
+  - um impacto pode gastar fôlego, desgastar o escudo e desequilibrar quem o segura;
+  - projéteis mais fortes podem atravessar ou destruir o escudo. **Proposta experimental:** um tiro de calibre .50 destrói escudos convencionais;
+  - tipos com características próprias: **improvisado**, **reforçado** e **balístico**;
+  - um ataque que tira o escudo da posição pode interromper a proteção por um tempo.
+- **Valores** (ângulos, reduções, resistências, durabilidade, custo de fôlego, desequilíbrio) se definem e se balanceiam no M3D-03.
+
 ### Notas sobre trechos da Parte B que o 3D já não segue
 - "1 tile = 64 u, 1 metro = 49,48 u", chunks de 1024 u, `IsoMath`, sprites, `CanvasModulate`: são do motor 2D. No 3D tudo é em **metros**.
 - "Uma única cidade da ilha e o entorno" (§12) e os lugares de início e respawn padrão (Q55): revisar quando o mapa menor for aprovado.

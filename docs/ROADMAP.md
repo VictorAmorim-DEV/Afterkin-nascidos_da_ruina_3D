@@ -24,7 +24,7 @@ Transferidos para o M3D-02 (decisão do Victor): relógio de 6 fases, ciclo e fa
 ## M3D-02 — Núcleo copiado (sem arte)
 Subetapas internas (decididas pelo Victor em 30/11/2026; o escopo oficial do marco não muda):
 - **02.1** Preparação gráfica ✅ aprovada, `c858ab5` (laboratório, perfis Baixo/Médio/Alto, benchmark padronizado). Forward+ segue como renderizador principal experimental.
-- **02.2** `PersonagemDados` e núcleo de gameplay, **com a lógica do relógio de 6 fases** (`core/mundo/relogio.gd`, sem visual). Ajuste de dependência: sede no calor da tarde, sono de 6–7 h, infecção de 48 h e as necessidades por hora contam o tempo de jogo, então o relógio vem antes da sobrevivência.
+- **02.2** ✅ aprovada (30/11/2026; 247 testes) `PersonagemDados` e núcleo de gameplay, **com a lógica do relógio de 6 fases** (`core/mundo/relogio.gd`, sem visual). Ajuste de dependência: sede no calor da tarde, sono de 6–7 h, infecção de 48 h e as necessidades por hora contam o tempo de jogo, então o relógio vem antes da sobrevivência. Inclui o ajuste experimental de fôlego e do Shift por postura (`DECISOES_DESIGN.md` A8).
 - **02.3** Itens e inventário (mochila, loot, fabricar).
 - **02.4** Sobrevivência: água, fogueira, cama, doenças e infecção (+ sangue).
 - **02.5** HUD, diário, painel Missões, menu ESC, modo dev e salvamento.
@@ -46,6 +46,11 @@ Escopo oficial do marco:
 - O ninho, a estrada da costa e o Santuário do Sol.
 - NPCs com navegação e rotina; comunidades, conversas, reputação, escambo, simulação, Medicina, vida na comunidade, portaria, vigilância, consequências.
 - Inimigos (zumbi, rato, vampiro, Mãe da Colônia) com sentidos, caça e mordida.
+- Combate com a **ação contextual** do botão direito, remapeável: mira (armas de disparo), guarda (punhos e armas brancas) ou erguer o escudo.
+  - O corpo acompanha o cursor e WASD continua relativo à câmera.
+  - O botão esquerdo ataca e depois volta à guarda.
+  - Escudos direcionais por material e tipo de impacto.
+  - Ver `DECISOES_DESIGN.md` A8.
 - Cutscene, enfermaria, missão principal e a noite do ataque.
 - **Playtest do ato 1 em 3D.** Ele substitui ou complementa o 3.8, conforme a resposta à A6.1.
 

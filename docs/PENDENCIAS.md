@@ -35,6 +35,23 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - Cena: meio-fio, escada de 5 degraus, degrau alto de 0,45 m e fresta de 0,9 m. `_teste_jogador`: 42 verificações.
 - 💭 Velocidade de andar do 2D (1,58 m/s): avaliar em playtests futuros.
 
+## M3D-03 — combate contextual (decisão de 30/11/2026, `DECISOES_DESIGN.md` A8)
+- ⬜ **Ação contextual** no botão direito, remapeável (substitui o `guard` do 2D; sem Alt):
+  - mira com arma de disparo, guarda com punhos ou arma branca, erguer o escudo com escudo compatível.
+  - Enquanto pressionada, o corpo gira para o cursor (só no plano horizontal) e WASD continua relativo à câmera, em qualquer giro.
+  - Ponto de entrada: `ControladorLocal` (intenção) + `Jogador._virar_para`.
+- ⬜ **Guarda e ataque:**
+  - a guarda sem escudo não reduz dano;
+  - o botão esquerdo ataca conforme o equipamento e sai da guarda durante o ataque;
+  - depois da recuperação, volta à guarda se o botão direito seguir pressionado.
+- ⬜ **Escudos:**
+  - frontais e direcionais, só com impacto efetivo; redução por material, condição, resistência e tipo de ataque (físico, corpo a corpo, projétil);
+  - o impacto gasta fôlego e durabilidade e pode desequilibrar; projéteis fortes podem atravessar ou destruir;
+  - tipos improvisado, reforçado e balístico; a proteção cai enquanto um ataque tira o escudo da posição.
+- 💭 Proposta experimental: um tiro de calibre .50 destrói escudos convencionais.
+- ⬜ Definir e balancear ângulos, reduções, resistências, durabilidade, fôlego e desequilíbrio no M3D-03.
+- ⬜ Animações (M3D-04): clipe pela direção do deslocamento em relação ao corpo; o estado de postura/velocidade já existe (`Jogador.EstadoMov`).
+
 ## M3D-04 — itens vindos do M3D-01
 - ⬜ Rever a colisão do personagem deitado com o modelo definitivo: hoje é a cápsula mínima (0,7 m) no lugar do corpo, e as pernas do visual podem entrar em paredes.
 
@@ -49,12 +66,48 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - 💭 Revisar os valores dos perfis no benchmark final (02.7), com carga representativa.
 
 ## M3D-02 — próximas subetapas
-- ⬜ 02.2 `PersonagemDados` e núcleo de gameplay + `core/mundo/relogio.gd` (lógica do `dia_noite`, vinda do M3D-01) e testes.
+- ✅ 02.2 aprovada (ver a seção abaixo).
 - ⬜ 02.3 Itens, inventário, loot e fabricar.
 - ⬜ 02.4 Água, fogueira, cama, doenças e infecção (+ sangue).
 - ⬜ 02.5 HUD, diário, Missões, menu ESC, modo dev (F1) e save/load.
 - ⬜ 02.6 Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases), vindo do M3D-01.
 - 🔄 02.7 Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`: metodologia e ferramenta prontas (02.1). Baixar as texturas pede o ok do Victor.
+
+## M3D-02.2 — PersonagemDados, núcleo e lógica temporal ✅ aprovada pelo Victor após playtest (30/11/2026)
+- ✅ `core/mundo/relogio.gd` (do `dia_noite.gd` do 2D, só a lógica): 6 fases e horários, dia de 40 min (0,6 min/s), 08:00 no dia 1, temperatura e calor.
+  - É a única contagem de tempo de jogo: `tempo_passou(horas, pulado)`, `hora_mudou`, `fase_mudou` e `dia_mudou`.
+  - Avanço controlado com `avancar()`, que vale mesmo pausado; pausa e escala para playtest; `para_dict()`.
+  - Quem faz o relógio andar é `mundo3d/ambiente/tempo_mundo.gd` (um por mundo; só o dono avança).
+- ✅ `core/personagem/personagem_dados.gd` (do `player.gd` do 2D):
+  - identidade (gênero, origem, local de início), raça e forma;
+  - vida, fôlego/exaustão, fome, sede, descanso e as faixas de cansaço;
+  - os campos de doença, incubação, sol, sangue e sequela, só como dados;
+  - morte e renascer, `para_dict()`/`de_dict()` com as chaves do save do 2D;
+  - valores de balanceamento iguais aos do 2D.
+- ✅ `core/sobrevivencia/origens.gd` copiado do 2D sem mudanças.
+- ✅ `entidades/jogador/vitais_jogador.gd` liga os dados ao corpo.
+  - O corpo só ganhou fatores (`pode_correr`, `pode_pular`, `fator_velocidade`) e o sinal `pulou`.
+  - Os dados de cada jogador ficam em `Jogadores.dados_de(corpo)`.
+- ✅ Painel provisório de diagnóstico (F4, `ui/hud/diagnostico_personagem.gd`) com relógio, eventos, vitais e botões de playtest. Ação "diagnostico" nos Controles.
+- ✅ Testes: `_teste_relogio` 28, `_teste_personagem` 53, `_teste_jogador` 47 (o teste do corpo desliga os vitais; agora com as posturas rápidas e o túnel no modo rápido). Regressão: câmera 21, controles 16, ponte 15, gráficos 41, pipeline_glb 26. Total de **247 na Godot, todos passando** e aprovados com o playtest.
+- ⬜ 02.4: doenças (`sintoma()` neutro até lá), incubação, infecção, sangue do vampiro, sol, cama/sono (`na_cama` já previsto) e o tempo dormindo (60%).
+- ⬜ 02.3: mochila (`carga` já existe, fica em 0) e o kit da origem.
+- ⬜ 02.5: fluxo da morte (mochila no corpo, tela de respawn, morte infectada), diário, HUD, save da posição e escolha de origem/gênero/raça; modo dev (o 2D tem sem necessidades, invencível e fôlego infinito).
+- ⬜ 02.6: cor da luz por hora (tabela `AMBIENTE` do 2D), sol e lua.
+- ⬜ M3D-03: escuridão, alcance de visão, neblina do amanhecer e propagação do som (funções do `dia_noite` que dependem da luz e dos inimigos).
+- ✅ Ajuste do Victor antes da aprovação (30/11/2026; experimental, `DECISOES_DESIGN.md` A8):
+  - Shift = modo rápido da postura atual, sem levantar;
+  - velocidades 1,8/4,5, 0,9/1,8 e 0,38/0,75 m/s;
+  - fôlego de ~30 s correndo, recarga de ~15 s parado e ~30 s andando, saída da exaustão com 20%;
+  - gasto 100/75/50% por postura, só no deslocamento rápido efetivo;
+  - estados de movimento para as animações (`Jogador.EstadoMov`, sinal `estado_movimento_mudou`);
+  - F4 mostra estado, velocidade e variação do fôlego por segundo.
+  - Substitui a pendência "correr levanta do agachado" do 2D.
+- ✅ Movimento sem mira conferido (30/11/2026), sem mudar o código:
+  - o `ControladorLocal` lê só WASD + giro da câmera, e nenhum script do jogo lê o mouse;
+  - o corpo só gira para a direção em que anda (`_virar_para`, só quando há movimento);
+  - coberto pelo `_teste_jogador` (W/S e diagonal relativos à câmera, também depois de girar).
+- 💭 Revisar no playtest: as velocidades e o fôlego experimentais; a recarga maior agachado/deitado herdada do 2D (agachado andando recarrega mais que parado em pé); o pulo (10) agora vale 3 s de corrida.
 
 ## Referências artísticas 3D (28/11/2026)
 - ✅ Biblioteca (folhas 00 a 44 e folhas conjuntas) organizada em `docs/referencias/3d/` (12 categorias, 45 imagens) com `INDICE_REFERENCIAS.md`; imagens no Git LFS. Aprovada pelo Victor (`20535ac`).
