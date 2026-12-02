@@ -25,9 +25,9 @@ Transferidos para o M3D-02 (decisão do Victor): relógio de 6 fases, ciclo e fa
 Subetapas internas (decididas pelo Victor em 30/11/2026; o escopo oficial do marco não muda):
 - **02.1** Preparação gráfica ✅ aprovada, `c858ab5` (laboratório, perfis Baixo/Médio/Alto, benchmark padronizado). Forward+ segue como renderizador principal experimental.
 - **02.2** ✅ aprovada (30/11/2026; 247 testes), `55588b5`, `PersonagemDados` e núcleo de gameplay, **com a lógica do relógio de 6 fases** (`core/mundo/relogio.gd`, sem visual). Ajuste de dependência: sede no calor da tarde, sono de 6–7 h, infecção de 48 h e as necessidades por hora contam o tempo de jogo, então o relógio vem antes da sobrevivência. Inclui o ajuste experimental de fôlego e do Shift por postura (`DECISOES_DESIGN.md` A8).
-- **02.3** Itens e inventário (mochila, loot, fabricar).
-- **02.4** Sobrevivência: água, fogueira, cama, doenças e infecção (+ sangue).
-- **02.5** HUD, diário, painel Missões, menu ESC, modo dev e salvamento.
+- **02.3** ✅ (aprovada em 02/12/2026, 325 verificações) Itens e inventário: catálogo, mochila, pilhas, peso, transferência, equipar/vestir, kit da origem e fabricar simples do 2D, com painel da receita. Usar itens vai para a 02.4; item no chão e ícones, para a 02.5.
+- **02.4** Sobrevivência: água, fogueira, cama, doenças e infecção (+ sangue), e **usar itens** (comer, beber, remédios...; beber água devolve a garrafa vazia, regra do 2D).
+- **02.5** HUD, diário, painel Missões, menu ESC, modo dev e salvamento, **itens no chão** (inclusive a mochila no corpo) e **ícones provisórios** do 2D.
 - **02.6** Ciclo solar: sol/lua e WorldEnvironment das 6 fases, ligados ao relógio da 02.2.
 - **02.7** Benchmark com texturas CC0 e integração (comparação final Forward+/Mobile/Compatibility). Baixar as texturas CC0 pede o ok do Victor na hora.
 
@@ -40,6 +40,8 @@ Escopo oficial do marco:
 - Água, fogueira, cama, doenças e infecção (+ sangue).
 - HUD, diário (J), painel Missões, menu ESC, modo dev (F1) e save/load.
 - Testes headless de cada sistema portado.
+
+**Ferramenta paralela — Afterkin World Editor (AWE):** editor do mundo dentro da Godot, arquitetura e cronograma **aprovados** em 02/12/2026 (`ROADMAP_AWE.md`). AWE-00 depois do M3D-02; AWE-01 no começo do M3D-03, com marcadores básicos, para montar a Vila dos Pescadores e o ato 1 já no AWE desde os blocos cinza. Os módulos acompanham os marcos abaixo sem mudar o escopo deles.
 
 ## M3D-03 — Ato 1 inteiro em blocos cinza (o jogo de verdade, sem arte)
 - Vila dos Pescadores em blocos: muro, 2 portões, torres, casas, enfermaria, praça, fogueira, mural.

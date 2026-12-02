@@ -199,6 +199,12 @@ func rodar() -> void:
 	checa((j.get_node("ControladorLocal") as Node).process_mode == Node.PROCESS_MODE_DISABLED, "morto: o controle solta")
 	dj.renascer()
 	checa((j.get_node("ControladorLocal") as Node).process_mode == Node.PROCESS_MODE_INHERIT, "renasce: o controle volta")
+	dj.inventario.adicionar_parcial("pedra", 78)          # 70,2 kg: o dobro da capacidade
+	await fisica(3)
+	checa(perto(j.fator_velocidade, 0.5, 0.001) and perto(j.velocidade_atual(), j.vel_andar * 0.5, 0.001), "mochila pesada (M3D-02.3): o corpo anda na metade da velocidade")
+	dj.inventario.remover("pedra", 78)
+	await fisica(3)
+	checa(perto(j.fator_velocidade, 1.0, 0.001), "sem o peso, volta ao normal")
 	cena.queue_free()
 	await frames(2)
 	checa(Relogio.do_mundo == null, "a cena saiu e o relógio do mundo junto")

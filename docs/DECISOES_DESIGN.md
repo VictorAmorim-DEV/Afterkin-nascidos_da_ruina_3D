@@ -145,6 +145,51 @@ Valem sobre a Parte B. Os valores **experimentais** se revisam em playtest.
   - um ataque que tira o escudo da posição pode interromper a proteção por um tempo.
 - **Valores** (ângulos, reduções, resistências, durabilidade, custo de fôlego, desequilíbrio) se definem e se balanceiam no M3D-03.
 
+### Equipamento modular (Victor, 02/12/2026; implementação futura, valores nos marcos correspondentes)
+- **Roupas, armaduras e equipamentos** são independentes do corpo-base, vestidos em **camadas compatíveis**.
+- **Encaixes:** cabeça, olhos, rosto, pescoço, tronco, roupa externa, proteção corporal, mãos, pernas, pés, cintura e costas.
+  - Os três do 2D (pescoço, cabeça, olhos) continuam e entram nessa lista.
+- **Mãos:**
+  - mão principal e mão secundária;
+  - arma de duas mãos ocupa as duas;
+  - escudo na mão secundária, quando compatível.
+- **Mochilas:**
+  - têm peso, capacidade e durabilidade próprios;
+  - o conteúdo fica **dentro da mochila** quando ela é tirada, trocada ou largada;
+  - a capacidade de carga passa a vir das mochilas, bolsas e bolsos.
+  - Até lá valem os 20 slots, os 35 kg e os modificadores de peso do 2D.
+- **Peso total** = roupas + equipamentos + mochila + conteúdo, sem contar nada duas vezes.
+  - Substitui o 2D, em que o vestido não pesava.
+- **Compatibilidade** por corpo-base, espécie e transformação. Os itens já aceitam os campos `corpos` e `especies`, sem restrição ainda.
+
+### Afterkin World Editor — AWE (Victor, 02/12/2026)
+- **O que é:** uma ferramenta própria de edição do mundo, no editor da Godot (`EditorPlugin`), no mesmo projeto.
+  - O Victor edita visualmente e o Claude edita os mesmos dados por script.
+  - Fica separado da gameplay e excluído das exportações comerciais.
+- **Pode e não pode:**
+  - não é engine nova e não substitui a Godot, o Blender nem o Tripo;
+  - preserva o pipeline GLB e não duplica lógica de gameplay;
+  - o modo DEV do jogo continua, para diagnóstico e simulações temporárias.
+- **Planejamento:** módulos AWE-00 a AWE-05 em `ROADMAP_AWE.md`. A fundação começa depois do M3D-02, e cada módulo cresce junto do marco do jogo correspondente.
+- **Aprovado em 02/12/2026:**
+  - **Integração:** EditorPlugin no mesmo projeto, reaproveitando as ferramentas nativas da Godot.
+  - **Fonte de verdade:** uma só para os mapas, em dados por bloco, com ids estáveis e únicos.
+  - **Peças:** cenas Godot reutilizáveis para assets, construções e componentes.
+  - **Mundo × partida:** o mundo original fica separado do estado da partida.
+  - **Versões:** o formato dos mapas e dos saves tem versão.
+  - **Blocos:** tamanho configurável; a dimensão do mundo continua aberta (A6.4).
+  - **Validação e exportação:** validador headless; o AWE fica de fora das exportações comerciais.
+  - **Arquitetura:** a convenção de mapas do `ARQUITETURA.md` muda no AWE-00.
+  - **Cronograma:**
+    - AWE-00 depois do M3D-02;
+    - AWE-01 no começo do M3D-03, com marcadores de loot, spawn, NPC e cama;
+    - AWE-02 durante o M3D-03 e o M3D-04;
+    - AWE-03 durante o M3D-04 e o M3D-05;
+    - AWE-04 conforme os sistemas;
+    - AWE-05 do M3D-05 em diante.
+  - **Meta:** a Vila dos Pescadores e o ato 1 montados no AWE desde os blocos cinza.
+  - **Pendente:** Terrain3D × sistema próprio, por avaliação técnica e benchmark.
+
 ### Notas sobre trechos da Parte B que o 3D já não segue
 - "1 tile = 64 u, 1 metro = 49,48 u", chunks de 1024 u, `IsoMath`, sprites, `CanvasModulate`: são do motor 2D. No 3D tudo é em **metros**.
 - "Uma única cidade da ilha e o entorno" (§12) e os lugares de início e respawn padrão (Q55): revisar quando o mapa menor for aprovado.

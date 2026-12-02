@@ -1,0 +1,179 @@
+{
+	"_comentario": "Receitas e recipientes portados do 2D (itens.gd: RECEITAS, CONTEM e o custo do totem em custo_receita). Inventario.fabricar() e analisar_receita() leem daqui; 'recipientes' liga o móvel à tabela de saque.",
+	"custo_totem": [
+		[
+			"madeira",
+			10
+		],
+		[
+			"sucata",
+			5
+		]
+	],
+	"receitas": [
+		{
+			"id": "totem",
+			"desc": "Um por jogador. Fica no inventário até ser usado.",
+			"custo": []
+		},
+		{
+			"id": "machado",
+			"desc": "Madeira só se obtém de árvores com machado.",
+			"custo": [
+				[
+					"madeira",
+					4
+				],
+				[
+					"pedra",
+					3
+				]
+			]
+		},
+		{
+			"id": "picareta",
+			"desc": "Necessária para pedras grandes.",
+			"custo": [
+				[
+					"madeira",
+					4
+				],
+				[
+					"pedra",
+					4
+				]
+			]
+		},
+		{
+			"id": "fogueira",
+			"desc": "Ferve água suja. Faz luz e barulho.",
+			"custo": [
+				[
+					"madeira",
+					5
+				],
+				[
+					"pedra",
+					3
+				]
+			]
+		},
+		{
+			"id": "cama",
+			"desc": "Monte num lugar coberto: vira ponto de renascimento.",
+			"custo": [
+				[
+					"madeira",
+					6
+				],
+				[
+					"pano",
+					3
+				]
+			]
+		},
+		{
+			"id": "bandagem",
+			"desc": "Pano fervido em tiras.",
+			"custo": [
+				[
+					"pano",
+					2
+				],
+				[
+					"agua_limpa",
+					1
+				]
+			],
+			"hab": "preparar_remedios"
+		},
+		{
+			"id": "soro",
+			"desc": "Contra a disenteria e a sede.",
+			"custo": [
+				[
+					"agua_limpa",
+					1
+				],
+				[
+					"comida",
+					1
+				]
+			],
+			"hab": "preparar_remedios"
+		},
+		{
+			"id": "kit_cirurgico",
+			"desc": "Para a Cirurgia de campo.",
+			"custo": [
+				[
+					"sucata",
+					2
+				],
+				[
+					"pano",
+					2
+				],
+				[
+					"bandagem",
+					1
+				]
+			],
+			"hab": "preparar_remedios"
+		},
+		{
+			"id": "cachecol_couro",
+			"desc": "Cobre a mordida. Vista no inventário.",
+			"custo": [
+				[
+					"pano",
+					3
+				]
+			]
+		},
+		{
+			"id": "capuz",
+			"desc": "Esconde o rosto e, de noite, os olhos. Vista no inventário.",
+			"custo": [
+				[
+					"pano",
+					2
+				]
+			]
+		},
+		{
+			"id": "soro_contencao",
+			"desc": "Segura a infecção vampírica por 6 h. Não cura.",
+			"custo": [
+				[
+					"antibiotico",
+					1
+				],
+				[
+					"agua_limpa",
+					1
+				],
+				[
+					"pano",
+					1
+				]
+			],
+			"hab": "preparar_remedios"
+		}
+	],
+	"recipientes": {
+		"estante": "estante",
+		"armario": "guarda-roupa",
+		"comoda": "cômoda",
+		"geladeira": "geladeira",
+		"balcao": "armário da cozinha",
+		"armario_med": "armário de remédios",
+		"prateleira": "prateleira",
+		"arquivo": "arquivo",
+		"caixa": "caixa",
+		"mesa_esc": "gaveta da mesa",
+		"scrap": "sucata",
+		"esgoto": "acesso ao esgoto",
+		"ninho": "ninho de morcegos"
+	}
+}

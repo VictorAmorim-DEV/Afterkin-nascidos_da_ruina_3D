@@ -63,7 +63,8 @@ var fome: float = 100.0                      ## 100 = saciado
 var sede: float = 100.0                      ## 100 = hidratado
 var descanso: float = 100.0                  ## 100 = descansado
 var morto: bool = false
-var carga: float = 0.0                       ## sobrecarga da mochila (0 a 1); a mochila vem no M3D-02.3
+var carga: float = 0.0                       ## sobrecarga da mochila (0 a 1), revista sempre que a mochila muda
+var inventario: Inventario = Inventario.new()
 
 # --- saúde, infecção e transformação (só os dados; as regras vêm no M3D-02.4) ---
 var doenca: Dictionary = {}                  ## vazio = saudável; {tipo, horas, total, estagio, origem}
@@ -75,6 +76,15 @@ var sangue_vel: float = 0.0
 var sequela_h: float = 0.0                   ## horas de sequela do tratamento da Sede (vida máxima menor)
 
 var _ultimo_dano: String = ""
+
+
+func _init() -> void:
+	inventario.mudou.connect(_atualizar_carga)
+
+
+## Peso da mochila → carga (2D: _carga = inventario.sobrecarga()). Afeta velocidade, fôlego e pulo (fórmulas do 2D).
+func _atualizar_carga() -> void:
+	carga = inventario.sobrecarga()
 
 
 # =====================================================================
@@ -108,13 +118,16 @@ func definir_raca(r: String, reiniciar: bool = true) -> void:
 		sangue_t = 0.0
 		sangue_forca = 0.0
 		sangue_vel = 0.0
+		inventario.inicial()
 	else:
 		vida = minf(vida, vida_max)
 
 
-## Guarda a origem. O kit (Origens.kit) entra na mochila no M3D-02.3.
+## Origem do personagem: guarda e entrega o kit (2D). Só no começo da partida; o que não couber sai por
+## inventario.sobrou (quem tem o corpo larga no chão).
 func definir_origem(o: String) -> void:
 	origem = o
+	inventario.receber_kit(o)
 
 
 # =====================================================================
@@ -305,7 +318,7 @@ func para_dict() -> Dictionary:
 	return {"raca": raca, "forma": forma, "vida": vida, "fome": fome, "sede": sede, "origem": origem,
 		"genero": genero, "local_inicio": local_inicio, "incubacao": incubacao_h, "stamina": stamina,
 		"descanso": descanso, "sol": sol, "doenca": doenca.duplicate(true),
-		"sangue": [sangue_t, sangue_forca, sangue_vel], "sequela": sequela_h}
+		"sangue": [sangue_t, sangue_forca, sangue_vel], "sequela": sequela_h}.merged(inventario.para_dict())
 
 
 func de_dict(d: Dictionary) -> void:
@@ -330,5 +343,7 @@ func de_dict(d: Dictionary) -> void:
 	sangue_t = float(sg[0])
 	sangue_forca = float(sg[1])
 	sangue_vel = float(sg[2])
+	if d.has("slots"):
+		inventario.de_dict(d)
 	morto = false
 	exausto = false

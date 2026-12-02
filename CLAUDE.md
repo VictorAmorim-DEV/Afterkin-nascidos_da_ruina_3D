@@ -44,6 +44,7 @@ Os marcos oficiais são **M3D-00 a M3D-07** (`docs/ROADMAP.md`), um por vez, cad
 | Visual, modelos, materiais, luz, câmera | `docs/DIRECAO_ARTISTICA.md` |
 | Imagem de referência de arte (modelo, cenário, UI, VFX) | `docs/referencias/3d/INDICE_REFERENCIAS.md` → abrir só as imagens da tarefa |
 | O que fazer agora e depois | `docs/ROADMAP.md` + `docs/PENDENCIAS.md` |
+| Editor do mundo (AWE, EditorPlugin) | `docs/ROADMAP_AWE.md` |
 | Onde fica cada coisa, pastas, convenções de nomes e assets | `docs/ARQUITETURA.md` |
 | Preparar/importar um modelo 3D (Blender → GLB → Godot) | `docs/PIPELINE_BLENDER.md` |
 | Unidades, desempenho, rede, testes | `docs/PADRAO_TECNICO.md` |

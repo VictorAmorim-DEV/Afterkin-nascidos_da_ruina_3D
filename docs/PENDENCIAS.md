@@ -35,6 +35,41 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - Cena: meio-fio, escada de 5 degraus, degrau alto de 0,45 m e fresta de 0,9 m. `_teste_jogador`: 42 verificações.
 - 💭 Velocidade de andar do 2D (1,58 m/s): avaliar em playtests futuros.
 
+## M3D-02.3 — Itens e inventário (✅ aprovada em 02/12/2026, 325 verificações)
+- ✅ Catálogo do 2D em `data/itens/itens.json` (28 itens, valores iguais) e `data/itens/receitas.json` (receitas, custo do totem, recipientes).
+  - `core/sobrevivencia/itens.gd` traz as funções do 2D, mais: definição × instância, `uid` nos não empilháveis e recursos visuais opcionais (`modelo`, `material`, `icone`).
+  - Também prepara a compatibilidade por corpo (`corpos`, `especies`), sem nenhuma restrição ainda.
+- ✅ `core/sobrevivencia/inventario.gd`, portado do 2D:
+  - 20 slots, 35 kg, pilhas, adicionar (tudo ou nada / parcial), remover, retirar e mover;
+  - ferramenta equipada na mão e três encaixes de acessório (pescoço, cabeça, olhos);
+  - kit inicial e kit da origem.
+  - Novo: dividir pilha, transferir entre inventários (sem perder nem duplicar, com o estado individual junto) e pilhas que só se juntam com o mesmo estado.
+  - O que não cabe sai pelo sinal `sobrou`.
+  - `para_dict`/`de_dict` com as chaves do save do 2D; lê também o formato antigo do acessório.
+- ✅ `PersonagemDados.inventario`: o peso vira `carga` (sobrecarga do 2D) e entra na velocidade, no gasto de fôlego e no pulo pelas fórmulas do 2D, sobre o fôlego experimental aprovado. `definir_raca`/`definir_origem` dão os kits, como no 2D.
+- ✅ Tela provisória `ui/telas/inventario_teste/` (tecla I): mochila + baú de teste, adicionar, remover, dividir, mover, transferir, equipar, vestir/tirar, novo personagem com kit, peso, capacidade e efeitos.
+- ✅ Testes: `_teste_inventario` 76 (18 de fabricar e do painel da receita) e `_teste_personagem` 55 (+2: o peso no corpo). Regressão: relogio 28, jogador 47, câmera 21, controles 16, ponte 15, gráficos 41, pipeline_glb 26. Total de 325 na Godot.
+- ✅ **Fabricar simples do 2D** (decisão de 02/12/2026): `Inventario.fabricar()`.
+  - Regras do 2D: receitas de Medicina pedem a habilidade, um totem por jogador (`tier` 0), descontos do Mecânico, do Mestre de Obras e da bancada, e a garrafa volta quando a receita gasta água limpa.
+  - Simula numa cópia antes de mexer: sem perder nem duplicar.
+  - A tela I fabrica, com caixas de teste para a habilidade e a bancada.
+  - Painel da receita (playtest de 02/12/2026): produto e quantidade, materiais com o que tem e o que precisa (verde/vermelho, quanto falta), custo efetivo com desconto, habilidade e demais requisitos, motivo e "Fabricar" desabilitado. Todas as receitas aparecem, mesmo as indisponíveis.
+    - Vem de `Inventario.analisar_receita()`, a mesma conferência que `fabricar()` usa: o custo exibido é o gasto.
+- ⬜ **02.4:** beber água (e consumir qualquer item em recipiente) devolve o recipiente vazio (água limpa → garrafa, regra do 2D), como já faz a fabricação.
+- ✅ Decidido em 02/12/2026: usar itens → 02.4; itens no chão e ícones provisórios → 02.5. Os 20 slots, os 35 kg e os modificadores de peso continuam por enquanto.
+- ✅ Equipamento modular decidido e registrado (`DECISOES_DESIGN.md` A8): camadas, 12 encaixes, mão principal e secundária, armas de duas mãos, escudo, mochilas com conteúdo próprio, peso total sem dupla contagem e compatibilidade por corpo. Implementação e valores nos marcos correspondentes (roupas e modelos no M3D-04).
+- ⬜ Habilidades (Medicina etc.) ainda não existem no 3D: `fabricar` recebe a lista de habilidades de quem chama. Ligar quando as especializações forem portadas.
+- ⬜ Totem colocado no mundo (território) ainda não existe: `fabricar` recebe `totem_ativo` de quem chama.
+- ⬜ M3D-03: o +80 de ruído andando com sobrecarga (2D) entra com os sentidos dos inimigos.
+- ⬜ Vasculhar recipientes (`Itens.saque` já portado, com as tabelas do 2D) entra com os lugares e móveis do M3D-03.
+
+## AWE — Afterkin World Editor (decisão de 02/12/2026; `ROADMAP_AWE.md`)
+- ✅ Arquitetura e cronograma aprovados (02/12/2026; `DECISOES_DESIGN.md` A8).
+- ⬜ AWE-00 depois do M3D-02 (antes do M3D-03): catálogo, formato do bloco (JSON com `uid`), carregador em jogo, esqueleto do `EditorPlugin`, validador headless e exclusão do addon na exportação, versão do formato e a nova convenção de mapas no `ARQUITETURA.md`.
+- ⬜ AWE-01 no começo do M3D-03, com **marcadores básicos** (loot, spawn, NPC, cama), aprovado: a Vila dos Pescadores e o ato 1 já nascem no AWE.
+- 💭 Terreno do AWE-03: Terrain3D (MIT) × sistema próprio, pendente de avaliação técnica e benchmark. Não instalar antes.
+- ⬜ Antes do AWE-00: o tamanho do mapa (A6.4) define o tamanho do bloco. Pode começar configurável.
+
 ## M3D-03 — combate contextual (decisão de 30/11/2026, `DECISOES_DESIGN.md` A8)
 - ⬜ **Ação contextual** no botão direito, remapeável (substitui o `guard` do 2D; sem Alt):
   - mira com arma de disparo, guarda com punhos ou arma branca, erguer o escudo com escudo compatível.
@@ -67,7 +102,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 
 ## M3D-02 — próximas subetapas
 - ✅ 02.2 aprovada (ver a seção abaixo).
-- ⬜ 02.3 Itens, inventário, loot e fabricar.
+- 🔄 02.3 implementada, aguardando a aprovação do Victor (ver a seção abaixo).
 - ⬜ 02.4 Água, fogueira, cama, doenças e infecção (+ sangue).
 - ⬜ 02.5 HUD, diário, Missões, menu ESC, modo dev (F1) e save/load.
 - ⬜ 02.6 Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases), vindo do M3D-01.
