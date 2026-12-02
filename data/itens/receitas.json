@@ -159,6 +159,20 @@
 				]
 			],
 			"hab": "preparar_remedios"
+		},
+		{
+			"id": "broca_manual",
+			"desc": "Arco e haste para acender fogo por atrito (3D, experimental).",
+			"custo": [
+				[
+					"madeira",
+					2
+				],
+				[
+					"pano",
+					1
+				]
+			]
 		}
 	],
 	"recipientes": {

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="PackedScene" path="res://mundo3d/ambiente/ambiente.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://mundo3d/lugares/teste_cinza/geometria.tscn" id="2"]
@@ -9,6 +9,13 @@
 [ext_resource type="Script" path="res://mundo3d/ambiente/tempo_mundo.gd" id="7"]
 [ext_resource type="Script" path="res://ui/hud/diagnostico_personagem.gd" id="8"]
 [ext_resource type="Script" path="res://ui/telas/inventario_teste/tela_inventario_teste.gd" id="9"]
+[ext_resource type="Script" path="res://mundo3d/interativos/montador_estruturas.gd" id="10"]
+[ext_resource type="Script" path="res://ui/hud/interacao_teste.gd" id="11"]
+[ext_resource type="Script" path="res://mundo3d/interativos/ponto_agua.gd" id="12"]
+[ext_resource type="Script" path="res://mundo3d/interativos/fogueira_3d.gd" id="13"]
+[ext_resource type="Script" path="res://mundo3d/interativos/cobertura.gd" id="14"]
+[ext_resource type="Script" path="res://mundo3d/interativos/cama_3d.gd" id="15"]
+[ext_resource type="Script" path="res://mundo3d/interativos/item_no_chao_3d.gd" id="16"]
 
 [node name="TesteCinza" type="Node3D"]
 
@@ -36,3 +43,51 @@ script = ExtResource("8")
 
 [node name="TelaInventarioTeste" type="CanvasLayer" parent="."]
 script = ExtResource("9")
+
+[node name="MontadorEstruturas" type="Node" parent="."]
+script = ExtResource("10")
+
+[node name="InteracaoTeste" type="CanvasLayer" parent="."]
+script = ExtResource("11")
+
+[node name="Sobrevivencia" type="Node3D" parent="."]
+
+[node name="Poca" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2)
+script = ExtResource("12")
+
+[node name="Rio" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -6)
+script = ExtResource("12")
+tipo = "rio"
+tamanho = Vector2(3, 6)
+
+[node name="Mar" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -9)
+script = ExtResource("12")
+tipo = "mar"
+tamanho = Vector2(4, 3)
+
+[node name="FogueiraComunidade" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.5)
+script = ExtResource("13")
+comunidade = true
+
+[node name="Tenda" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -3)
+script = ExtResource("14")
+
+[node name="CamaTeste" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -3)
+script = ExtResource("15")
+
+[node name="FogueiraMapa" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 7)
+script = ExtResource("13")
+combustivel_inicial_h = 0.0
+
+[node name="Tronco" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 7.5)
+script = ExtResource("16")
+id_inicial = "madeira"
+qtd_inicial = 2

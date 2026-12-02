@@ -146,6 +146,19 @@ func remover(id: String, qtd: int, alvo: Array = []) -> void:
 		mudou.emit()
 
 
+## Simula tirar 'qtd' do slot 'i' e guardar 'n' de 'id_novo' (ex.: beber a água e guardar a garrafa vazia).
+## true = cabe tudo; nada muda aqui.
+func cabe_ao_trocar(i: int, qtd: int, id_novo: String, n: int) -> bool:
+	var copia: Array = _copia()
+	var x: Variant = copia[i]
+	if x == null or int(x["quantidade"]) < qtd:
+		return false
+	x["quantidade"] = int(x["quantidade"]) - qtd
+	if int(x["quantidade"]) <= 0:
+		copia[i] = null
+	return empilhar(copia, id_novo, n) == 0
+
+
 ## Tira 'qtd' do slot (0 = tudo) e devolve {id, quantidade, extra} para quem for largar ou transferir.
 func retirar(i: int, qtd: int = 0) -> Dictionary:
 	var x: Variant = slots[i]

@@ -5,7 +5,7 @@ extends "res://tests/util/teste_base.gd"
 
 func rodar() -> void:
 	# --- catálogo ---
-	checa(Itens.ids().size() == 28 and Itens.existe("machado") and Itens.existe("cama"), "28 itens do 2D, vindos de data/itens/itens.json")
+	checa(Itens.ids().size() == 33 and Itens.existe("machado") and Itens.existe("cama"), "28 itens do 2D + 5 do 3D (combustíveis e acendedores, 02.4), vindos de data/itens/itens.json")
 	checa(Itens.stack_max("madeira") == 64 and perto(Itens.peso("madeira"), 0.6, 0.0001) and Itens.nome("agua_limpa") == "Água limpa", "pilha, peso e nome iguais ao 2D")
 	checa(Itens.eh_ferramenta("pistola") and Itens.encaixe("capuz") == "cabeca" and Itens.tem_uso("comida"), "ferramenta, acessório e uso")
 	checa(Itens.recurso("machado", "modelo") == "" and Itens.icone("machado") == null, "sem modelo nem ícone, a lógica funciona igual")

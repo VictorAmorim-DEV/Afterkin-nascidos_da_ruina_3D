@@ -157,12 +157,13 @@ static func saque(tipo: String, rng: RandomNumberGenerator) -> Array:
 			l = [["antibiotico", 1 if rng.randf() < 0.12 else 0], ["sucata", rng.randi_range(0, 1)],
 				["oculos_escuros", 1 if rng.randf() < 0.05 else 0],
 				["municao", rng.randi_range(1, 3) if rng.randf() < 0.05 else 0], ["pano", rng.randi_range(0, 1)],
-				["radio", 1 if rng.randf() < 0.03 else 0]]
+				["radio", 1 if rng.randf() < 0.03 else 0], ["isqueiro", 1 if rng.randf() < 0.05 else 0]]   # isqueiro: 3D, experimental
 		"estante":
 			l = [["madeira", rng.randi_range(0, 2)], ["sucata", rng.randi_range(0, 1)], ["radio", 1 if rng.randf() < 0.02 else 0]]
 		"balcao":
 			l = [["comida", rng.randi_range(0, 1)], ["sucata", rng.randi_range(0, 1)],
-				["agua_limpa", 1 if rng.randf() < 0.1 else 0], ["garrafa", 1 if rng.randf() < 0.25 else 0]]
+				["agua_limpa", 1 if rng.randf() < 0.1 else 0], ["garrafa", 1 if rng.randf() < 0.25 else 0],
+				["isqueiro", 1 if rng.randf() < 0.08 else 0]]
 		"armario_med":
 			l = [["antibiotico", rng.randi_range(1, 2) if rng.randf() < 0.4 else 0],
 				["bandagem", rng.randi_range(1, 2) if rng.randf() < 0.5 else 0],
@@ -176,7 +177,7 @@ static func saque(tipo: String, rng: RandomNumberGenerator) -> Array:
 				["garrafa", 1 if rng.randf() < 0.2 else 0]]
 		"mesa_esc":
 			l = [["sucata", rng.randi_range(0, 1)], ["antibiotico", 1 if rng.randf() < 0.04 else 0],
-				["manual_medico", 1 if rng.randf() < 0.03 else 0]]
+				["manual_medico", 1 if rng.randf() < 0.03 else 0], ["isqueiro", 1 if rng.randf() < 0.04 else 0]]
 		"scrap":
 			l = [["sucata", rng.randi_range(1, 3)], ["garrafa", 1 if rng.randf() < 0.15 else 0]]
 		"esgoto":

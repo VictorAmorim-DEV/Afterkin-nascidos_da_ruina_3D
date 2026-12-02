@@ -1,7 +1,8 @@
 class_name TelaInventarioTeste
 extends CanvasLayer
-## Tela PROVISÓRIA do M3D-02.3 (ação "inventory", I): mochila do personagem local e um baú de teste, para o
-## playtest de adicionar, remover, dividir, mover, transferir, equipar e vestir. Não é a UI definitiva da mochila.
+## Tela PROVISÓRIA do M3D-02.3/02.4 (ação "inventory", I): mochila do personagem local e um baú de teste, para o
+## playtest de adicionar, remover, dividir, mover, transferir, equipar, vestir e usar (com o efeito antes de usar).
+## Não é a UI definitiva da mochila.
 ## Lê e chama só o core (Inventario, Itens, PersonagemDados) pela ponte (Jogadores.dados_de).
 
 const SLOTS_BAU: int = 10
@@ -60,7 +61,7 @@ func _process(_delta: float) -> void:
 		_ligado = inv
 		inv.mudou.connect(_atualizar)
 		inv.sobrou.connect(func(id: String, q: int, _e: Dictionary) -> void:
-			_aviso.text = "Não coube: %d %s (sem chão para largar ainda)." % [q, Itens.nome(id)])
+			_aviso.text = "Não coube: %d %s (ficou no chão)." % [q, Itens.nome(id)])
 	if visible:
 		_info.text = _texto_info()
 		_atualizar_receita()   # inventário, origem, habilidade e bancada mudam a qualquer momento
@@ -115,6 +116,9 @@ func _montar() -> void:
 	caixa.add_child(l3)
 	_botao(l3, "Equipar / desequipar", _equipar)
 	_botao(l3, "Vestir", _vestir)
+	_botao(l3, "Usar", _usar)
+	_botao(l3, "Largar 1", _largar.bind(1))
+	_botao(l3, "Largar tudo", _largar.bind(0))
 	_origens = OptionButton.new()
 	_origens.focus_mode = Control.FOCUS_NONE
 	_origens.add_item("sem origem")
@@ -227,6 +231,9 @@ func _texto_info() -> String:
 	if _sel_inv != null and _sel >= 0 and _sel_inv.slots[_sel] != null:
 		var x: Dictionary = _sel_inv.slots[_sel]
 		s += "\nSelecionado: %s · %s" % [Itens.nome(str(x["id"])), str(Itens.extras(x)) if not Itens.extras(x).is_empty() else "sem estado individual"]
+		if _sel_inv == inv and Itens.tem_uso(str(x["id"])):
+			var av: Dictionary = Interacoes.avaliar_item(Jogadores.local(), _sel)
+			s += "\nUsar: %s%s" % [str(av["efeito"]), "" if bool(av["pode"]) else "  [não dá: %s]" % str(av["motivo"])]
 	return s
 
 
@@ -290,6 +297,28 @@ func _vestir() -> void:
 	var d: PersonagemDados = _dados()
 	if d != null and _sel_inv == d.inventario and _sel >= 0 and not d.inventario.vestir(_sel, d.raca, d.forma):
 		_aviso.text = "Esse item não se veste."
+
+
+func _usar() -> void:
+	if _sel_inv != _inv() or _sel < 0:
+		_aviso.text = "Selecione um item da mochila."
+		return
+	var r: Dictionary = Interacoes.usar_item(Jogadores.local(), _sel)
+	_aviso.text = str(r["msg"])
+	if _inv().slots[_sel] == null:
+		_sel = -1
+	_atualizar()
+
+
+func _largar(qtd: int) -> void:
+	if _sel_inv != _inv() or _sel < 0 or _inv().slots[_sel] == null:
+		_aviso.text = "Selecione um item da mochila."
+		return
+	if not Interacoes.largar_do_slot(Jogadores.local(), _sel, qtd):
+		_aviso.text = "Não há onde largar aqui."
+	if _inv().slots[_sel] == null:
+		_sel = -1
+	_atualizar()
 
 
 func _habilidades() -> Array:

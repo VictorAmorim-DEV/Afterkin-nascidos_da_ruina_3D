@@ -162,6 +162,30 @@ Valem sobre a Parte B. Os valores **experimentais** se revisam em playtest.
   - Substitui o 2D, em que o vestido não pesava.
 - **Compatibilidade** por corpo-base, espécie e transformação. Os itens já aceitam os campos `corpos` e `especies`, sem restrição ainda.
 
+### Sobrevivência no 3D: chão, fogueira e combustível (Victor, playtest da 02.4, 02/12/2026)
+Valores **experimentais** em `data/sobrevivencia/regras.json` (seções `fogueira`, `rachar`, `itens_no_chao`). Substituem o 2D onde ele não tinha regra.
+- **Recipiente com a mochila cheia:** consumir nunca é bloqueado pela falta de espaço. A garrafa vazia volta para a mochila ou, sem espaço, cai no chão perto do personagem, onde pode ser recolhida ou deixada. Vale para todo consumível que devolve recipiente, e para a água fervida.
+- **Itens no chão:** largar e recolher antecipados da 02.5 (só o básico, visual provisório). Pegar leva o que couber; o resto fica. O save desses itens continua na 02.5.
+- **Fogueira persistente:** a estrutura (lugar, origem, ser da comunidade) fica no mundo quando o fogo apaga. O fogo é um estado à parte: aceso ou não, combustível guardado.
+  - O combustível só é gasto aceso, no relógio único do mundo. Acaba: apaga sozinha. Apagar na mão guarda o que resta. Reacender é igual a acender.
+  - Abastece acesa ou apagada. Não acende sem combustível.
+  - Acesa: ferve água suja (regra do 2D) e aquece (ajuste final de 02/12/2026):
+    - influência de +10 °C até 0,5 m, caindo em linha reta até 0 aos 2,5 m; várias fogueiras não somam (vale a mais forte);
+    - temperatura ambiente (relógio), influência alvo (fogueiras) e influência atual (acumulada) são valores separados; sentida = ambiente + atual;
+    - a atual anda até o alvo a 0,5 °C/s subindo e 0,25 °C/s descendo (segundos reais, independente do FPS, parada com o jogo pausado).
+    - Ainda sem efeito no corpo: hipotermia, hipertermia, doenças do frio e temperatura corporal ficam para avaliação.
+  - Fogueira da comunidade: sempre acesa, não gasta combustível, não se apaga na mão, e a comunidade cuida dela (não aceita combustível).
+  - Fogueira montada pelo item: apagada, com 3 h de lenha (a madeira da receita; o mesmo que o 2D durava).
+  - Capacidade da fogueira comum: 24 h de combustível. O que passaria do limite é recusado e o item fica na mochila.
+- **Combustíveis:** folhas secas 15 min, galho 45 min, lenha 120 min. O tronco é o item **Madeira** e não queima inteiro: tem de ser rachado.
+- **Lenha:** tronco no chão + machado na mão + um golpe com o botão esquerdo = o tronco vira 2 lenhas no chão. Até o combate (M3D-03), a interação é provisória (E no tronco). Golpe, animação e desgaste do machado ficam para o M3D-03.
+- **Ignição:** isqueiro (2 s, 30 cargas; vazio, sai da mochila) e broca manual (10 s, 20 usos; gasta, sai da mochila). Precisa ficar ao lado até o fogo pegar; afastar-se não gasta nada.
+  - Broca manual: receita simples, 2 madeiras + 1 pano. Isqueiro: sem receita, só no saque (cômoda 5%, armário da cozinha 8%, gaveta da mesa 4%; chances aprovadas provisoriamente).
+- Valores aprovados **experimentalmente** pelo Victor em 02/12/2026 (folhas, galhos, lenha, isqueiro, broca, fogueira montada).
+- **Origem:** tudo o que está no mundo tem `origem` = `mapa` (posto na cena ou pelo AWE) ou `partida` (montado ou largado jogando). O save da 02.5 recria só o que é da partida e guarda o estado dos dois.
+- **Comer com a fome cheia** continua permitido (2D), sem passar de 100.
+- **Fim da infecção:** fica no Limiar até o marco de transformação. **Sono no multiplayer:** decidido no marco do multiplayer.
+
 ### Afterkin World Editor — AWE (Victor, 02/12/2026)
 - **O que é:** uma ferramenta própria de edição do mundo, no editor da Godot (`EditorPlugin`), no mesmo projeto.
   - O Victor edita visualmente e o Claude edita os mesmos dados por script.

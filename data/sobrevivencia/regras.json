@@ -1,0 +1,416 @@
+{
+	"_comentario": "Regras e balanceamento da sobrevivência (M3D-02.4), portados do 2D sem mudança de valores: player.gd (comer, beber, remédios, sono, sol, doenças), agua.gd, fogueira.gd, infeccao.gd, sangue.gd e respawn.gd. Tempos em horas de jogo, salvo quando a chave termina em _s (segundos reais, como no 2D).",
+	"consumiveis": {
+		"comida": {
+			"efeito": "comer",
+			"fome": 35.0,
+			"vida": 8.0
+		},
+		"agua_limpa": {
+			"efeito": "beber",
+			"sede": 60.0,
+			"chance_doenca": 0.0,
+			"devolve": "garrafa",
+			"de_onde": "água limpa"
+		},
+		"agua_suja": {
+			"efeito": "beber",
+			"sede": 60.0,
+			"chance_doenca": 0.35,
+			"devolve": "garrafa",
+			"de_onde": "água suja"
+		},
+		"soro": {
+			"efeito": "soro",
+			"sede": 50.0,
+			"devolve": "garrafa"
+		},
+		"bandagem": {
+			"efeito": "curativo",
+			"vida": 15.0,
+			"vida_tratar_ferimentos": 35.0
+		},
+		"antibiotico": {
+			"efeito": "antibiotico",
+			"alivio_h": 6.0,
+			"alivio_leptospirose_h": 12.0
+		},
+		"antidoto": {
+			"efeito": "antidoto"
+		},
+		"soro_contencao": {
+			"efeito": "soro_contencao"
+		},
+		"kit_cirurgico": {
+			"efeito": "cirurgia",
+			"vida_max_para_usar": 0.5,
+			"vida_depois": 0.8,
+			"horas": 1.0
+		},
+		"fogueira": {
+			"efeito": "colocar",
+			"estrutura": "fogueira"
+		},
+		"cama": {
+			"efeito": "colocar",
+			"estrutura": "cama"
+		},
+		"totem": {
+			"efeito": "pendente",
+			"motivo": "O totem e o território ainda não existem no 3D."
+		},
+		"radio": {
+			"efeito": "pendente",
+			"motivo": "O rádio depende dos rumores (M3D-03)."
+		}
+	},
+	"bebida": {
+		"nao_tem_sede": 98.0,
+		"incubacao_min_h": 2.0,
+		"incubacao_max_h": 5.0
+	},
+	"agua": {
+		"gole": 50.0,
+		"chance_poca": 0.5,
+		"chance_rio": 0.15,
+		"raio_m": 1.5
+	},
+	"fogueira": {
+		"_comentario": "EXPERIMENTAL (02.4 rev. 2). Estrutura persistente; o fogo gasta combustível só aceso, no relógio do mundo. Tempos _s = segundos reais ao lado da fogueira.",
+		"combustivel_inicial_h": 3.0,
+		"ferver_s": 6.0,
+		"raio_m": 1.8,
+		"raio_aquecer_m": 2.5,
+		"raio_calor_maximo_m": 0.5,
+		"aquecer_max_c": 10.0,
+		"aquecer_taxa_c_s": 0.5,
+		"resfriar_taxa_c_s": 0.25,
+		"capacidade_h": 24.0,
+		"ruido_fervendo": 190.0,
+		"combustiveis_h": {
+			"folhas_secas": 0.25,
+			"galho": 0.75,
+			"lenha": 2.0
+		},
+		"acendedores": {
+			"isqueiro": {
+				"tempo_s": 2.0,
+				"chave": "cargas",
+				"maximo": 30,
+				"nome_recurso": "cargas"
+			},
+			"broca_manual": {
+				"tempo_s": 10.0,
+				"chave": "usos",
+				"maximo": 20,
+				"nome_recurso": "usos"
+			}
+		}
+	},
+	"sono": {
+		"horas_min": 6.0,
+		"horas_max": 7.0,
+		"fator_fome_sede": 0.6,
+		"sem_sono_acima": 90.0,
+		"perigo_m": 14.0,
+		"piso_doenca_h": 0.05
+	},
+	"cama": {
+		"max_por_jogador": 5,
+		"distancia_min_m": 1.5,
+		"alcance_m": 1.6
+	},
+	"sol": {
+		"limite_s": 60.0,
+		"dano_s": 3.0,
+		"recupera_sombra_s": 0.2,
+		"recupera_noite_s": 1.0
+	},
+	"doencas": {
+		"Leptospirose": {
+			"total_h": 48.0,
+			"origem": "rat",
+			"chance_morte_fim": 0.7,
+			"antibioticos_cura": 2,
+			"sintomas": [
+				[
+					1.0,
+					1.0,
+					1.0,
+					0.0,
+					1.0
+				],
+				[
+					0.8,
+					1.0,
+					1.0,
+					0.0,
+					1.1
+				],
+				[
+					0.6,
+					0.92,
+					1.2,
+					0.0,
+					1.2
+				],
+				[
+					0.45,
+					0.85,
+					1.3,
+					0.12,
+					1.3
+				]
+			],
+			"avisos": [
+				"",
+				"Febre e dores: o fôlego volta mais devagar.",
+				"Febre alta: você está mais lento.",
+				"Estado grave: a leptospirose está consumindo sua vida."
+			],
+			"contraiu": "Mordida contaminada! Leptospirose contraída. Procure antibióticos.",
+			"fim_morte": "A leptospirose foi fatal.",
+			"fim_resistiu": "Seu organismo resistiu à leptospirose."
+		},
+		"Febre da carniça": {
+			"total_h": 72.0,
+			"origem": "zombie",
+			"chance_morte_fim": 1.0,
+			"antibioticos_cura": 1,
+			"sintomas": [
+				[
+					1.0,
+					1.0,
+					1.0,
+					0.0,
+					1.0
+				],
+				[
+					0.85,
+					0.95,
+					1.1,
+					0.0,
+					1.2
+				],
+				[
+					0.7,
+					0.9,
+					1.2,
+					0.03,
+					1.3
+				],
+				[
+					0.55,
+					0.85,
+					1.3,
+					0.1,
+					1.4
+				]
+			],
+			"avisos": [
+				"",
+				"A mordida inchou e a febre subiu: você cansa mais rápido.",
+				"Febre alta e fraqueza: a ferida cheira mal. Um antibiótico ainda resolve.",
+				"Estado grave: a febre da carniça está consumindo sua vida."
+			],
+			"contraiu": "A mordida do zumbi infeccionou: febre da carniça. Procure antibiótico ou um médico.",
+			"fim_morte": "A febre da carniça foi fatal."
+		},
+		"Disenteria": {
+			"total_h": 36.0,
+			"origem": "agua",
+			"chance_morte_fim": 0.0,
+			"antibioticos_cura": 1,
+			"estagio_por_horas": [
+				1.0,
+				3.0
+			],
+			"sintomas": [
+				[
+					1.0,
+					1.0,
+					1.0,
+					0.0,
+					1.0
+				],
+				[
+					0.9,
+					1.0,
+					1.0,
+					0.0,
+					1.6
+				],
+				[
+					0.8,
+					0.95,
+					1.1,
+					0.0,
+					2.0
+				],
+				[
+					0.7,
+					0.9,
+					1.2,
+					0.05,
+					2.5
+				]
+			],
+			"avisos": [
+				"",
+				"Cólicas: você está perdendo líquido e a sede aumenta.",
+				"Diarreia forte: a sede dobrou e você está mais fraco. Vai demorar a passar; um antibiótico cura.",
+				""
+			],
+			"contraiu": "Cólicas fortes de repente. A água que você bebeu estava contaminada: disenteria.",
+			"fim_resistiu": "A disenteria passou. Beba água limpa."
+		}
+	},
+	"infeccao_animal": {
+		"chance": {
+			"rat": 0.4,
+			"vampire": 0.45,
+			"zombie": 0.5
+		},
+		"bonus_humano": 0.1,
+		"doenca": {
+			"rat": "Leptospirose",
+			"zombie": "Febre da carniça"
+		}
+	},
+	"infeccao": {
+		"tipo": "Infecção vampírica",
+		"total_h": 48.0,
+		"estagios": [
+			"Marca",
+			"Fome",
+			"Sede",
+			"Limiar"
+		],
+		"fim_estagio_h": [
+			12.0,
+			24.0,
+			40.0,
+			48.0
+		],
+		"avanco_mordida_h": 6.0,
+		"chance_frente": 0.25,
+		"chance_costas": 0.5,
+		"chance_caido": 0.8,
+		"protecao_pescoco": 0.15,
+		"dano_mordida": 10.0,
+		"pausa_soro_h": 6.0,
+		"chance_sede_medico": 0.7,
+		"chance_sede_sozinho": 0.5,
+		"sequela_h": 72.0,
+		"sintomas": [
+			[
+				0.85,
+				1.0,
+				1.0,
+				0.0,
+				1.0
+			],
+			[
+				0.85,
+				1.0,
+				1.0,
+				0.0,
+				1.0
+			],
+			[
+				0.8,
+				1.0,
+				1.0,
+				0.0,
+				1.0
+			],
+			[
+				0.75,
+				1.0,
+				1.0,
+				0.08,
+				1.0
+			]
+		],
+		"visao_escuro": [
+			0.0,
+			0.25,
+			0.55,
+			0.6
+		],
+		"visao_escuro_vampiro": 0.6,
+		"comida": [
+			1.0,
+			0.5,
+			0.25,
+			0.25
+		],
+		"sol": [
+			0.0,
+			0.0,
+			0.6,
+			1.0
+		],
+		"sol_cansa": 0.75,
+		"avisos": [
+			"",
+			"Uma fome estranha, que comida não resolve. E, no escuro, você enxerga mais do que deveria.",
+			"O sol queima a sua pele e a comida enjoa. Seus olhos mudaram: quem olhar de perto vai notar.",
+			"Algo dentro de você parou de lutar. Nenhuma cura funciona mais."
+		]
+	},
+	"sangue": {
+		"fontes": {
+			"bicho": {
+				"mult": 0.5,
+				"avanco_h": 1.0
+			},
+			"corpo": {
+				"mult": 1.0,
+				"avanco_h": 3.0
+			},
+			"pessoa": {
+				"mult": 2.0,
+				"avanco_h": 6.0
+			}
+		},
+		"efeito": [
+			[
+				0.0,
+				0.0,
+				0.0
+			],
+			[
+				0.3,
+				0.0,
+				4.0
+			],
+			[
+				0.5,
+				0.2,
+				6.0
+			],
+			[
+				0.5,
+				0.2,
+				9.0
+			]
+		],
+		"forca_max": 0.8,
+		"vel_max": 0.35,
+		"vida": 10.0,
+		"fome": 10.0,
+		"fresco_h": 1.0
+	},
+	"rachar": {
+		"_comentario": "EXPERIMENTAL. Tronco no chão + machado na mão: um golpe (M3D-03) racha em lenha. Hoje a interação é provisória (E).",
+		"tronco": "madeira",
+		"ferramenta": "machado",
+		"produz": "lenha",
+		"quantidade": 2
+	},
+	"itens_no_chao": {
+		"alcance_m": 1.4,
+		"distancia_largar_m": 0.8
+	}
+}

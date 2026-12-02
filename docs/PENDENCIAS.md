@@ -35,6 +35,45 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - Cena: meio-fio, escada de 5 degraus, degrau alto de 0,45 m e fresta de 0,9 m. `_teste_jogador`: 42 verificações.
 - 💭 Velocidade de andar do 2D (1,58 m/s): avaliar em playtests futuros.
 
+## M3D-02.4 — Sobrevivência (✅ aprovada integralmente em 02/12/2026 após o playtest final, 532 verificações)
+- ✅ Regras e balanceamento centralizados em `data/sobrevivencia/regras.json` (valores do 2D, sem mudança), lidos por `RegrasSobrevivencia`.
+- ✅ **Usar itens** (`core/sobrevivencia/uso_itens.gd`): avalia requisitos e efeito sem mexer em nada, só então consome.
+  - Comida (+35 fome, +8 vida, menos com a infecção), água limpa/suja (+60 sede, devolve a garrafa; suja incuba disenteria em 35%), soro, bandagem (15/35), antibiótico, antídoto, soro de contenção, kit cirúrgico (1 h no relógio do mundo), fogueira e cama (montadas pelo mundo).
+  - O item sai do slot escolhido; o recipiente só volta se couber, conferido **antes** (`Inventario.cabe_ao_trocar`): sem perda nem duplicação.
+- ✅ **Água** (`core/sobrevivencia/agua.gd` + `PontoAgua`): poça (50%), rio (15%), mar (não serve); E enche as garrafas com água suja e bebe um gole (+50).
+- ✅ **Fogueira** (`FogueiraDados` + `Fogueira3D`): ver a revisão 2 abaixo (persistente, combustível, ignição). Ferve uma garrafa a cada 6 s ao lado, acesa. Luz quente sem sombra.
+- ✅ **Sono e descanso** (`core/sobrevivencia/sono.gd` + `Cama3D`): menu da cama (descansar, dormir, recolher, cancelar). Descansar: +14/h, mexer-se ou E levanta. Dormir: 6–7 h pelo relógio único, fome/sede a 60%, doença sem se resolver, acorda com descanso 100 e fôlego cheio. Sem sono acima de 90; perigo a 14 m bloqueia.
+- ✅ **Doenças** (`core/sobrevivencia/doencas.gd`): Leptospirose, Febre da carniça e Disenteria do 2D, com estágios, sintomas (fôlego, velocidade, fome, vida/s, sede), avisos, incubação de 2–5 h, contágio por mordida e fim (morte/resistência).
+- ✅ **Infecção vampírica** (`core/sobrevivencia/infeccao.gd`): 4 estágios em 48 h, soro de contenção, antídoto em camadas, sequela, chance da mordida (postura, costas, cachecol), comida, sol e diagnóstico do médico.
+- ✅ **Sangue** (`core/sobrevivencia/sangue.gd`): só a regra de beber (bicho, corpo, pessoa), com força, velocidade, duração e o avanço da infecção.
+- ✅ **Espécies:** vampiro sem sede e sem água, sol inteiro; zumbi 15% mais lento e imune ao rato; rato com 60 de vida e 25% mais rápido. Sol em segundos reais acima de 60 s, protegido à noite (`Relogio.eh_noite`) e embaixo de uma `Cobertura`.
+- ✅ Ponte `Interacoes` (interativos por grupo, menu, cobertura, perigo, usar item) e `MontadorEstruturas`. Os interativos são @export + `para_dict()`, prontos para o AWE.
+- ✅ Interface provisória: botão Usar e o efeito antes de usar (I); avisos e "E — ..." na tela (`ui/hud/interacao_teste.gd`); F4 com doença, sintomas, sol, sangue, habilidades e botões de doença, mordida, infecção +12 h, curar, sangue, espécie, meio-dia/noite e habilidades.
+- ✅ Cena de teste: poça, rio, mar, fogueira da comunidade, tenda (cobertura) e cama.
+- ✅ Testes da primeira versão: `_teste_sobrevivencia` 119 e `_teste_interativos` 26 (470 no total).
+- ✅ Decidido no playtest (02/12/2026): fim da infecção fica no Limiar até o marco de transformação; sono no multiplayer, no marco do multiplayer; comer com a fome cheia continua permitido (máx. 100).
+- ✅ **Revisão 2 (playtest de 02/12/2026; `DECISOES_DESIGN.md` A8):**
+  - Mochila cheia não impede consumir: a garrafa (e a água fervida) vai para o chão. Itens no chão básicos antecipados da 02.5 (`ItemNoChao3D`: largar, recolher, visual provisório; botões Largar na tela I).
+  - Fogueira persistente: estrutura (`Fogueira3D`) separada do fogo (`FogueiraDados`: aceso, combustível, tarefa). Abastecer, acender (isqueiro/broca), apagar guardando o combustível, reacender, apagar sozinha sem combustível, ferver acesa, aquecer a 2,5 m. Comunidade: sempre acesa.
+  - Itens novos: folhas secas, galho, lenha, isqueiro, broca manual (`Fogo` + `regras.json`). Madeira = tronco; rachar com o machado na mão = 2 lenhas (E provisório).
+  - Origem `mapa` × `partida` em todo interativo e item no chão; `para_dict()` com o estado do fogo. Cena de teste com fogueira do mapa sem combustível e 2 troncos.
+  - Testes: `_teste_sobrevivencia` 143 e `_teste_interativos` 44 (as checagens da fogueira que sumia viraram as da regra nova). Total de **512 na Godot**, todos passando.
+- ✅ Aprovados experimentalmente (02/12/2026): folhas 15 min, galho 45 min, lenha 2 h, isqueiro 2 s / 30 cargas, broca 10 s / 20 usos, fogueira montada com 3 h.
+- ✅ **Revisão 3 (ajustes finais de 02/12/2026):**
+  - Aquecimento gradual: ambiente, alvo e atual separados; +10 °C até 0,5 m, zero aos 2,5 m; sobe 0,5 °C/s e desce 0,25 °C/s (tempo real, pausa respeitada); a fogueira mais forte vale, sem somar. Valores em `regras.json` ("fogueira"); F4 mostra os quatro números.
+  - Capacidade de 24 h na fogueira comum: o excesso é recusado sem perder o item. A da comunidade não muda.
+  - Receita da broca manual (2 madeiras + 1 pano). Isqueiro no saque (cômoda, armário da cozinha, gaveta da mesa), no fim das listas para não mudar os sorteios do 2D.
+  - Testes: `_teste_sobrevivencia` 159 e `_teste_interativos` 48. Total de **532 na Godot**, todos passando.
+- 💭 Avaliar no futuro: hipotermia, hipertermia, doenças ligadas ao frio e um sistema de temperatura corporal (o calor acumulado da fogueira já existe para isso).
+- ⬜ Revisar a velocidade do zumbi (achada rápida no playtest) quando os personagens e as animações estiverem prontos (M3D-04). Não mudou agora.
+- ⬜ M3D-03: rachar com o golpe do machado (botão esquerdo), animação e desgaste; folhas e galhos no mundo (coleta); isqueiro e broca nas tabelas de saque.
+- ⬜ 02.5: save dos itens no chão e das estruturas da partida (pela `origem`); juntar pilhas iguais no chão, se precisar.
+- ⬜ 02.5: tela escura do sono e da cirurgia; renascer na cama (Respawn).
+- ⬜ M3D-03: alvos do sangue (corpos, NPCs, rapto, arrastar, faro, crime), inimigos de verdade (`perigo_perto` já procura o grupo "inimigo"), barril de água limpa da comunidade, ruído da fervura (`Fogueira3D.ruido()`), visão no escuro (`Infeccao.visao_escuro`), olhos mudados e NPCs que notam.
+- ⬜ Rádio (rumores, M3D-03) e totem (território): o uso recusa sem gastar.
+- ⬜ Habilidades: `PersonagemDados.habilidades` (salvas) e `tem_habilidade()`; o aprendizado com o mestre vem com a Medicina (M3D-03).
+- ⬜ Rato alternar a forma (Q) é transformação: fica para depois.
+
 ## M3D-02.3 — Itens e inventário (✅ `ad57914`, aprovada em 02/12/2026, 325 verificações)
 - ✅ Catálogo do 2D em `data/itens/itens.json` (28 itens, valores iguais) e `data/itens/receitas.json` (receitas, custo do totem, recipientes).
   - `core/sobrevivencia/itens.gd` traz as funções do 2D, mais: definição × instância, `uid` nos não empilháveis e recursos visuais opcionais (`modelo`, `material`, `icone`).
@@ -55,10 +94,10 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - A tela I fabrica, com caixas de teste para a habilidade e a bancada.
   - Painel da receita (playtest de 02/12/2026): produto e quantidade, materiais com o que tem e o que precisa (verde/vermelho, quanto falta), custo efetivo com desconto, habilidade e demais requisitos, motivo e "Fabricar" desabilitado. Todas as receitas aparecem, mesmo as indisponíveis.
     - Vem de `Inventario.analisar_receita()`, a mesma conferência que `fabricar()` usa: o custo exibido é o gasto.
-- ⬜ **02.4:** beber água (e consumir qualquer item em recipiente) devolve o recipiente vazio (água limpa → garrafa, regra do 2D), como já faz a fabricação.
+- ✅ **02.4:** beber água (e qualquer item em recipiente) devolve o recipiente vazio, conferido antes de consumir.
 - ✅ Decidido em 02/12/2026: usar itens → 02.4; itens no chão e ícones provisórios → 02.5. Os 20 slots, os 35 kg e os modificadores de peso continuam por enquanto.
 - ✅ Equipamento modular decidido e registrado (`DECISOES_DESIGN.md` A8): camadas, 12 encaixes, mão principal e secundária, armas de duas mãos, escudo, mochilas com conteúdo próprio, peso total sem dupla contagem e compatibilidade por corpo. Implementação e valores nos marcos correspondentes (roupas e modelos no M3D-04).
-- ⬜ Habilidades (Medicina etc.) ainda não existem no 3D: `fabricar` recebe a lista de habilidades de quem chama. Ligar quando as especializações forem portadas.
+- ⬜ Habilidades (Medicina etc.): `PersonagemDados.habilidades` existe desde a 02.4, mas `fabricar` ainda recebe a lista de quem chama. Ligar quando as especializações forem portadas.
 - ⬜ Totem colocado no mundo (território) ainda não existe: `fabricar` recebe `totem_ativo` de quem chama.
 - ⬜ M3D-03: o +80 de ruído andando com sobrecarga (2D) entra com os sentidos dos inimigos.
 - ⬜ Vasculhar recipientes (`Itens.saque` já portado, com as tabelas do 2D) entra com os lugares e móveis do M3D-03.
@@ -102,8 +141,8 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 
 ## M3D-02 — próximas subetapas
 - ✅ 02.2 aprovada (ver a seção abaixo).
-- 🔄 02.3 implementada, aguardando a aprovação do Victor (ver a seção abaixo).
-- ⬜ 02.4 Água, fogueira, cama, doenças e infecção (+ sangue).
+- ✅ 02.3 aprovada (`ad57914`).
+- ✅ 02.4 aprovada (532 verificações; ver a seção acima). Próxima: 02.5, só quando o Victor mandar.
 - ⬜ 02.5 HUD, diário, Missões, menu ESC, modo dev (F1) e save/load.
 - ⬜ 02.6 Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases), vindo do M3D-01.
 - 🔄 02.7 Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`: metodologia e ferramenta prontas (02.1). Baixar as texturas pede o ok do Victor.
@@ -125,7 +164,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - Os dados de cada jogador ficam em `Jogadores.dados_de(corpo)`.
 - ✅ Painel provisório de diagnóstico (F4, `ui/hud/diagnostico_personagem.gd`) com relógio, eventos, vitais e botões de playtest. Ação "diagnostico" nos Controles.
 - ✅ Testes: `_teste_relogio` 28, `_teste_personagem` 53, `_teste_jogador` 47 (o teste do corpo desliga os vitais; agora com as posturas rápidas e o túnel no modo rápido). Regressão: câmera 21, controles 16, ponte 15, gráficos 41, pipeline_glb 26. Total de **247 na Godot, todos passando** e aprovados com o playtest.
-- ⬜ 02.4: doenças (`sintoma()` neutro até lá), incubação, infecção, sangue do vampiro, sol, cama/sono (`na_cama` já previsto) e o tempo dormindo (60%).
+- ✅ 02.4: doenças, incubação, infecção, sangue do vampiro, sol, cama/sono e o tempo dormindo (60%).
 - ⬜ 02.3: mochila (`carga` já existe, fica em 0) e o kit da origem.
 - ⬜ 02.5: fluxo da morte (mochila no corpo, tela de respawn, morte infectada), diário, HUD, save da posição e escolha de origem/gênero/raça; modo dev (o 2D tem sem necessidades, invencível e fôlego infinito).
 - ⬜ 02.6: cor da luz por hora (tabela `AMBIENTE` do 2D), sol e lua.

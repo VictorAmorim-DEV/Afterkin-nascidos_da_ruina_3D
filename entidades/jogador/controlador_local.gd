@@ -29,6 +29,13 @@ func _unhandled_input(evento: InputEvent) -> void:
 		corpo.alternar_deitar()
 	elif evento.is_action_pressed("jump"):
 		corpo.pedir_pulo()
+	elif evento.is_action_pressed("interact"):
+		var d: PersonagemDados = Jogadores.dados_de(corpo)
+		if d != null and d.descansando:          # 2D: E também levanta da cama
+			d.avisar(Sono.levantar(d))
+			corpo.definir_postura(Jogador.Postura.EM_PE)
+		elif d != null and not d.morto:
+			Interacoes.interagir(corpo)
 
 
 ## Entrada (x = direita, y = cima na tela) → direção no plano do chão (x, z), usando só o giro da câmera.

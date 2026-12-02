@@ -1,11 +1,11 @@
 {
-	"_comentario": "Catálogo de itens portado do 2D (scripts/systems/itens.gd, DB; V13 ITEMS), sem mudança de valores. Campos opcionais do 3D (sem uso ainda): modelo, material, icone, corpos, especies, durabilidade_max.",
+	"_comentario": "Catálogo de itens portado do 2D (scripts/systems/itens.gd, DB; V13 ITEMS), sem mudança de valores. Campos opcionais do 3D (sem uso ainda): modelo, material, icone, corpos, especies, durabilidade_max. 02.4 (rev. 2): folhas_secas, galho, lenha, isqueiro e broca_manual são do 3D, com valores experimentais.",
 	"itens": {
 		"madeira": {
 			"nome": "Madeira",
 			"stack": 64,
 			"peso": 0.6,
-			"desc": "Material básico de construção e fabricação."
+			"desc": "Tronco de madeira: material de construção e fabricação. No chão, um golpe de machado racha em 2 lenhas."
 		},
 		"pedra": {
 			"nome": "Pedra",
@@ -160,7 +160,7 @@
 			"stack": 2,
 			"peso": 2.0,
 			"uso": true,
-			"desc": "Use para acender à sua frente. Ferve água suja, mas faz luz e barulho. Apaga em ~3 h de jogo."
+			"desc": "Use para montar à sua frente. Vem com um pouco de lenha; acenda com isqueiro ou broca manual. Ferve água suja e aquece, mas faz luz e barulho."
 		},
 		"radio": {
 			"nome": "Rádio de pilha",
@@ -187,6 +187,36 @@
 			"peso": 4.0,
 			"uso": true,
 			"desc": "Use dentro de uma casa ou do seu abrigo para montá-la. Quando morrer, você pode renascer nela."
+		},
+		"folhas_secas": {
+			"nome": "Folhas secas",
+			"stack": 32,
+			"peso": 0.05,
+			"desc": "Combustível: queima rápido (15 min de fogo)."
+		},
+		"galho": {
+			"nome": "Galho",
+			"stack": 32,
+			"peso": 0.3,
+			"desc": "Combustível: 45 min de fogo."
+		},
+		"lenha": {
+			"nome": "Lenha",
+			"stack": 16,
+			"peso": 1.0,
+			"desc": "Combustível: 2 h de fogo. Sai de um tronco rachado com machado."
+		},
+		"isqueiro": {
+			"nome": "Isqueiro",
+			"stack": 1,
+			"peso": 0.05,
+			"desc": "Acende a fogueira em instantes. Gás limitado (cargas)."
+		},
+		"broca_manual": {
+			"nome": "Broca manual",
+			"stack": 1,
+			"peso": 0.4,
+			"desc": "Arco e haste para fazer fogo por atrito: demora, e gasta com o uso."
 		}
 	}
 }
