@@ -35,7 +35,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - Cena: meio-fio, escada de 5 degraus, degrau alto de 0,45 m e fresta de 0,9 m. `_teste_jogador`: 42 verificações.
 - 💭 Velocidade de andar do 2D (1,58 m/s): avaliar em playtests futuros.
 
-## M3D-02.3 — Itens e inventário (✅ aprovada em 02/12/2026, 325 verificações)
+## M3D-02.3 — Itens e inventário (✅ `ad57914`, aprovada em 02/12/2026, 325 verificações)
 - ✅ Catálogo do 2D em `data/itens/itens.json` (28 itens, valores iguais) e `data/itens/receitas.json` (receitas, custo do totem, recipientes).
   - `core/sobrevivencia/itens.gd` traz as funções do 2D, mais: definição × instância, `uid` nos não empilháveis e recursos visuais opcionais (`modelo`, `material`, `icone`).
   - Também prepara a compatibilidade por corpo (`corpos`, `especies`), sem nenhuma restrição ainda.
