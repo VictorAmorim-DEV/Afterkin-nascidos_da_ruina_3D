@@ -35,7 +35,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - Cena: meio-fio, escada de 5 degraus, degrau alto de 0,45 m e fresta de 0,9 m. `_teste_jogador`: 42 verificações.
 - 💭 Velocidade de andar do 2D (1,58 m/s): avaliar em playtests futuros.
 
-## M3D-02.4 — Sobrevivência (✅ aprovada integralmente em 02/12/2026 após o playtest final, 532 verificações)
+## M3D-02.4 — Sobrevivência (✅ `85bab31`, aprovada integralmente em 02/12/2026 após o playtest final, 532 verificações)
 - ✅ Regras e balanceamento centralizados em `data/sobrevivencia/regras.json` (valores do 2D, sem mudança), lidos por `RegrasSobrevivencia`.
 - ✅ **Usar itens** (`core/sobrevivencia/uso_itens.gd`): avalia requisitos e efeito sem mexer em nada, só então consome.
   - Comida (+35 fome, +8 vida, menos com a infecção), água limpa/suja (+60 sede, devolve a garrafa; suja incuba disenteria em 35%), soro, bandagem (15/35), antibiótico, antídoto, soro de contenção, kit cirúrgico (1 h no relógio do mundo), fogueira e cama (montadas pelo mundo).
@@ -142,7 +142,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 ## M3D-02 — próximas subetapas
 - ✅ 02.2 aprovada (ver a seção abaixo).
 - ✅ 02.3 aprovada (`ad57914`).
-- ✅ 02.4 aprovada (532 verificações; ver a seção acima). Próxima: 02.5, só quando o Victor mandar.
+- ✅ 02.4 aprovada (`85bab31`, 532 verificações; ver a seção acima). Próxima: 02.5, só quando o Victor mandar.
 - ⬜ 02.5 HUD, diário, Missões, menu ESC, modo dev (F1) e save/load.
 - ⬜ 02.6 Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases), vindo do M3D-01.
 - 🔄 02.7 Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`: metodologia e ferramenta prontas (02.1). Baixar as texturas pede o ok do Victor.
