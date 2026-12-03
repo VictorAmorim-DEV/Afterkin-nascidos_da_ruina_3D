@@ -186,6 +186,30 @@ Valores **experimentais** em `data/sobrevivencia/regras.json` (seções `fogueir
 - **Comer com a fome cheia** continua permitido (2D), sem passar de 100.
 - **Fim da infecção:** fica no Limiar até o marco de transformação. **Sono no multiplayer:** decidido no marco do multiplayer.
 
+### Interface do 3D: identidade visual e HUD (Victor, 02/12/2026; M3D-02.5A)
+Referência: Ref. 20 Rev. 02 + imagens complementares do Victor (só inspiração; não viram regra de jogo).
+- **Escala e legibilidade (rev. 2, playtest de 03/12/2026):** margem de segurança de **32 px** nos quatro lados (base 1920×1080). Barras +30%, ícones das barras +40%, relógio/fase/temperatura +25%, atalhos e habilidades +25%, equipamento +40%; números maiores. Texto com contorno fino (2) + sombra; fundo escuro sutil (50%) atrás do objetivo e de cada condição. **Escala da interface** independente da resolução: 80, 100, 115, 130 e 150% (100% = esta revisão), salva nas configurações (`EscalaInterface`); a margem cresce junto e os atalhos se desviam dos blocos dos cantos quando falta largura. A opção entra no menu na 02.5C (hoje: botões no diagnóstico DEV).
+- **Ajuste fino (rev. 3 e 4, 03/12/2026):** margem de 32 px em todas as bordas (os 48 px embaixo da rev. 3 foram revertidos: o corte vinha do jogo integrado ao editor, e em janela própria a HUD ficava alta demais); o bloco de dia/hora/fase/temperatura ficou na proporção que tinha em 80% (passa a ser o 100% dele e escala junto); texto do objetivo −10%.
+- **Identidade:** sombria, realista, fina e discreta, sem cara de arcade. Fundos quase pretos translúcidos, traço de 1 px cinza quente, texto cor de osso, um único destaque ferrugem/âmbar; cores funcionais apagadas nas barras. Theme feito em código (`ui/tema/tema_afterkin.gd`), sem texturas nem shaders de interface. Fonte padrão da Godot com contorno até haver uma fonte OFL aprovada.
+- **Layout da HUD (base 1920×1080, stretch `canvas_items`):**
+  - superior esquerdo: objetivo atual (título + 2–3 linhas). Sem missões antecipadas: objetivo de teste ou vazio;
+  - **topo central livre** (sem bússola);
+  - superior direito: condições do personagem (ícone pequeno + nome), só o que ele sabe: incubação não aparece; infecção mostra o nome do estágio, sem %; estágio e horas só com Diagnóstico. Sangramento ainda não existe no 3D e entra quando existir;
+  - esquerda, acima do minimapa: **vida, fome, sede, fôlego, fadiga**, barras finas e curtas com ícone, sempre visíveis (ocultar sozinho fica como opção futura). Vampiro: a barra de sede vira **tolerância ao sol** (o quanto falta para queimar) e o efeito do sangue aparece como condição;
+  - inferior esquerdo: **minimapa circular fixo** (não recolhe) com a bússola na moldura: N, E, S, W maiores; NE, SE, SW, NW menores. Orientação geográfica real (**norte = −Z, leste = +X**); a frente da câmera fica para cima e tudo gira com vírgula/ponto. Ao lado: ícone da fase (6 fases do relógio), "Dia N", "HH:MM", termômetro e a temperatura sentida (com o calor gradual da fogueira);
+  - inferior direito: arma/ferramenta na mão (silhueta), munição carregada/disponível (ex.: 30/120) e o arremessável selecionado com a quantidade. Só dados reais: a pistola mostra "– / N" (N = munição na mochila) até existir carregador; o arremessável fica vazio;
+  - centro inferior: **8 atalhos (1–8)** e, acima, **4 habilidades (F1–F4)** menores. Dicas e avisos ficam acima das duas barras.
+- **Atalhos 1–8 (integração na 02.5B):** recebem da mochila arma, ferramenta, bandagem, consumíveis, equipáveis etc., **menos arremessáveis** (que têm lugar próprio). Habilidades: só o espaço, sem habilidades antecipadas.
+- **Teclas DEV (rev. 2, 03/12/2026):** F1–F4 ficam para as habilidades e 1–8 para os atalhos. F5–F12 sozinhas são do editor da Godot quando o jogo roda integrado (conferido no editor 4.7: F5/F6 rodar, F7 pausar, F8 parar, F9 pausa forçada, F10–F12 depurador; também Ctrl+F12 captura e Ctrl+Shift+F5 cena específica). Por isso: painel DEV = **Ctrl+F5**, perfis gráficos = **Ctrl+F6**, monitor = **Ctrl+F7**, diagnóstico = **Ctrl+F8**, salvar rápido = **Ctrl+F9**, carregar rápido = **Ctrl+F10** (livres no editor). Os controles aceitam Ctrl/Shift/Alt; na tela de troca, Ctrl/Shift/Alt sozinhos valem ao soltar. Arquivo de teclas antigo recebe as novas uma vez (`versao_teclas` 3); as outras trocas do jogador ficam.
+  - Efeito conhecido: o Ctrl sozinho é o agachar (alterna), então apertar Ctrl+F… também alterna o agachar. Nas ferramentas DEV não pesa; para o salvar rápido (jogador), decidir na 02.5E. Painel DEV, monitor e diagnóstico só existem em build de depuração (`Dev.ativo()` = `OS.is_debug_build()`), nunca na versão comercial. Os gráficos (F6) são do jogador e ficam.
+- **Ícones:** os do 2D (`assets/ui/icones`) e ícones vetoriais finos desenhados em código, provisórios até os ícones originais no novo estilo.
+- **Decisões da 02.5 (para as próximas etapas):** diário em caderno de papel envelhecido; save versionado desde a v1, **3 espaços** no modo individual, escrita segura (temporário, validação e backup), salvamento automático ao dormir e ao sair; mundo e personagens separados; compatível com o AWE. Criação do personagem: as quatro espécies liberadas só no modo DEV; no normal, as regras oficiais de disponibilidade.
+
+### Arremessáveis (Victor, 02/12/2026; só documentado, implementação no M3D-03 ou no marco do combate)
+- **Ctrl+G** alterna entre os arremessáveis que estão na mochila; **G** prepara o selecionado e entra na postura de mira de arremesso; **botão esquerdo** arremessa. Para não arremessar: G de novo ou trocar de item.
+- Cada item tem alcance máximo, trajetória e influência da gravidade próprios. A mira segue o mouse, com o WASD relativo à câmera (regras de combate já aprovadas).
+- Cancelamento, trajetória, animações e balanceamento: decididos no marco correspondente. Catálogo de arremessáveis: só o que for aprovado.
+
 ### Afterkin World Editor — AWE (Victor, 02/12/2026)
 - **O que é:** uma ferramenta própria de edição do mundo, no editor da Godot (`EditorPlugin`), no mesmo projeto.
   - O Victor edita visualmente e o Claude edita os mesmos dados por script.

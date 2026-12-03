@@ -15,7 +15,19 @@ func rodar() -> void:
 	checa(_tecla("crouch") == KEY_CTRL, "agachar = Ctrl (como no 2D)")
 	checa(_tecla("menu") == KEY_ESCAPE, "menu = ESC")
 	checa(_tecla("transform") == KEY_Q and _tecla("prone") == KEY_Z, "teclas do 2D sem uso ainda ficam preservadas")
-	checa(_tecla("monitor_desempenho") == KEY_F3, "monitor = F3")
+	checa(_ctrl("painel_dev") == KEY_F5 and _ctrl("graficos") == KEY_F6 and _ctrl("monitor_desempenho") == KEY_F7 \
+		and _ctrl("diagnostico") == KEY_F8, "DEV com Ctrl (F5–F12 são do editor): Ctrl+F5 painel, Ctrl+F6 gráficos, Ctrl+F7 monitor, Ctrl+F8 diagnóstico")
+	checa(Controles.nome("monitor_desempenho") == "Ctrl+F7" and Controles.nome("crouch") == "Ctrl", "nome com o modificador; o Ctrl do agachar continua sozinho")
+	var f7 := InputEventKey.new()
+	f7.physical_keycode = KEY_F7
+	f7.pressed = true
+	var cf7: InputEventKey = f7.duplicate()
+	cf7.ctrl_pressed = true
+	checa(cf7.is_action_pressed("monitor_desempenho") and not f7.is_action_pressed("monitor_desempenho"), "Ctrl+F7 abre o monitor; F7 sozinho (pausa do editor) não")
+	checa(_tecla("habilidade_1") == KEY_F1 and _tecla("habilidade_4") == KEY_F4 and _tecla("atalho_1") == KEY_1 \
+		and _tecla("atalho_8") == KEY_8, "F1–F4 = habilidades; 1–8 = atalhos")
+	checa(_ctrl("salvar_rapido") == KEY_F9 and _ctrl("carregar_rapido") == KEY_F10, "salvar Ctrl+F9, carregar Ctrl+F10")
+	checa(Controles._para_dict(Controles._de_dict({"tecla": KEY_F8, "ctrl": true})) == {"tecla": KEY_F8, "ctrl": true}, "o modificador vai e volta do arquivo")
 	checa(_mouse("camera_zoom_mais") == MOUSE_BUTTON_WHEEL_UP, "aproximar = rodinha para cima")
 	checa(_tecla("camera_girar_esq") == KEY_COMMA and _tecla("camera_girar_dir") == KEY_PERIOD, "girar câmera = , e .")
 	var usadas: Dictionary = {}
@@ -66,3 +78,9 @@ func _tecla(acao: String) -> int:
 func _mouse(acao: String) -> int:
 	var ev: InputEvent = Controles.evento(acao)
 	return int((ev as InputEventMouseButton).button_index) if ev is InputEventMouseButton else -1
+
+
+## Tecla de uma ação que precisa do Ctrl (KEY_NONE se não tiver Ctrl).
+func _ctrl(acao: String) -> int:
+	var ev: InputEventKey = Controles.evento(acao) as InputEventKey
+	return ev.physical_keycode if ev != null and ev.ctrl_pressed else KEY_NONE

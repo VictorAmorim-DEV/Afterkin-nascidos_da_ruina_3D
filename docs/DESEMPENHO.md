@@ -5,7 +5,7 @@ Meta (`PADRAO_TECNICO.md` §5): 1080p, **40 fps estáveis no Médio**, buscando 
 ## Laboratório gráfico (M3D-02.1, aprovado em 30/11/2026)
 **Forward+** é o renderizador principal experimental. Os perfis continuam configuráveis pelo jogador.
 - **Cena:** `mundo3d/lugares/benchmark/benchmark.tscn`. Terreno ondulado de 100 × 100 m (20 mil tris, colisão por heightmap) e 260 blocos de carga (casas, muros e postes), com o jogador, a câmera, os controles e o monitor do M3D-01. Gerada sempre igual (semente 2026).
-- **Teclas:** F2 gráficos (perfis, opções, "Rodar benchmark"), F3 monitor, ESC controles.
+- **Teclas (02.5A rev. 2):** Ctrl+F6 gráficos (perfis, opções, "Rodar benchmark"), Ctrl+F7 monitor (só DEV), Ctrl+F8 diagnóstico (só DEV), ESC controles. F1–F4 ficam para as habilidades; F5–F12 sozinhas são do editor da Godot.
 - **Perfis e opções:** `data/graficos/perfis.json`; o código está em `ponte/graficos.gd`. A escolha fica em `user://configuracoes.cfg`, seção `graficos`. **Nada muda sozinho.** O que o renderizador não suporta aparece como aviso, e a escolha salva continua a mesma.
 
 ### Perfis experimentais

@@ -5,7 +5,7 @@ extends CanvasLayer
 
 ## Só as ações que já fazem algo neste marco. As outras continuam com as teclas do 2D, guardadas no arquivo.
 const ACOES_VISIVEIS: Array[String] = ["move_up", "move_down", "move_left", "move_right", "run", "crouch", "prone", "jump",
-	"camera_girar_esq", "camera_girar_dir", "camera_zoom_mais", "camera_zoom_menos", "monitor_desempenho", "graficos", "diagnostico", "inventory"]
+	"camera_girar_esq", "camera_girar_dir", "camera_zoom_mais", "camera_zoom_menos", "inventory", "graficos", "painel_dev", "monitor_desempenho", "diagnostico"]
 
 var _botoes: Dictionary = {}       ## ação -> Button
 var _esperando: String = ""        ## ação que espera a tecla nova
@@ -38,6 +38,12 @@ func _input(evento: InputEvent) -> void:
 	if not visible or _esperando == "":
 		return
 	var tecla: bool = evento is InputEventKey and (evento as InputEventKey).pressed and not (evento as InputEventKey).echo
+	if evento is InputEventKey and Controles._eh_modificador((evento as InputEventKey).physical_keycode):
+		# modificador: espera a outra tecla da combinação; se soltar sozinho, ele mesmo é a tecla (o Ctrl do agachar)
+		tecla = not (evento as InputEventKey).pressed
+		if not tecla:
+			get_viewport().set_input_as_handled()
+			return
 	var mouse: bool = evento is InputEventMouseButton and (evento as InputEventMouseButton).pressed
 	if not (tecla or mouse):
 		return

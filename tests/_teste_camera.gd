@@ -59,13 +59,13 @@ func rodar() -> void:
 	await frames(2)
 	checa(not mon.visible, "monitor começa escondido")
 	_acao("monitor_desempenho")
-	checa(mon.visible, "F3 mostra o monitor")
+	checa(mon.visible, "Ctrl+F7 mostra o monitor")
 	await frames(20)
 	var t: String = mon.texto()
 	for parte in ["FPS:", "Frame:", "Objetos:", "Draw calls:", "RAM:", "VRAM:", "Jogador:"]:
 		checa(t.contains(parte), "monitor mostra \"%s\"" % parte)
 	_acao("monitor_desempenho")
-	checa(not mon.visible, "F3 de novo esconde")
+	checa(not mon.visible, "Ctrl+F7 de novo esconde")
 
 
 func _acao(acao: String) -> void:

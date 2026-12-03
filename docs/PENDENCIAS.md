@@ -143,7 +143,26 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ✅ 02.2 aprovada (ver a seção abaixo).
 - ✅ 02.3 aprovada (`ad57914`).
 - ✅ 02.4 aprovada (`85bab31`, 532 verificações; ver a seção acima). Próxima: 02.5, só quando o Victor mandar.
-- ⬜ 02.5 HUD, diário, Missões, menu ESC, modo dev (F1) e save/load.
+- ✅ 02.5A aprovada (579 verificações; ver a seção abaixo). Próxima: 02.5B, só quando o Victor mandar; depois 02.5C a 02.5G (`ROADMAP.md`).
+
+## M3D-02.5A — Identidade visual e HUD (✅ aprovada integralmente em 03/12/2026 após o playtest em janela própria, 579 verificações)
+- ✅ Preservados: layout, tamanhos, proporções, cores e margens (32 px). Escala da interface padrão 100% para jogadores novos; a preferência já salva é respeitada. Escala e teclas continuam configuráveis.
+- ✅ Tema (`ui/tema/tema_afterkin.gd`) e componentes leves (`ui/componentes/`: `BarraHud`, `IconeHud`, `SlotHud`), sem shader e sem recriar nós (atualiza 10×/s; minimapa redesenha até 30×/s).
+- ✅ `HudJogo` + `EstadoHud` (o que mostrar, separado do desenho) + `MinimapaHud`. Layout de `DECISOES_DESIGN.md` A8 ("Interface do 3D").
+- ✅ Teclas: F1–F4 habilidades, 1–8 atalhos; DEV e salvar/carregar com Ctrl (ver rev. 2); migração do arquivo antigo. `Dev.ativo()` esconde o DEV fora da build de depuração.
+- ✅ Dica e avisos da interação foram para cima das barras de atalhos. Stretch `canvas_items` (1366×768, 1920×1080, 2560×1440 testados).
+- ✅ Ícones do 2D copiados para `assets/ui/icones` (provisórios). Capturas: `tests/util/captura_hud.gd`.
+- ✅ Testes: `_teste_hud` 37, `_teste_controles` 18, `_teste_inventario` 77. Total de **572 na Godot**, todos passando.
+- ✅ **Rev. 2 (playtest de 03/12/2026):**
+  - Margem de segurança de 32 px nos quatro lados; tamanhos maiores (barras +30%, ícones +40%, relógio +25%, atalhos +25%, equipamento +40%); contorno fino + sombra no texto; fundo sutil no objetivo e nas condições.
+  - Escala da interface 80/100/115/130/150% (`ponte/escala_interface.gd`, salva nas configurações; botões no diagnóstico DEV até o menu da 02.5C). Dica e avisos numa coluna que acompanha a escala, sempre acima dos atalhos.
+  - F5–F12 do editor da Godot (F8 parava o jogo, F9 pausava) → Ctrl+F5 painel DEV, Ctrl+F6 gráficos, Ctrl+F7 monitor, Ctrl+F8 diagnóstico, Ctrl+F9/Ctrl+F10 salvar/carregar. Conferido com a lista de atalhos do editor 4.7. Controles com modificador; arquivo antigo migra (versão 3).
+  - Testes: `_teste_hud` 40 (3 resoluções × 5 escalas sem cortes nem sobreposição, margem de 32 px), `_teste_controles` 21. Total de **578 na Godot**, todos passando. Capturas: claro, escuro, vampiro, 150% e 80%.
+- ✅ **Rev. 3 e 4 (ajuste fino, 03/12/2026):** margem inferior de 48 px testada e revertida para 32 px (o corte era do jogo integrado ao editor); bloco do relógio na proporção de 80% como novo 100%, objetivo −10%. `_teste_hud` 41. Total de **579 na Godot**, todos passando.
+- ⬜ **Ctrl combinado com outra tecla também aciona o agachar** (o Ctrl sozinho alterna a postura): Ctrl+F5…F10 e o futuro Ctrl+G agacham o personagem. Corrigir no marco correspondente (02.5E, com o salvar rápido, ou no combate, com o Ctrl+G), sem mudar o agachar.
+- ⬜ 02.5B: atalhos 1–8 ligados à mochila (arrastar; sem arremessáveis). 02.5C: painel DEV no Ctrl+F5 (hoje a tecla está reservada e não abre nada) e a escala da interface no menu.
+- 💭 Ocultar as barras sozinho quando cheias (opção futura). Sangramento como condição quando existir no 3D. Ícones originais no novo estilo. Fonte OFL própria.
+- ⬜ Arremessáveis (Ctrl+G / G / botão esquerdo), no marco do combate; ver `DECISOES_DESIGN.md` A8.
 - ⬜ 02.6 Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases), vindo do M3D-01.
 - 🔄 02.7 Benchmark Forward+/Mobile/Compatibility com texturas CC0 → `docs/DESEMPENHO.md`: metodologia e ferramenta prontas (02.1). Baixar as texturas pede o ok do Victor.
 

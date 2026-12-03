@@ -1,6 +1,6 @@
 class_name TelaGraficos
 extends CanvasLayer
-## Tela provisória de gráficos (ação "graficos", F2). Perfis Baixo/Médio/Alto e cada opção à mão.
+## Tela provisória de gráficos (ação "graficos", Ctrl+F6). Perfis Baixo/Médio/Alto e cada opção à mão.
 ## Muda só quando o jogador clica; mostra o que o renderizador atual não suporta. No laboratório, roda o benchmark.
 
 const ROTULOS: Dictionary = {

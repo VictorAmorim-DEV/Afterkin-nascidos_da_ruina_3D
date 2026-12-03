@@ -13,18 +13,32 @@ var _menu_caixa: VBoxContainer
 var _ops: Array = []
 var _lista: Array = []                     ## [[texto, segundos restantes]]
 var _ligado: PersonagemDados = null
+var _escala: float = -1.0
+var _coluna: VBoxContainer
 
 
 func _ready() -> void:
 	layer = 90
 	Controles.iniciar()
-	_dica = _rotulo(-90.0, 18, Color(1, 1, 1))
-	_avisos = _rotulo(-200.0, 15, Color(1, 0.88, 0.5))
+	# 02.5A: uma coluna presa embaixo, acima dos atalhos, que cresce para cima: avisos em cima, a dica embaixo.
+	_coluna = VBoxContainer.new()
+	_coluna.name = "Coluna"
+	_coluna.anchor_left = 0.0
+	_coluna.anchor_right = 1.0
+	_coluna.anchor_top = 1.0
+	_coluna.anchor_bottom = 1.0
+	_coluna.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_coluna.alignment = BoxContainer.ALIGNMENT_END
+	_coluna.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_coluna.theme = TemaAfterkin.tema()          # contorno fino e sombra do tema
+	add_child(_coluna)
+	_avisos = _rotulo(Color(TemaAfterkin.DESTAQUE.lightened(0.35)))
+	_dica = _rotulo(TemaAfterkin.TEXTO)
+	_posicionar()
 	_menu = PanelContainer.new()
 	_menu.set_anchors_preset(Control.PRESET_CENTER)
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color(0, 0, 0, 0.8)
-	estilo.set_content_margin_all(10)
+	var estilo: StyleBoxFlat = TemaAfterkin.painel(TemaAfterkin.FUNDO_FORTE, TemaAfterkin.TRACO, 10.0)
+	_menu.theme = TemaAfterkin.tema()
 	_menu.add_theme_stylebox_override("panel", estilo)
 	_menu_caixa = VBoxContainer.new()
 	_menu.add_child(_menu_caixa)
@@ -38,25 +52,35 @@ func _exit_tree() -> void:
 		Interacoes.abrir_menu = Callable()
 
 
-func _rotulo(y: float, tam: int, cor: Color) -> Label:
+## A base da coluna fica acima das barras de atalhos e habilidades (HudJogo.topo_atalhos) e acompanha a escala da
+## interface; o texto maior só empurra a coluna para cima, nunca sobre os atalhos.
+func _posicionar() -> void:
+	_escala = EscalaInterface.valor
+	var e: float = _escala
+	_coluna.offset_bottom = -HudJogo.topo_atalhos() - 14.0 * e
+	_coluna.offset_top = _coluna.offset_bottom
+	_coluna.add_theme_constant_override("separation", roundi(8.0 * e))
+	_dica.add_theme_font_size_override("font_size", roundi(20.0 * e))
+	_avisos.add_theme_font_size_override("font_size", roundi(17.0 * e))
+
+
+## Faixa da dica e dos avisos (para os testes de sobreposição).
+func faixa() -> Rect2:
+	return _coluna.get_global_rect()
+
+
+func _rotulo(cor: Color) -> Label:
 	var l := Label.new()
-	l.anchor_left = 0.0
-	l.anchor_right = 1.0
-	l.anchor_top = 1.0
-	l.anchor_bottom = 1.0
-	l.offset_top = y
-	l.offset_bottom = y + 100.0
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", tam)
 	l.add_theme_color_override("font_color", cor)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	l.add_theme_constant_override("outline_size", 4)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(l)
+	_coluna.add_child(l)
 	return l
 
 
 func _process(delta: float) -> void:
+	if EscalaInterface.valor != _escala:
+		_posicionar()
 	var corpo: Node3D = Jogadores.local()
 	var d: PersonagemDados = Jogadores.dados_de(corpo) if corpo != null else null
 	if d != _ligado and d != null:

@@ -1,6 +1,6 @@
 class_name DiagnosticoPersonagem
 extends CanvasLayer
-## Painel PROVISÓRIO de diagnóstico do M3D-02.2/02.4 (F4): relógio do mundo e estado do personagem local, com botões
+## Painel PROVISÓRIO de diagnóstico do M3D-02.2/02.4 (Ctrl+F8, só DEV): relógio do mundo e estado do personagem local, com botões
 ## para o playtest (tempo, necessidades, doenças, infecção, sangue, espécie, sol e habilidades).
 ## Não é o HUD (M3D-02.5) nem o modo dev.
 ## Só lê o core pela ponte (Relogio.do_mundo, Jogadores.dados_de) e chama funções do core.
@@ -42,6 +42,7 @@ func _ready() -> void:
 	_linha(caixa, [["Mordida vamp.", _mordida], ["+12 h infecção", _avancar_infeccao], ["Curar", _curar]])
 	_linha(caixa, [["Sangue bicho", _sangue.bind("bicho")], ["Sangue corpo", _sangue.bind("corpo")], ["Espécie ⟳", _especie]])
 	_linha(caixa, [["Diagnóstico", _hab.bind("diagnostico")], ["Ferimentos", _hab.bind("tratar_ferimentos")], ["Cirurgia", _hab.bind("cirurgia")]])
+	_linha(caixa, EscalaInterface.OPCOES.map(func(e: float) -> Array: return ["UI %d%%" % roundi(e * 100.0), EscalaInterface.definir.bind(e)]))
 	visible = visivel_ao_iniciar
 
 
@@ -57,7 +58,7 @@ func _linha(pai: Node, botoes: Array) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if evento.is_action_pressed("diagnostico"):
+	if evento.is_action_pressed("diagnostico") and Dev.ativo():
 		visible = not visible
 		get_viewport().set_input_as_handled()
 
@@ -91,7 +92,7 @@ func _dados() -> PersonagemDados:
 
 func texto() -> String:
 	var r: Relogio = Relogio.do_mundo
-	var s: String = "DIAGNÓSTICO (provisório) — F4\n"
+	var s: String = "DIAGNÓSTICO (DEV) — F8\n"
 	if r != null:
 		s += "%s%s\nvelocidade ×%s · calor %.2f · %s\n" % [r.texto_relogio(), "  [PAUSADO]" if r.pausado else "",
 			str(r.escala), r.calor(), "noite" if r.eh_noite() else "dia"]

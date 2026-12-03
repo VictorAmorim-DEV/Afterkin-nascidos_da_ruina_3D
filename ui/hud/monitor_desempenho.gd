@@ -1,6 +1,6 @@
 class_name MonitorDesempenho
 extends CanvasLayer
-## Monitor de desempenho (F3 por padrão, ação "monitor_desempenho"). Atualiza 4 vezes por segundo para pesar pouco.
+## Monitor de desempenho (Ctrl+F7 por padrão, ação "monitor_desempenho", só DEV). Atualiza 4 vezes por segundo para pesar pouco.
 ## Mostra FPS, tempo por frame (média e pior), objetos e draw calls do frame, primitivas, RAM, VRAM e a posição do jogador local.
 
 const INTERVALO: float = 0.25
@@ -36,7 +36,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if evento.is_action_pressed("monitor_desempenho"):
+	if evento.is_action_pressed("monitor_desempenho") and Dev.ativo():
 		alternar()
 		get_viewport().set_input_as_handled()
 

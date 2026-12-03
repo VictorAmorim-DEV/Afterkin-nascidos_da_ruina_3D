@@ -19,8 +19,21 @@ const ACOES := [
 	["carregar_rapido", "Carregar a partida salva"], ["menu", "Menu / configurações"],
 	["camera_girar_esq", "Girar a câmera para a esquerda"], ["camera_girar_dir", "Girar a câmera para a direita"],
 	["camera_zoom_mais", "Aproximar a câmera"], ["camera_zoom_menos", "Afastar a câmera"],
-	["monitor_desempenho", "Monitor de desempenho"], ["graficos", "Configurações gráficas"],
-	["diagnostico", "Diagnóstico do personagem (provisório)"]]
+	["atalho_1", "Atalho 1"], ["atalho_2", "Atalho 2"], ["atalho_3", "Atalho 3"], ["atalho_4", "Atalho 4"],
+	["atalho_5", "Atalho 5"], ["atalho_6", "Atalho 6"], ["atalho_7", "Atalho 7"], ["atalho_8", "Atalho 8"],
+	["habilidade_1", "Habilidade 1"], ["habilidade_2", "Habilidade 2"], ["habilidade_3", "Habilidade 3"], ["habilidade_4", "Habilidade 4"],
+	["painel_dev", "Painel DEV"], ["graficos", "Configurações gráficas"], ["monitor_desempenho", "Monitor de desempenho (DEV)"],
+	["diagnostico", "Diagnóstico do personagem (DEV)"]]
+
+## 02.5A: F1–F4 ficaram para as habilidades e 1–8 para os atalhos (versão 2). F5–F12 sozinhas são do editor da Godot
+## quando o jogo roda integrado (F5/F6 rodar, F7 pausar, F8 parar, F9 pausa forçada, F10–F12 depurador), então as
+## ferramentas DEV e o salvar/carregar rápido usam Ctrl+F5…Ctrl+F10 (versão 3; conferido no editor 4.7 em 03/12/2026).
+## Quem tinha o arquivo antigo recebe as teclas novas dessas ações uma vez; as outras trocas do jogador ficam.
+const VERSAO_TECLAS: int = 3
+const MUDARAM_V3: Array[String] = ["painel_dev", "graficos", "monitor_desempenho", "diagnostico", "salvar_rapido", "carregar_rapido"]
+const MUDARAM_V2: Array[String] = ["painel_dev", "graficos", "monitor_desempenho", "diagnostico", "salvar_rapido", "carregar_rapido",
+	"atalho_1", "atalho_2", "atalho_3", "atalho_4", "atalho_5", "atalho_6", "atalho_7", "atalho_8",
+	"habilidade_1", "habilidade_2", "habilidade_3", "habilidade_4"]
 
 ## Tecla padrão de cada ação: {"tecla": código físico} ou {"mouse": botão}. As do 2D são as do project.godot dele.
 const PADROES := {
@@ -28,11 +41,15 @@ const PADROES := {
 	"run": {"tecla": KEY_SHIFT}, "crouch": {"tecla": KEY_CTRL}, "prone": {"tecla": KEY_Z}, "jump": {"tecla": KEY_SPACE},
 	"interact": {"tecla": KEY_E}, "attack": {"mouse": MOUSE_BUTTON_LEFT}, "morder": {"tecla": KEY_B},
 	"transform": {"tecla": KEY_Q}, "flashlight": {"tecla": KEY_F}, "inventory": {"tecla": KEY_I}, "diario": {"tecla": KEY_J},
-	"minimapa": {"tecla": KEY_M}, "salvar_rapido": {"tecla": KEY_F5}, "carregar_rapido": {"tecla": KEY_F8},
+	"minimapa": {"tecla": KEY_M}, "salvar_rapido": {"tecla": KEY_F9, "ctrl": true}, "carregar_rapido": {"tecla": KEY_F10, "ctrl": true},
 	"menu": {"tecla": KEY_ESCAPE},
 	"camera_girar_esq": {"tecla": KEY_COMMA}, "camera_girar_dir": {"tecla": KEY_PERIOD},
 	"camera_zoom_mais": {"mouse": MOUSE_BUTTON_WHEEL_UP}, "camera_zoom_menos": {"mouse": MOUSE_BUTTON_WHEEL_DOWN},
-	"monitor_desempenho": {"tecla": KEY_F3}, "graficos": {"tecla": KEY_F2}, "diagnostico": {"tecla": KEY_F4}}
+	"atalho_1": {"tecla": KEY_1}, "atalho_2": {"tecla": KEY_2}, "atalho_3": {"tecla": KEY_3}, "atalho_4": {"tecla": KEY_4},
+	"atalho_5": {"tecla": KEY_5}, "atalho_6": {"tecla": KEY_6}, "atalho_7": {"tecla": KEY_7}, "atalho_8": {"tecla": KEY_8},
+	"habilidade_1": {"tecla": KEY_F1}, "habilidade_2": {"tecla": KEY_F2}, "habilidade_3": {"tecla": KEY_F3}, "habilidade_4": {"tecla": KEY_F4},
+	"painel_dev": {"tecla": KEY_F5, "ctrl": true}, "graficos": {"tecla": KEY_F6, "ctrl": true},
+	"monitor_desempenho": {"tecla": KEY_F7, "ctrl": true}, "diagnostico": {"tecla": KEY_F8, "ctrl": true}}
 
 static var _padroes: Dictionary = {}        ## ação -> Array[InputEvent] padrão
 static var _carregado: bool = false
@@ -54,12 +71,18 @@ static func iniciar() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(arquivo) != OK:
 		return
+	var versao: int = int(cfg.get_value("meta", "versao_teclas", 1))
+	var antigo: bool = versao < VERSAO_TECLAS
 	for a in ACOES:
 		var acao2: String = a[0]
+		if (versao < 2 and MUDARAM_V2.has(acao2)) or (versao < 3 and MUDARAM_V3.has(acao2)):
+			continue
 		var ev2: InputEvent = _de_dict(cfg.get_value("controles", acao2, {}))
 		if ev2 != null:
 			_definir(acao2, ev2)
 	aplicar_video_audio(cfg)
+	if antigo:
+		salvar(cfg)
 
 
 ## Evento principal de uma ação (o que o menu mostra e troca).
@@ -105,8 +128,17 @@ static func nome_evento(ev: InputEvent) -> String:
 			KEY_ALT: return "Alt"
 			KEY_TAB: return "Tab"
 			KEY_ENTER: return "Enter"
-		return OS.get_keycode_string(code).to_upper()
+		return _prefixo(k) + OS.get_keycode_string(code).to_upper()
 	return ev.as_text()
+
+
+## "Ctrl+", "Shift+", "Alt+" das teclas combinadas.
+static func _prefixo(k: InputEventKey) -> String:
+	return ("Ctrl+" if k.ctrl_pressed else "") + ("Shift+" if k.shift_pressed else "") + ("Alt+" if k.alt_pressed else "")
+
+
+static func _eh_modificador(code: Key) -> bool:
+	return code in [KEY_CTRL, KEY_SHIFT, KEY_ALT, KEY_META]
 
 
 ## Troca a tecla da ação. Se outra ação usava a mesma tecla, ela perde a tecla; devolve o rótulo dela ("" = nenhuma).
@@ -139,6 +171,7 @@ static func salvar(cfg: ConfigFile = null) -> void:
 	for a in ACOES:
 		var acao: String = a[0]
 		cfg.set_value("controles", acao, _para_dict(evento(acao)))
+	cfg.set_value("meta", "versao_teclas", VERSAO_TECLAS)
 	cfg.save(arquivo)
 
 
@@ -148,7 +181,14 @@ static func _para_dict(ev: InputEvent) -> Dictionary:
 		return {"mouse": (ev as InputEventMouseButton).button_index}
 	if ev is InputEventKey:
 		var k := ev as InputEventKey
-		return {"tecla": k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode}
+		var d: Dictionary = {"tecla": k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode}
+		if k.ctrl_pressed:
+			d["ctrl"] = true
+		if k.shift_pressed:
+			d["shift"] = true
+		if k.alt_pressed:
+			d["alt"] = true
+		return d
 	return {}
 
 
@@ -163,6 +203,9 @@ static func _de_dict(d: Variant) -> InputEvent:
 	if dd.has("tecla"):
 		var k := InputEventKey.new()
 		k.physical_keycode = int(dd["tecla"]) as Key
+		k.ctrl_pressed = bool(dd.get("ctrl", false))
+		k.shift_pressed = bool(dd.get("shift", false))
+		k.alt_pressed = bool(dd.get("alt", false))
 		return k
 	return null
 
@@ -185,7 +228,8 @@ static func aplicar_video_audio(cfg: ConfigFile) -> void:
 	AudioServer.set_bus_mute(0, vol <= 0.001)
 
 
-## Só a tecla/botão, sem estado de "pressionado" nem modificadores (é isso que vai para o InputMap e o arquivo).
+## Só a tecla/botão e os modificadores (Ctrl, Shift, Alt), sem estado de "pressionado". Uma tecla modificadora sozinha
+## (o Ctrl do agachar) fica sem modificador. É isso que vai para o InputMap e o arquivo.
 static func _limpar(ev: InputEvent) -> InputEvent:
 	if ev is InputEventMouseButton:
 		var m := InputEventMouseButton.new()
@@ -194,6 +238,10 @@ static func _limpar(ev: InputEvent) -> InputEvent:
 	var k := InputEventKey.new()
 	var ek := ev as InputEventKey
 	k.physical_keycode = ek.physical_keycode if ek.physical_keycode != KEY_NONE else ek.keycode
+	if not _eh_modificador(k.physical_keycode):
+		k.ctrl_pressed = ek.ctrl_pressed
+		k.shift_pressed = ek.shift_pressed
+		k.alt_pressed = ek.alt_pressed
 	return k
 
 
@@ -207,7 +255,7 @@ static func _igual(a: InputEvent, b: InputEvent) -> bool:
 		var kb := b as InputEventKey
 		var ca: Key = ka.physical_keycode if ka.physical_keycode != KEY_NONE else ka.keycode
 		var cb: Key = kb.physical_keycode if kb.physical_keycode != KEY_NONE else kb.keycode
-		return ca == cb
+		return ca == cb and ka.ctrl_pressed == kb.ctrl_pressed and ka.shift_pressed == kb.shift_pressed and ka.alt_pressed == kb.alt_pressed
 	return false
 
 
