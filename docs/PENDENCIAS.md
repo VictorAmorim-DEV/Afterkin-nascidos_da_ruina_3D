@@ -143,9 +143,9 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ✅ 02.2 aprovada (ver a seção abaixo).
 - ✅ 02.3 aprovada (`ad57914`).
 - ✅ 02.4 aprovada (`85bab31`, 532 verificações; ver a seção acima). Próxima: 02.5, só quando o Victor mandar.
-- ✅ 02.5A aprovada (579 verificações; ver a seção abaixo). Próxima: 02.5B, só quando o Victor mandar; depois 02.5C a 02.5G (`ROADMAP.md`).
+- ✅ 02.5A aprovada (`d5a8907`, 579 verificações; ver a seção abaixo). Próxima: 02.5B, só quando o Victor mandar; depois 02.5C a 02.5G (`ROADMAP.md`).
 
-## M3D-02.5A — Identidade visual e HUD (✅ aprovada integralmente em 03/12/2026 após o playtest em janela própria, 579 verificações)
+## M3D-02.5A — Identidade visual e HUD (✅ `d5a8907`, aprovada integralmente em 03/12/2026 após o playtest em janela própria, 579 verificações)
 - ✅ Preservados: layout, tamanhos, proporções, cores e margens (32 px). Escala da interface padrão 100% para jogadores novos; a preferência já salva é respeitada. Escala e teclas continuam configuráveis.
 - ✅ Tema (`ui/tema/tema_afterkin.gd`) e componentes leves (`ui/componentes/`: `BarraHud`, `IconeHud`, `SlotHud`), sem shader e sem recriar nós (atualiza 10×/s; minimapa redesenha até 30×/s).
 - ✅ `HudJogo` + `EstadoHud` (o que mostrar, separado do desenho) + `MinimapaHud`. Layout de `DECISOES_DESIGN.md` A8 ("Interface do 3D").
