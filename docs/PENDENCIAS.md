@@ -143,9 +143,9 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ✅ 02.2 aprovada (ver a seção abaixo).
 - ✅ 02.3 aprovada (`ad57914`).
 - ✅ 02.4 aprovada (`85bab31`, 532 verificações; ver a seção acima). Próxima: 02.5, só quando o Victor mandar.
-- ✅ 02.5A aprovada (`d5a8907`, 579 verificações). ✅ 02.5B aprovada (04/12/2026, 794 verificações; ver a seção abaixo). Próxima: 02.5C, só quando o Victor mandar; depois 02.5D a 02.5G (`ROADMAP.md`).
+- ✅ 02.5A aprovada (`d5a8907`, 579 verificações). ✅ 02.5B aprovada (`63f8ef0`, 04/12/2026, 794 verificações; ver a seção abaixo). Próxima: 02.5C, só quando o Victor mandar; depois 02.5D a 02.5G (`ROADMAP.md`).
 
-## M3D-02.5B — Inventário visual e fabricação (✅ aprovada integralmente em 04/12/2026 após o playtest final, 794 verificações)
+## M3D-02.5B — Inventário visual e fabricação (✅ `63f8ef0`, aprovada integralmente em 04/12/2026 após o playtest final, 794 verificações)
 - ✅ `ui/telas/inventario/tela_inventario.gd` (I) substitui a tela provisória da 02.3/02.4 (apagada). Aba **Inventário**:
   - personagem com silhueta provisória (`Silhueta`) e os 14 encaixes do A8; ativos a mão e os três do 2D, os outros apagados como "futuro";
   - mochila 5×4 (20 slots, 35 kg), peso e sobrecarga, atalhos 1–8 e detalhes (nome, quantidade, peso unitário e total, cargas do acendedor, descrição, efeito de uso e o motivo de não poder usar agora);
