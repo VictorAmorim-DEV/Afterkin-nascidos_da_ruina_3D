@@ -44,9 +44,10 @@ func definir_tecla(t: String) -> void:
 		_tecla.text = t
 
 
-func definir_item(icone: Texture2D, qtd: int = 0) -> void:
+func definir_item(icone: Texture2D, qtd: int = 0, disponivel: bool = true) -> void:
 	_icone.texture = icone
-	_qtd.text = str(qtd) if qtd > 1 else ""
+	_qtd.text = str(qtd) if qtd > 1 or not disponivel else ""
+	_icone.modulate = Color.WHITE if disponivel else Color(1, 1, 1, 0.35)   # 02.5B: atalho de item que acabou
 
 
 func tecla() -> String:

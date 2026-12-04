@@ -1,5 +1,8 @@
 {
-	"_comentario": "Receitas e recipientes portados do 2D (itens.gd: RECEITAS, CONTEM e o custo do totem em custo_receita). Inventario.fabricar() e analisar_receita() leem daqui; 'recipientes' liga o móvel à tabela de saque.",
+	"_comentario": "Receitas e recipientes portados do 2D (itens.gd: RECEITAS, CONTEM e o custo do totem em custo_receita). Inventario.fabricar() e analisar_receita() leem daqui; 'recipientes' liga o móvel à tabela de saque. 'categoria' é só para agrupar na tela de fabricação (02.5B); não muda regra nem custo. 'nomes_habilidades' é só o nome mostrado do requisito (as habilidades em si vêm depois).",
+	"nomes_habilidades": {
+		"preparar_remedios": "Preparar remédios"
+	},
 	"custo_totem": [
 		[
 			"madeira",
@@ -14,7 +17,8 @@
 		{
 			"id": "totem",
 			"desc": "Um por jogador. Fica no inventário até ser usado.",
-			"custo": []
+			"custo": [],
+			"categoria": "Construção"
 		},
 		{
 			"id": "machado",
@@ -28,7 +32,8 @@
 					"pedra",
 					3
 				]
-			]
+			],
+			"categoria": "Ferramentas"
 		},
 		{
 			"id": "picareta",
@@ -42,7 +47,8 @@
 					"pedra",
 					4
 				]
-			]
+			],
+			"categoria": "Ferramentas"
 		},
 		{
 			"id": "fogueira",
@@ -56,7 +62,8 @@
 					"pedra",
 					3
 				]
-			]
+			],
+			"categoria": "Construção"
 		},
 		{
 			"id": "cama",
@@ -70,7 +77,8 @@
 					"pano",
 					3
 				]
-			]
+			],
+			"categoria": "Construção"
 		},
 		{
 			"id": "bandagem",
@@ -85,7 +93,8 @@
 					1
 				]
 			],
-			"hab": "preparar_remedios"
+			"hab": "preparar_remedios",
+			"categoria": "Cura"
 		},
 		{
 			"id": "soro",
@@ -100,7 +109,8 @@
 					1
 				]
 			],
-			"hab": "preparar_remedios"
+			"hab": "preparar_remedios",
+			"categoria": "Cura"
 		},
 		{
 			"id": "kit_cirurgico",
@@ -119,7 +129,8 @@
 					1
 				]
 			],
-			"hab": "preparar_remedios"
+			"hab": "preparar_remedios",
+			"categoria": "Cura"
 		},
 		{
 			"id": "cachecol_couro",
@@ -129,7 +140,8 @@
 					"pano",
 					3
 				]
-			]
+			],
+			"categoria": "Vestuário"
 		},
 		{
 			"id": "capuz",
@@ -139,7 +151,8 @@
 					"pano",
 					2
 				]
-			]
+			],
+			"categoria": "Vestuário"
 		},
 		{
 			"id": "soro_contencao",
@@ -158,7 +171,8 @@
 					1
 				]
 			],
-			"hab": "preparar_remedios"
+			"hab": "preparar_remedios",
+			"categoria": "Cura"
 		},
 		{
 			"id": "broca_manual",
@@ -172,7 +186,8 @@
 					"pano",
 					1
 				]
-			]
+			],
+			"categoria": "Ferramentas"
 		}
 	],
 	"recipientes": {

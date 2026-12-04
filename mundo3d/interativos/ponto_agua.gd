@@ -10,7 +10,8 @@ extends Interativo
 
 func _ready() -> void:
 	super()
-	prioridade = 1                               # 2D: abaixo de tudo, só vale sem outra coisa para fazer
+	prioridade = PRIORIDADE_SUPORTE - 1          # abaixo das outras de suporte no empate
+	meia_base = tamanho * 0.5
 	alcance_m = maxf(RegrasSobrevivencia.num("agua", "raio_m"), maxf(tamanho.x, tamanho.y) * 0.5 + 0.6)
 	var cor: Color = {"poca": Color(0.32, 0.27, 0.18), "rio": Color(0.2, 0.38, 0.55), "mar": Color(0.12, 0.42, 0.45)}[tipo]
 	if tipo == "poca":

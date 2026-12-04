@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="PackedScene" path="res://mundo3d/ambiente/ambiente.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://mundo3d/lugares/teste_cinza/geometria.tscn" id="2"]
@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://ui/telas/controles/tela_controles.gd" id="6"]
 [ext_resource type="Script" path="res://mundo3d/ambiente/tempo_mundo.gd" id="7"]
 [ext_resource type="Script" path="res://ui/hud/diagnostico_personagem.gd" id="8"]
-[ext_resource type="Script" path="res://ui/telas/inventario_teste/tela_inventario_teste.gd" id="9"]
+[ext_resource type="Script" path="res://ui/telas/inventario/tela_inventario.gd" id="9"]
 [ext_resource type="Script" path="res://mundo3d/interativos/montador_estruturas.gd" id="10"]
 [ext_resource type="Script" path="res://ui/hud/interacao_teste.gd" id="11"]
 [ext_resource type="Script" path="res://mundo3d/interativos/ponto_agua.gd" id="12"]
@@ -17,6 +17,8 @@
 [ext_resource type="Script" path="res://mundo3d/interativos/cama_3d.gd" id="15"]
 [ext_resource type="Script" path="res://mundo3d/interativos/item_no_chao_3d.gd" id="16"]
 [ext_resource type="Script" path="res://ui/hud/hud_jogo.gd" id="17"]
+[ext_resource type="Script" path="res://mundo3d/interativos/conteiner_3d.gd" id="18"]
+[ext_resource type="Script" path="res://ui/telas/inventario/ferramentas_dev_inventario.gd" id="19"]
 
 [node name="TesteCinza" type="Node3D"]
 
@@ -42,8 +44,11 @@ script = ExtResource("6")
 [node name="DiagnosticoPersonagem" type="CanvasLayer" parent="."]
 script = ExtResource("8")
 
-[node name="TelaInventarioTeste" type="CanvasLayer" parent="."]
+[node name="TelaInventario" type="CanvasLayer" parent="."]
 script = ExtResource("9")
+
+[node name="FerramentasDevInventario" type="CanvasLayer" parent="."]
+script = ExtResource("19")
 
 [node name="MontadorEstruturas" type="Node" parent="."]
 script = ExtResource("10")
@@ -97,3 +102,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 7.5)
 script = ExtResource("16")
 id_inicial = "madeira"
 qtd_inicial = 2
+
+[node name="BauTeste" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 7.5)
+script = ExtResource("18")
+nome = "Baú de teste"
+itens_iniciais = [["pano", 3], ["agua_suja", 2], ["sucata", 4]]
+
+[node name="ArmarioTeste" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, 7.5)
+script = ExtResource("18")
+nome = "Armário"
+slots = 16
+itens_iniciais = [["pano", 2], ["sucata", 3]]
+
+[node name="Mochila1" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 5.6)
+script = ExtResource("16")
+id_inicial = "mochila_1"
+
+[node name="Mochila2" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 5.6)
+script = ExtResource("16")
+id_inicial = "mochila_2"
+
+[node name="Mochila3" type="Node3D" parent="Sobrevivencia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, 5.6)
+script = ExtResource("16")
+id_inicial = "mochila_3"

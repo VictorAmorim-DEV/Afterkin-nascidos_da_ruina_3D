@@ -80,6 +80,7 @@ static func topo_atalhos() -> float:
 
 func _ready() -> void:
 	layer = 50
+	add_to_group("hud_jogo")
 	Controles.iniciar()
 	EscalaInterface.carregar()
 	raiz = Control.new()
@@ -374,6 +375,10 @@ func atualizar_agora(d: PersonagemDados) -> void:
 			_texto(ln["texto"], str(cs[i]["texto"]))
 			(ln["icone"] as IconeHud).tipo = str(cs[i]["icone"])
 			(ln["icone"] as IconeHud).cor = (cs[i]["cor"] as Color).lightened(0.15)
+	for n in atalhos.size():                   # 02.5B: atalhos 1–8 apontam para itens reais da mochila
+		var st: Dictionary = d.atalhos.estado(n, d.inventario) if n < Atalhos.QUANTIDADE else {}
+		atalhos[n].definir_item(Itens.icone(str(st["id"])) if not st.is_empty() else null, int(st.get("qtd", 0)),
+			st.is_empty() or bool(st["disponivel"]))
 	var eq: Dictionary = EstadoHud.equipamento(d)
 	_texto(_eq_nome, str(eq["nome"]))
 	_texto(_eq_municao, str(eq["municao"]))

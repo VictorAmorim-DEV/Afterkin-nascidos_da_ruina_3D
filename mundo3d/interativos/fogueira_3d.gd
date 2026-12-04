@@ -21,7 +21,8 @@ var _t: float = 0.0
 
 func _ready() -> void:
 	super()
-	prioridade = 6
+	prioridade = PRIORIDADE_SUPORTE
+	meia_base = Vector2(0.35, 0.35)
 	alcance_m = float(Fogo.r()["raio_m"])
 	add_to_group("fogueira")
 	if dados == null:

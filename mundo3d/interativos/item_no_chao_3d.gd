@@ -11,6 +11,7 @@ extends Interativo
 @export var qtd_inicial: int = 1
 
 var item: Dictionary = {}
+var _inv_mochila: Inventario = null
 
 
 ## Larga 'qtd' de 'id' em 'pos' (com estado individual em 'extra'). origem: "partida" (largado em jogo) ou "mapa".
@@ -27,7 +28,7 @@ func _ready() -> void:
 	super()
 	if item.is_empty() and Itens.existe(id_inicial):
 		item = Itens.instancia(id_inicial, maxi(1, qtd_inicial))
-	prioridade = 10                              # 2D: pegar vem antes de tudo
+	prioridade = PRIORIDADE_PRINCIPAL            # loot; só desempata (a distância vem antes)
 	alcance_m = RegrasSobrevivencia.num("itens_no_chao", "alcance_m")
 	add_to_group("item_no_chao")
 	_visual()
@@ -49,6 +50,22 @@ func _visual() -> void:
 	var b := BoxMesh.new()
 	b.size = Vector3(0.22, 0.14, 0.22)
 	malha(b, cor, Vector3(0, 0.07, 0))
+
+
+## Mochila no chão abre como armazenamento no inventário (02.5B, Victor): um Inventario cujos slots SÃO o
+## "conteudo" da instância (mesma lista), então mexer nele muda o item no chão. null = não é mochila.
+func inventario_mochila() -> Inventario:
+	if not Inventario.eh_mochila(id()):
+		return null
+	if _inv_mochila == null:
+		var n: int = maxi(0, int(Inventario.mochila(id()).get("slots", 0)) - Inventario.SLOTS_BASE)
+		var c: Array = item.get("conteudo", []) as Array
+		c.resize(n)
+		item["conteudo"] = c
+		_inv_mochila = Inventario.new(0)
+		_inv_mochila.tamanho = n
+		_inv_mochila.slots = c
+	return _inv_mochila
 
 
 func id() -> String:
@@ -77,18 +94,27 @@ func opcoes(corpo: Node3D) -> Array:
 	return ops
 
 
-## Pega o que couber; o resto fica no chão. Devolve quantos pegou.
-func pegar(d: PersonagemDados) -> int:
-	var q: int = quantidade()
-	var resto: int = d.inventario.adicionar_parcial(id(), q, Itens.extras(item))
-	if resto >= q:
+## Pega o que couber; o resto fica no chão. Devolve quantos pegou. 'j' (arrastar para um slot): vai para esse slot.
+## 'qtd' (Shift + arrastar): só essa quantidade (0 = tudo).
+func pegar(d: PersonagemDados, j: int = -1, qtd: int = 0) -> int:
+	var n: int = guardar_em(d.inventario, j, qtd)
+	if n <= 0:
 		d.avisar("Inventário cheio! Libere espaço para pegar.")
 		return 0
-	d.avisar("Você pegou %d %s." % [q - resto, Itens.nome(id()).to_lower()])
-	item["quantidade"] = resto
-	if resto <= 0:
+	d.avisar("Você pegou %d %s." % [n, Itens.nome(id()).to_lower()])
+	return n
+
+
+## Guarda 'qtd' (0 = tudo) num inventário (a mochila de quem pega, ou um contêiner): no slot 'j' ou no primeiro
+## lugar. O que não couber fica no chão. Devolve quanto passou.
+func guardar_em(inv: Inventario, j: int = -1, qtd: int = 0) -> int:
+	var q: int = quantidade()
+	var n: int = q if qtd <= 0 else mini(qtd, q)
+	var resto: int = inv.colocar(j, id(), n, Itens.extras(item)) if j >= 0 else inv.adicionar_parcial(id(), n, Itens.extras(item))
+	item["quantidade"] = q - (n - resto)
+	if quantidade() <= 0:
 		_sumir()
-	return q - resto
+	return n - resto
 
 
 ## Racha UM tronco desta pilha: ele vira 2 lenhas no chão, no mesmo lugar. Devolve o aviso.
@@ -105,6 +131,14 @@ func rachar(d: PersonagemDados) -> String:
 	var msg: String = "O tronco rachou em %d %s." % [int(res[1]), Itens.nome(str(res[0])).to_lower()]
 	d.avisar(msg)
 	return msg
+
+
+## Sai do chão inteiro sem passar pelo inventário (ex.: mochila vestida direto do chão). Devolve a instância.
+func retirar_tudo() -> Dictionary:
+	var x: Dictionary = item.duplicate(true)
+	item["quantidade"] = 0
+	_sumir()
+	return x
 
 
 func _sumir() -> void:

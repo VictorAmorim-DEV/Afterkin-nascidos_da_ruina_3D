@@ -5,7 +5,7 @@ extends "res://tests/util/teste_base.gd"
 
 func rodar() -> void:
 	# --- catálogo ---
-	checa(Itens.ids().size() == 33 and Itens.existe("machado") and Itens.existe("cama"), "28 itens do 2D + 5 do 3D (combustíveis e acendedores, 02.4), vindos de data/itens/itens.json")
+	checa(Itens.ids().size() == 36 and Itens.existe("machado") and Itens.existe("cama"), "28 itens do 2D + 5 do 3D (combustíveis e acendedores, 02.4) + 3 mochilas de teste (02.5B), vindos de data/itens/itens.json")
 	checa(Itens.stack_max("madeira") == 64 and perto(Itens.peso("madeira"), 0.6, 0.0001) and Itens.nome("agua_limpa") == "Água limpa", "pilha, peso e nome iguais ao 2D")
 	checa(Itens.eh_ferramenta("pistola") and Itens.encaixe("capuz") == "cabeca" and Itens.tem_uso("comida"), "ferramenta, acessório e uso")
 	checa(Itens.recurso("machado", "modelo") == "" and Itens.icone("folhas_secas") == null, "sem modelo nem ícone, a lógica funciona igual")
@@ -19,10 +19,10 @@ func rodar() -> void:
 
 	# --- adicionar, empilhar, limites ---
 	var inv := Inventario.new()
-	checa(inv.slots.size() == 20 and inv.vazios() == 20 and inv.peso_total() == 0.0, "mochila de 20 slots, vazia")
-	checa(inv.adicionar_parcial("madeira", 100) == 0 and inv.vazios() == 18 and int(inv.slots[0]["quantidade"]) == 64 and int(inv.slots[1]["quantidade"]) == 36, "100 madeiras = pilhas de 64 + 36")
+	checa(inv.slots.size() == 15 and inv.vazios() == 15 and inv.peso_total() == 0.0, "sem mochila: 15 slots, vazia")
+	checa(inv.adicionar_parcial("madeira", 100) == 0 and inv.vazios() == 13 and int(inv.slots[0]["quantidade"]) == 64 and int(inv.slots[1]["quantidade"]) == 36, "100 madeiras = pilhas de 64 + 36")
 	inv.adicionar_parcial("madeira", 10)
-	checa(int(inv.slots[1]["quantidade"]) == 46 and inv.vazios() == 18, "completa a pilha existente antes de abrir outra")
+	checa(int(inv.slots[1]["quantidade"]) == 46 and inv.vazios() == 13, "completa a pilha existente antes de abrir outra")
 	checa(perto(inv.peso_total(), 110 * 0.6, 0.001), "peso = soma de peso × quantidade (%.1f kg)" % inv.peso_total())
 	var cheio := Inventario.new()
 	cheio.adicionar_parcial("machado", 20)
@@ -57,7 +57,7 @@ func rodar() -> void:
 	var gasto := Inventario.new()
 	gasto.adicionar_parcial("sucata", 5, {"condicao": "enferrujada"})
 	gasto.adicionar_parcial("sucata", 5)
-	checa(gasto.vazios() == 18 and gasto.contar("sucata") == 10, "pilhas com estado diferente não se misturam")
+	checa(gasto.vazios() == 13 and gasto.contar("sucata") == 10, "pilhas com estado diferente não se misturam")
 
 	# --- transferir ---
 	var mochila := Inventario.new()
@@ -140,8 +140,8 @@ func rodar() -> void:
 	# --- peso → carga → velocidade e fôlego (fórmulas do 2D) ---
 	var p := PersonagemDados.new()
 	checa(p.carga == 0.0 and perto(p.fator_velocidade(), 1.0, 0.0001), "sem carga, sem efeito")
-	p.inventario.adicionar_parcial("pedra", 39)        # 35,1 kg: só um pouco acima da capacidade
-	checa(p.carga > 0.0 and p.carga < 0.01, "acima de 35 kg começa a sobrecarga (%.4f)" % p.carga)
+	p.inventario.adicionar_parcial("pedra", 34)        # 30,6 kg: só um pouco acima dos 30 kg sem mochila
+	checa(p.carga > 0.0 and p.carga < 0.03, "sem mochila, acima de 30 kg começa a sobrecarga (%.4f)" % p.carga)
 	p.inventario.adicionar_parcial("pedra", 39)        # 70,2 kg: o dobro
 	checa(perto(p.carga, 1.0, 0.0001) and perto(p.fator_velocidade(), 0.5, 0.0001), "com o dobro da capacidade: metade da velocidade")
 	var s0: float = p.stamina
@@ -237,3 +237,247 @@ func rodar() -> void:
 	Itens.bancada_ate = 0
 	checa(str(bc) != str(Inventario.new().analisar_receita("machado")["custo"]) and str(Inventario.new().analisar_receita("machado")["custo_base"]) == str(Itens.custo_base("machado")), "na bancada o custo efetivo cai; o custo base fica")
 
+	_mochilas()
+	_revisao3()
+	_revisao4()
+
+
+## 02.5B (Victor, 03/12/2026): capacidade pelas mochilas. Corpo = 15 slots e 30 kg; mochila vestida soma os slots
+## dela (20/27/40 no total) e troca o peso tolerado (45/70/100); o conteúdo dela vai junto ao tirar.
+func _mochilas() -> void:
+	var p := PersonagemDados.new()
+	var inv: Inventario = p.inventario
+	inv.slots.fill(null)
+	checa(inv.tamanho == 15 and inv.capacidade_kg() == 30.0, "sem mochila: 15 slots e 30 kg")
+	var cap_ok: bool = true
+	for par in [["mochila_1", 20, 45.0], ["mochila_2", 27, 70.0], ["mochila_3", 40, 100.0]]:
+		inv.adicionar_parcial(str(par[0]), 1)
+		inv.vestir(_achar(inv, str(par[0])))
+		cap_ok = cap_ok and inv.tamanho == int(par[1]) and inv.slots.size() == int(par[1]) and inv.capacidade_kg() == float(par[2])
+	checa(cap_ok, "mochilas 1, 2 e 3: 20/45, 27/70 e 40/100 (a trocada vai para um slot do corpo)")
+	checa(inv.contar("mochila_1") == 1 and inv.contar("mochila_2") == 1 and str(inv.acessorios["costas"]["id"]) == "mochila_3", "trocar não perde mochila")
+	# conteúdo vai junto
+	inv.slots.fill(null)
+	inv.acessorios["costas"] = {}
+	inv.tamanho = 15
+	inv.slots.resize(15)
+	inv.adicionar_parcial("mochila_1", 1)
+	inv.vestir(_achar(inv, "mochila_1"))
+	inv.slots[16] = Itens.instancia("pedra", 10)
+	inv.slots[19] = Itens.instancia("machado", 1)
+	inv.alternar_equipado(19)
+	var kg_antes: float = inv.peso_total()
+	checa(perto(kg_antes, 0.6 + 10 * Itens.peso("pedra") + Itens.peso("machado"), 0.001), "peso: mochila vestida + o que está nela, sem contar duas vezes")
+	checa(inv.tirar("costas") and inv.tamanho == 15 and inv.contar("pedra") == 0 and inv.equipado == -1, "tirar: os itens da mochila saem com ela; o machado que estava nela sai da mão")
+	var k: int = _achar(inv, "mochila_1")
+	checa(k >= 0 and k < 15 and Inventario.mochila_cheia(inv.slots[k]) and perto(inv.peso_total(), kg_antes, 0.001), "mochila fechada num slot do corpo, com o conteúdo e o mesmo peso")
+	checa(inv.capacidade_kg() == 30.0, "sem mochila vestida, o tolerado volta a 30 kg")
+	var bau := Inventario.new(10)
+	checa(inv.transferir(k, bau) == 0 and bau.vazios() == 10, "mochila cheia não vai para baú")
+	inv.vestir(k)
+	checa(inv.tamanho == 20 and inv.contar("pedra") == 10 and str(inv.slots[16]["id"]) == "pedra" and str(inv.slots[19]["id"]) == "machado", "vestir de novo: o conteúdo volta nos mesmos lugares")
+	# mochila cheia não entra nos slots de mochila; vazia entra
+	inv.adicionar_parcial("mochila_2", 1)
+	var k2: int = _achar(inv, "mochila_2")
+	inv.mover(k2, 17)
+	var vazia_ok: bool = str(inv.slots[17]["id"]) == "mochila_2"
+	inv.mover(17, k2)
+	inv.slots[k2]["conteudo"] = [Itens.instancia("pano", 1)]
+	inv.mover(k2, 18)
+	checa(vazia_ok and str(inv.slots[k2]["id"]) == "mochila_2" and inv.slots[18] == null, "mochila vazia vai em slot de mochila; cheia, não")
+	# trocar: a antiga vai, com o conteúdo, para o slot do corpo de onde a nova saiu
+	var chao: Array = []
+	inv.sobrou.connect(func(id: String, q: int, e: Dictionary) -> void: chao.append([id, q, e]))
+	for i in 15:
+		if inv.slots[i] == null:
+			inv.slots[i] = Itens.instancia("comida", 1)
+	var total_antes: int = _tudo(inv)
+	inv.vestir(k2)
+	checa(chao.is_empty() and str(inv.slots[k2]["id"]) == "mochila_1" and Inventario.mochila_cheia(inv.slots[k2]) and _tudo(inv) == total_antes,
+		"trocar: a antiga fica no lugar da nova, com o conteúdo; nada se perde")
+	checa(inv.tamanho == 27 and inv.contar("pano") == 1, "a nova abre com o que ela já tinha dentro")
+	# trocar com o corpo cheio (a nova, vazia, estava num slot de mochila): a antiga vai para o chão
+	inv.slots[20] = Itens.instancia("mochila_3", 1)
+	total_antes = _tudo(inv)
+	inv.vestir(20)
+	checa(chao.size() == 1 and str(chao[0][0]) == "mochila_2" and Inventario.mochila_cheia(chao[0][2])
+		and _tudo(inv) + _conta_inst(Itens.instancia("mochila_2", 1, chao[0][2])) == total_antes and inv.tamanho == 40,
+		"trocar com o corpo cheio: a antiga sai para o chão com o conteúdo, nada se perde")
+	checa(not inv.tirar("costas") and inv.tamanho == 40, "tirar sem espaço no corpo: não tira")
+	inv.slots[25] = Itens.instancia("pedra", 2)
+	var inst: Dictionary = inv.tirar_mochila(true)
+	checa(str(inst["id"]) == "mochila_3" and Inventario.mochila_cheia(inst) and inv.tamanho == 15, "tirar para largar no chão: devolve a mochila com o conteúdo")
+	# pegar mochila cheia do chão: só num slot do corpo
+	var q := PersonagemDados.new()
+	q.inventario.adicionar_parcial("mochila_3", 1)
+	q.inventario.vestir(0)
+	for i in 40:
+		if i != 2:
+			q.inventario.slots[i] = Itens.instancia("comida", 1) if i >= 15 else null
+	checa(q.inventario.adicionar_parcial("mochila_3", 1, Itens.extras(inst)) == 0 and _achar(q.inventario, "mochila_3") < 15, "pegar mochila cheia: vai para um slot do corpo")
+	# sobrecarga pela capacidade atual
+	var r := PersonagemDados.new()
+	r.inventario.slots.fill(null)
+	r.inventario.adicionar_parcial("pedra", 34)
+	var com_carga: float = r.carga
+	r.inventario.adicionar_parcial("mochila_1", 1)
+	r.inventario.vestir(_achar(r.inventario, "mochila_1"))
+	checa(com_carga > 0.0 and r.carga == 0.0, "30,6 kg: sobrecarga sem mochila, nenhuma com a de 45 kg")
+	# save
+	var dic: Dictionary = r.inventario.para_dict()
+	var s := PersonagemDados.new()
+	s.inventario.de_dict(dic)
+	checa(s.inventario.tamanho == 20 and s.inventario.contar("pedra") == 34 and str(s.inventario.acessorios["costas"]["id"]) == "mochila_1", "para_dict/de_dict: mochila vestida, tamanho e conteúdo")
+
+
+func _achar(inv: Inventario, id: String) -> int:
+	for i in inv.tamanho:
+		if inv.slots[i] != null and str(inv.slots[i]["id"]) == id:
+			return i
+	return -1
+
+
+## Unidades de item contando o que está dentro das mochilas e a vestida.
+func _tudo(inv: Inventario) -> int:
+	var t: int = _conta_inst(inv.acessorios["costas"])
+	for x in inv.slots:
+		t += _conta_inst(x)
+	return t
+
+
+func _conta_inst(x: Variant) -> int:
+	if x == null or (x as Dictionary).is_empty():
+		return 0
+	var t: int = int(x["quantidade"])
+	for y in (x as Dictionary).get("conteudo", []):
+		t += _conta_inst(y)
+	return t
+
+
+## Revisão 3 da 02.5B: colocar no slot escolhido, troca entre inventários, auto-organizar e vestir mochila de fora.
+func _revisao3() -> void:
+	var d := PersonagemDados.new()
+	var inv: Inventario = d.inventario
+	inv.slots.fill(null)
+	checa(inv.colocar(9, "pedra", 2) == 0 and str(inv.slots[9]["id"]) == "pedra" and inv.slots[0] == null, "colocar: fica exatamente no slot escolhido")
+	inv.colocar(9, "pedra", 1)
+	checa(int(inv.slots[9]["quantidade"]) == 3, "colocar sobre a mesma pilha: empilha ali")
+	inv.colocar(20, "galho", 1)
+	checa(_achar(inv, "galho") == 0, "slot com cadeado: vai para o primeiro livre, nunca para o bloqueado")
+	var bau := Inventario.new(10)
+	bau.slots[4] = Itens.instancia("pano", 2)
+	checa(inv.trocar_com(9, bau, 4) and str(inv.slots[9]["id"]) == "pano" and str(bau.slots[4]["id"]) == "pedra", "trocar entre inventários no slot escolhido")
+	inv.adicionar_parcial("capuz", 1)
+	inv.vestir(_achar(inv, "capuz"), d.raca, d.forma)
+	checa(inv.tirar("cabeca", 12) and str(inv.slots[12]["id"]) == "capuz", "tirar para um slot escolhido")
+	# auto-organizar
+	inv.slots.fill(null)
+	inv.adicionar_parcial("mochila_1", 1)
+	inv.vestir(_achar(inv, "mochila_1"), d.raca, d.forma)
+	inv.slots[10] = Itens.instancia("madeira", 3)
+	inv.slots[2] = Itens.instancia("madeira", 4)
+	inv.slots[13] = Itens.instancia("bandagem", 1)
+	inv.slots[6] = Itens.instancia("machado", 1)
+	inv.slots[18] = Itens.instancia("pedra", 2)
+	inv.slots[16] = Itens.instancia("galho", 1)
+	inv.alternar_equipado(6)
+	var uid: String = str(inv.slots[6]["uid"])
+	d.atalhos.vincular(0, inv, 6)
+	var antes: int = _tudo(inv)
+	inv.organizar()
+	checa(str(inv.slots[0]["id"]) == "machado" and str(inv.slots[inv.equipado]["uid"]) == uid and int(d.atalhos.estado(0, inv)["slot"]) == 0,
+		"organizar: ferramenta primeiro, continua na mão e no atalho")
+	checa(inv.contar("madeira") == 7 and inv.slots.filter(func(x: Variant) -> bool: return x != null and str(x["id"]) == "madeira").size() == 1,
+		"organizar: junta as pilhas compatíveis")
+	checa(inv.slots[3] == null and inv.slots[14] == null and inv.slots[15] != null and inv.slots[16] != null and inv.slots[17] == null and _tudo(inv) == antes,
+		"organizar: sem buracos, corpo e mochila cada um no seu lugar, nada some")
+	# vestir de fora (chão / contêiner), com os 15 do corpo cheios
+	var d2 := PersonagemDados.new()
+	var v: Inventario = d2.inventario
+	for i in v.tamanho:
+		v.slots[i] = Itens.instancia("pedra", 1)
+	var m2: Dictionary = Itens.instancia("mochila_2", 1)
+	var c: Array = []
+	c.resize(12)
+	c[0] = Itens.instancia("pano", 3)
+	m2["conteudo"] = c
+	var r: Dictionary = v.vestir_de_fora(m2, d2.raca, d2.forma, true)
+	checa(bool(r["ok"]) and v.tamanho == 27 and str(v.slots[15]["id"]) == "pano" and v.contar("pedra") == 15,
+		"vestir mochila de fora com os 15 do corpo cheios: conteúdo aparece")
+	var r3: Dictionary = v.vestir_de_fora(Itens.instancia("mochila_3", 1), d2.raca, d2.forma, true)
+	var antiga: Dictionary = r3["antiga"]
+	checa(bool(r3["ok"]) and v.tamanho == 40 and str(antiga["id"]) == "mochila_2" and _conta_inst(antiga) == 4 and v.contar("pano") == 0,
+		"trocar: a antiga sai com o conteúdo, para quem chamou pôr no lugar da nova")
+	v.slots[20] = Itens.instancia("galho", 1)
+	var r4: Dictionary = v.vestir_de_fora(Itens.instancia("mochila_1", 1), d2.raca, d2.forma, false)
+	checa(not bool(r4["ok"]) and v.tamanho == 40 and str(v.acessorios["costas"]["id"]) == "mochila_3" and v.contar("galho") == 1,
+		"sem destino seguro para a antiga: nada muda")
+	checa(not bool(v.vestir_de_fora(Itens.instancia("madeira", 1), d2.raca, d2.forma, true)["ok"]), "só veste o que é do encaixe")
+
+
+## Revisão 4 da 02.5B: desequipar direto para um contêiner e fabricar em quantidade (tudo ou nada).
+func _revisao4() -> void:
+	var d := PersonagemDados.new()
+	var inv: Inventario = d.inventario
+	inv.slots.fill(null)
+	var bau := Inventario.new(6)
+	bau.pessoal = false
+	inv.adicionar_parcial("capuz", 1)
+	inv.vestir(0, d.raca, d.forma)
+	checa(bau.cabe_inteiro(inv.peca_do_encaixe("cabeca"), 2) and inv.tirar_para("cabeca", bau, 2) and str(bau.slots[2]["id"]) == "capuz"
+		and (inv.acessorios["cabeca"] as Dictionary).is_empty(), "do encaixe direto para o slot escolhido do baú")
+	inv.adicionar_parcial("machado", 1)
+	inv.alternar_equipado(0)
+	var uid: Variant = inv.slots[inv.equipado].get("uid")
+	checa(inv.tirar_para("mao", bau) and inv.equipado == -1 and inv.contar("machado") == 0 and bau.contar("machado") == 1
+		and _tem_uid(bau, uid), "ferramenta da mão direto para o baú, com a mesma identidade")
+	var m: Dictionary = Itens.instancia("mochila_2", 1)
+	var c: Array = []
+	c.resize(12)
+	c[3] = Itens.instancia("pano", 2)
+	m["conteudo"] = c
+	inv.vestir_de_fora(m, d.raca, d.forma, true)
+	checa(not inv.tirar_para("costas", bau) and inv.tamanho == 27 and inv.contar("pano") == 2, "mochila com conteúdo não vai para o baú: nada muda")
+	var outro := PersonagemDados.new()
+	outro.inventario.slots.fill(null)
+	checa(inv.tirar_para("costas", outro.inventario, 4) and inv.tamanho == 15 and Inventario.mochila_cheia(outro.inventario.slots[4]),
+		"mochila com conteúdo vai inteira para um slot do corpo de quem recebe")
+	for i in bau.tamanho:
+		bau.slots[i] = Itens.instancia("pedra", 1) if bau.slots[i] == null else bau.slots[i]
+	inv.vestir_de_fora(Itens.instancia("mochila_1", 1), d.raca, d.forma, true)
+	checa(not inv.tirar_para("costas", bau) and inv.tamanho == 20, "baú cheio: cancela sem tirar")
+	# fabricar em quantidade
+	var f: Inventario = PersonagemDados.new().inventario
+	f.slots.fill(null)
+	f.adicionar_parcial("madeira", 13)
+	f.adicionar_parcial("pedra", 9)
+	var a3: Dictionary = f.analisar_receita("machado", "", [], false, 3)
+	checa(int(a3["produz"]) == 3 and int(a3["materiais"][0]["exigido"]) == 12 and int(a3["materiais"][1]["exigido"]) == 9 and bool(a3["pode"]),
+		"análise em quantidade: materiais × 3")
+	var a4: Dictionary = f.analisar_receita("machado", "", [], false, 4)
+	checa(not bool(a4["pode"]) and f.fabricar("machado", "", [], false, 4) != "" and f.contar("madeira") == 13 and f.contar("pedra") == 9 and f.contar("machado") == 0,
+		"faltou material para a quantidade toda: não gasta nem fabrica nada")
+	checa(f.fabricar("machado", "", [], false, 3) == "" and f.contar("machado") == 3 and f.contar("madeira") == 1 and f.contar("pedra") == 0,
+		"fabrica 3 de uma vez, gastando exatamente 3 × o custo")
+	checa(int(f.analisar_receita("machado", "", [], false, 500)["qtd"]) == 99 and int(f.analisar_receita("machado", "", [], false, 0)["qtd"]) == 1, "quantidade presa entre 1 e 99")
+	var t: Inventario = PersonagemDados.new().inventario
+	t.adicionar_parcial("madeira", 64)
+	t.adicionar_parcial("sucata", 64)
+	checa(not bool(t.analisar_receita("totem", "", [], false, 2)["pode"]) and t.fabricar("totem", "", [], false, 2) != "" and t.contar("totem") == 0,
+		"totem: mais de um de uma vez é recusado (um por jogador)")
+	var esp: Inventario = PersonagemDados.new().inventario
+	esp.slots.fill(null)
+	for i in esp.tamanho:
+		esp.slots[i] = Itens.instancia("galho", 1)
+	esp.slots[0] = Itens.instancia("madeira", 8)
+	esp.slots[1] = Itens.instancia("pedra", 6)
+	esp.slots[2] = null
+	checa(esp.fabricar("machado", "", [], false, 3) != "" and esp.contar("madeira") == 8 and bool(esp.analisar_receita("machado", "", [], false, 2)["pode"]),
+		"sem material para 3: nada; 2 cabem (gastar libera os slots)")
+
+
+func _tem_uid(inv: Inventario, uid: Variant) -> bool:
+	for x in inv.slots:
+		if x != null and x.get("uid") == uid:
+			return true
+	return false

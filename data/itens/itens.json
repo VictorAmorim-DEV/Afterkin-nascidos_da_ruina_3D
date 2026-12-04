@@ -61,6 +61,30 @@
 			"acessorio": "olhos",
 			"desc": "Vestidos, escondem os olhos de dia."
 		},
+		"mochila_1": {
+			"nome": "Mochila (categoria 1)",
+			"stack": 1,
+			"peso": 0.6,
+			"acessorio": "costas",
+			"mochila": {"slots": 20, "kg": 45},
+			"desc": "PROVISÓRIA, só para teste. Vestida: 20 espaços e 45 kg tolerados. O que estiver nela vai junto quando é tirada."
+		},
+		"mochila_2": {
+			"nome": "Mochila (categoria 2)",
+			"stack": 1,
+			"peso": 1.0,
+			"acessorio": "costas",
+			"mochila": {"slots": 27, "kg": 70},
+			"desc": "PROVISÓRIA, só para teste. Vestida: 27 espaços e 70 kg tolerados. O que estiver nela vai junto quando é tirada."
+		},
+		"mochila_3": {
+			"nome": "Mochila (categoria 3)",
+			"stack": 1,
+			"peso": 1.6,
+			"acessorio": "costas",
+			"mochila": {"slots": 40, "kg": 100},
+			"desc": "PROVISÓRIA, só para teste. Vestida: 40 espaços e 100 kg tolerados. O que estiver nela vai junto quando é tirada."
+		},
 		"sangue_antigo": {
 			"nome": "Sangue antigo",
 			"stack": 4,

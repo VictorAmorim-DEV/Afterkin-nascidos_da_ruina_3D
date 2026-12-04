@@ -202,3 +202,118 @@ func rodar() -> void:
 	checa(d.vida == 80.0 and perto(rel.total_minutos() - t0, 60.0, 1.0), "cirurgia: vida a 80% e 1 h no relógio do mundo")
 	var hud: InteracaoTeste = cena.get_node("InteracaoTeste")
 	checa(hud._lista.size() > 0, "os avisos chegam à interface provisória")
+	await _selecao(cena)
+
+
+## Põe o corpo no lugar sem rodar a física (a seleção é calculada na hora; a física da cena empurraria o corpo).
+func _pos(p: Vector3) -> void:
+	j.global_position = p
+	j.velocity = Vector3.ZERO
+
+
+## Correção da 02.5B: um único alvo de E (distância até a borda > direção do personagem > prioridade contextual).
+func _olhar(dir: Vector2) -> void:
+	j.face = Jogador.angulo_da_direcao(dir)
+
+
+func _selecao(cena: Node) -> void:
+	var sob: Node3D = cena.get_node("Sobrevivencia")
+	var bau: Conteiner3D = sob.get_node("BauTeste")
+	var arm: Conteiner3D = sob.get_node("ArmarioTeste")
+	var fog: Fogueira3D = sob.get_node("FogueiraMapa")
+	var poca: PontoAgua = sob.get_node("Poca")
+	d.descansando = false
+	# baú e fogueira próximos (o caso do playtest): encostado no baú, olhando para a fogueira
+	_pos(Vector3(-2.5, 0, 8.0))
+	_olhar(Vector2(1, -0.5))
+	checa(fog.texto(j) != "" and Plano.dist_nos(fog, j) <= fog.alcance_m and Interacoes.melhor(j) == bau and Interacoes.texto(j).contains("baú"),
+		"encostado no baú com a fogueira ao alcance (mesmo olhando para ela): o alvo é o baú")
+	_pos(Vector3(-1.5, 0, 6.3))
+	checa(Interacoes.melhor(j) == fog, "perto da fogueira: o alvo é a fogueira")
+	# dois contêineres
+	_pos(Vector3(-2.7, 0, 8.2))
+	var a1: Node3D = Interacoes.melhor(j)
+	_pos(Vector3(-3.6, 0, 8.2))
+	checa(a1 == bau and Interacoes.melhor(j) == arm, "dois contêineres: vale o mais perto da borda %s" % str(j.global_position))
+	# mesma distância: a direção decide; parado, não oscila
+	_pos(Vector3(-3.15, 0, 8.3))                # bordas do baú e do armário à mesma distância
+	_olhar(Vector2(-1, 0))
+	var r1: Node3D = Interacoes.melhor(j)
+	_olhar(Vector2(1, 0))
+	var r2: Node3D = Interacoes.melhor(j)
+	checa(r1 == arm and r2 == bau, "à mesma distância: o que está à frente do personagem (virar troca o alvo)")
+	_olhar(Vector2(0, -1))
+	var estavel: bool = true
+	var primeiro: Node3D = Interacoes.melhor(j)
+	for k in 30:
+		j.global_position = Vector3(-3.15 + (0.04 if k % 2 == 0 else -0.04), 0, 8.3 + (0.05 if k % 3 == 0 else -0.05))
+		estavel = estavel and Interacoes.melhor(j) == primeiro
+	checa(estavel, "parado entre dois alvos (com pequenos tremores): não oscila")
+	# área livre para objetos montados
+	var base := Vector3(0, 0, 12.5)
+	var cama := Cama3D.new()
+	sob.add_child(cama)
+	cama.global_position = base
+	var fog2 := Fogueira3D.new()
+	sob.add_child(fog2)
+	fog2.global_position = base + Vector3(1.6, 0, 0)
+	_pos(base + Vector3(0.875, 0, 0))       # bordas da cama e da fogueira a 0,375 m
+	_olhar(Vector2(-1, 0))
+	var c1: Node3D = Interacoes.melhor(j)
+	_olhar(Vector2(1, 0))
+	var c2: Node3D = Interacoes.melhor(j)
+	_olhar(Vector2(0, 1))
+	var c3: Node3D = Interacoes.melhor(j)
+	checa(c1 == cama and c2 == fog2, "cama e fogueira à mesma distância: a direção decide %s" % str(j.global_position))
+	_olhar(Vector2(0, -1))
+	Interacoes._atual.clear()
+	checa(c3 != null and Interacoes.melhor(j) == cama, "empate de distância e direção: a cama (principal) vence a fogueira (suporte)")
+	_pos(base + Vector3(1.2, 0, 0))
+	_olhar(Vector2(-1, 0))
+	checa(Interacoes.melhor(j) == fog2, "prioridade não faz o mais longe vencer: perto da fogueira, olhando para a cama, é a fogueira")
+	_pos(base + Vector3(-0.2, 0, 1.35))
+	checa(Interacoes.melhor(j) == cama, "objeto comprido: a distância vai até a borda da cama, não ao centro")
+	# obstáculo entre o personagem e o objeto
+	var parede := StaticBody3D.new()
+	var forma := CollisionShape3D.new()
+	var caixa := BoxShape3D.new()
+	caixa.size = Vector3(0.1, 2.0, 2.0)
+	forma.shape = caixa
+	parede.add_child(forma)
+	sob.add_child(parede)
+	parede.global_position = base + Vector3(1.05, 1.0, 0)
+	await fisica(2)
+	_pos(base + Vector3(0.75, 0, 0))
+	_olhar(Vector2(1, 0))
+	checa(Interacoes.melhor(j) == cama, "fogueira atrás de uma parede: não é alvo")
+	parede.queue_free()
+	# fonte de água e item no chão (tamanhos diferentes)
+	_pos(Vector3(-3, 0, 3.0))
+	var it: ItemNoChao3D = ItemNoChao3D.largar(cena, Vector3(-3, 0, 3.6), "galho", 1)
+	checa(Interacoes.melhor(j) == poca, "poça grande (borda a 0,2 m) × item pequeno a 0,6 m: a poça")
+	_pos(Vector3(-3, 0, 3.5))
+	checa(Interacoes.melhor(j) == it, "encostado no item, com a poça ao lado: o item")
+	# remoção e saída do alcance
+	it.queue_free()
+	checa(Interacoes.melhor(j) == poca, "alvo removido: sai na hora")
+	_pos(Vector3(-3, 0, 6.5))
+	checa(Interacoes.melhor(j) == null or Interacoes.melhor(j) != poca, "fora do alcance: perde o alvo")
+	# o E faz exatamente o que a dica mostra (cena real: tecla, controlador, HUD provisória, tela)
+	var tela: TelaInventario = cena.get_node("TelaInventario")
+	var hud: InteracaoTeste = cena.get_node("InteracaoTeste")
+	await _ir(Vector3(-2.5, 0, 8.0))
+	_olhar(Vector2(1, -0.5))
+	await frames(12)
+	var dica: String = hud._dica.text
+	for p in [true, false]:
+		var ev := InputEventKey.new()
+		ev.keycode = KEY_E
+		ev.physical_keycode = KEY_E
+		ev.pressed = p
+		Input.parse_input_event(ev)
+		await frames(2)
+	checa(dica.contains("baú") and tela.visible and tela.conteiner == bau, "dica \"%s\" e o E abre exatamente o baú" % dica)
+	tela.fechar()
+	cama.queue_free()
+	fog2.queue_free()
+	await frames(2)

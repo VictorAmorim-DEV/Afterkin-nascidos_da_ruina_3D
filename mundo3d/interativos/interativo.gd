@@ -5,8 +5,15 @@ extends Node3D
 ## Tudo o que define um interativo são @export simples + para_dict(): o AWE vai poder colocá-los e configurá-los.
 ## O visual é PROVISÓRIO (malhas primitivas criadas aqui); o modelo definitivo vem no M3D-04/05.
 
-@export var prioridade: int = 1
+## Prioridade contextual: só desempata objetos praticamente à mesma distância (Interacoes.melhor).
+const PRIORIDADE_PRINCIPAL: int = 10          ## contêineres, loot, portas, camas, bancadas (e NPCs, veículos, cadáveres)
+const PRIORIDADE_SUPORTE: int = 5             ## fogueiras, água e outras interações de suporte
+
+@export var prioridade: int = PRIORIDADE_SUPORTE
 @export var alcance_m: float = 1.6
+## Meia largura (x) e meia profundidade (z) da base, em metros: a distância de interação vai até a borda do objeto,
+## não até o centro (um objeto grande se alcança encostando nele). Zero = um ponto.
+@export var meia_base: Vector2 = Vector2.ZERO
 ## "mapa" = faz parte do mapa (posto na cena ou pelo AWE); "partida" = criado jogando (montado, largado).
 ## O save da 02.5 guarda o estado dos dois, mas só recria os da partida.
 @export_enum("mapa", "partida") var origem: String = "mapa"
@@ -18,6 +25,16 @@ func _ready() -> void:
 
 func texto(_corpo: Node3D) -> String:
 	return ""
+
+
+## Ponto da base (no plano do chão) mais perto do corpo, com a rotação do objeto: onde se "encosta" para interagir.
+func ponto_interacao(corpo: Node3D) -> Vector2:
+	var c: Vector2 = Plano.de(self)
+	if meia_base == Vector2.ZERO:
+		return c
+	var ang: float = global_rotation.y
+	var local: Vector2 = (Plano.de(corpo) - c).rotated(ang)
+	return c + local.clamp(-meia_base, meia_base).rotated(-ang)
 
 
 func opcoes(_corpo: Node3D) -> Array:

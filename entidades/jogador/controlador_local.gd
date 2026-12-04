@@ -29,6 +29,10 @@ func _unhandled_input(evento: InputEvent) -> void:
 		corpo.alternar_deitar()
 	elif evento.is_action_pressed("jump"):
 		corpo.pedir_pulo()
+	elif _atalho(evento) >= 0:
+		if not Interacoes.menu_aberto:
+			Interacoes.usar_atalho(corpo, _atalho(evento))
+			get_viewport().set_input_as_handled()
 	elif evento.is_action_pressed("interact"):
 		var d: PersonagemDados = Jogadores.dados_de(corpo)
 		if d != null and d.descansando:          # 2D: E também levanta da cama
@@ -36,6 +40,14 @@ func _unhandled_input(evento: InputEvent) -> void:
 			corpo.definir_postura(Jogador.Postura.EM_PE)
 		elif d != null and not d.morto:
 			Interacoes.interagir(corpo)
+
+
+## Qual atalho (0–7) a tecla aciona; -1 = nenhum. Sem repetição ao segurar.
+static func _atalho(evento: InputEvent) -> int:
+	for n in Atalhos.QUANTIDADE:
+		if evento.is_action_pressed("atalho_%d" % (n + 1), false, true):
+			return n
+	return -1
 
 
 ## Entrada (x = direita, y = cima na tela) → direção no plano do chão (x, z), usando só o giro da câmera.

@@ -222,7 +222,7 @@ func _agua_e_fogueira() -> void:
 	checa(p.incubacao_h > 0.0, "poça: chance de 50% de contaminar")
 	checa(Agua.chance("poca") == 0.5 and Agua.chance("rio") == 0.15, "chances do 2D (poça 50%, rio 15%)")
 	var cheio := _novo([["garrafa", 2]])
-	cheio.inventario.adicionar_parcial("machado", 19)
+	cheio.inventario.adicionar_parcial("machado", 14)
 	cheio.sede = 100.0
 	Agua.usar_fonte(cheio, "rio")
 	checa(cheio.inventario.contar("agua_suja") == 2 and cheio.inventario.contar("garrafa") == 0, "encher na mochila cheia: troca no mesmo slot, sem perder")
@@ -507,11 +507,11 @@ func _fogueira() -> void:
 	var apagada := FogueiraDados.montada()
 	checa(apagada.comecar_ferver(_novo([["agua_suja", 1]])) == "", "apagada não ferve")
 	var cheio := _novo([["agua_suja", 2]])
-	cheio.inventario.adicionar_parcial("machado", 19)
+	cheio.inventario.adicionar_parcial("machado", 14)
 	var chao: Array = []
 	com.comecar_ferver(cheio)
 	com.passo(6.0, true, func(id: String, q: int, _e: Dictionary) -> void: chao.append([id, q]))
-	checa(chao == [["agua_limpa", 1]] and cheio.inventario.contar("agua_suja") == 1 and _soma(cheio) == 20, "mochila cheia: a água fervida vai para o chão")
+	checa(chao == [["agua_limpa", 1]] and cheio.inventario.contar("agua_suja") == 1 and _soma(cheio) == 15, "mochila cheia: a água fervida vai para o chão")
 	com.passo(0.0, false)
 	checa(FogueiraDados.montada().combustivel_h == 3.0 and not FogueiraDados.montada().acesa, "fogueira montada pelo item: apagada, com 3 h de lenha (proposta)")
 	# rachar

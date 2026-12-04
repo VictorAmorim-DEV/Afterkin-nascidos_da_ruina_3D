@@ -143,7 +143,79 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ✅ 02.2 aprovada (ver a seção abaixo).
 - ✅ 02.3 aprovada (`ad57914`).
 - ✅ 02.4 aprovada (`85bab31`, 532 verificações; ver a seção acima). Próxima: 02.5, só quando o Victor mandar.
-- ✅ 02.5A aprovada (`d5a8907`, 579 verificações; ver a seção abaixo). Próxima: 02.5B, só quando o Victor mandar; depois 02.5C a 02.5G (`ROADMAP.md`).
+- ✅ 02.5A aprovada (`d5a8907`, 579 verificações). ✅ 02.5B aprovada (04/12/2026, 794 verificações; ver a seção abaixo). Próxima: 02.5C, só quando o Victor mandar; depois 02.5D a 02.5G (`ROADMAP.md`).
+
+## M3D-02.5B — Inventário visual e fabricação (✅ aprovada integralmente em 04/12/2026 após o playtest final, 794 verificações)
+- ✅ `ui/telas/inventario/tela_inventario.gd` (I) substitui a tela provisória da 02.3/02.4 (apagada). Aba **Inventário**:
+  - personagem com silhueta provisória (`Silhueta`) e os 14 encaixes do A8; ativos a mão e os três do 2D, os outros apagados como "futuro";
+  - mochila 5×4 (20 slots, 35 kg), peso e sobrecarga, atalhos 1–8 e detalhes (nome, quantidade, peso unitário e total, cargas do acendedor, descrição, efeito de uso e o motivo de não poder usar agora);
+  - contêiner aberto e itens no chão a até 2,5 m.
+
+  Aba **Fabricação**:
+  - busca, categorias (campo `categoria` só de exibição em `receitas.json`) e lista com ícone;
+  - produz, devolve, requisitos (habilidade do personagem, nome em `nomes_habilidades`), descontos de origem e de bancada, materiais tem/precisa com o que falta;
+  - o botão Fabricar fica desabilitado quando não pode. Usa só `analisar_receita()`/`fabricar()`.
+- ✅ Interações:
+  - arrastar e soltar (`SlotItem`, `AreaSoltar`): mover, trocar, empilhar, transferir mochila ↔ contêiner (no slot de destino: `Inventario.transferir(..., j)`), equipar na mão, vestir, tirar, largar no painel do chão, pegar do chão, vincular e reordenar atalhos;
+  - botão direito: menu só com as ações possíveis (usar com o motivo quando não pode, equipar, vestir, guardar, dividir com controle deslizante, pôr no atalho, largar 1/tudo); duplo clique usa, equipa ou veste.
+  - Regras do core intactas: tudo pela ponte (`Interacoes.usar_item`/`largar_do_slot`) e pelo `Inventario`.
+- ✅ Atalhos (`core/sobrevivencia/atalhos.gd`, em `PersonagemDados.atalhos` e no `para_dict`):
+  - vínculos sem cópia: o individual pelo uid, o empilhável pelo id, com a soma das pilhas; indisponível quando acaba; o individual que sai da mochila solta o vínculo;
+  - um vínculo por item; arremessáveis recusados.
+  - Tecla 1–8 (`Interacoes.usar_atalho`) equipa ou desequipa, veste ou usa. Bloqueada com um menu de interação aberto (as teclas escolhem a opção) e com o inventário aberto (mouse sobre o item + tecla = vincular). A HUD mostra o ícone, a quantidade e o apagado quando falta.
+- ✅ `Conteiner3D` (interativo do mundo, qualquer jogador abre; conteúdo no `para_dict` para a 02.5E e o AWE); um "Baú de teste" na cena cinza.
+- ✅ Ferramentas artificiais (adicionar item, gerar kit, simular habilidade e bancada) só no DEV: `FerramentasDevInventario`, Ctrl+F5, até o painel da 02.5C.
+- ✅ A janela fica entre a margem de cima e os atalhos da HUD (que continuam à vista) e segue a escala da interface. Em tela pequena com escala alta, só a janela reduz até caber; a HUD não muda.
+- ✅ Testes: `_teste_inventario_visual` 53 (atalhos, arrastar em todas as combinações, menus, chão, fabricação, nada some nem duplica, 3 resoluções × 5 escalas sem cobrir os atalhos). Total de **632 na Godot**, todos passando, sem vazamento ao sair. Capturas: `tests/util/captura_inventario.gd`.
+- ✅ Revisão visual (playtest do Victor, 03/12/2026: funcional, mas com cara de painel técnico):
+  - componentes novos `Moldura` (faixa de cabeçalho, cantoneiras, grão de desgaste gerado em código) e `IconeInterface` (glifos de traço provisórios dos encaixes, seções e categorias); `SlotItem` desenhado em código (vazio, ocupado, selecionado, equipado, indisponível, futuro tracejado, condição em barra fina, quantidade no canto inferior direito);
+  - arraste: prévia no tamanho do slot com o cursor no centro do ícone, origem esmaecida até soltar, destino destacado em ferrugem (válido) ou vermelho apagado (inválido); cancelar deixa o item onde estava;
+  - equipamento: encaixes à altura da parte do corpo, ligados à silhueta por linhas finas, glifo próprio, nome ao passar o mouse, futuros tracejados ("em breve"); textos de desenvolvimento retirados (as teclas foram para o rodapé);
+  - detalhes compactos (tipo e origem do item, quantidade, peso unitário e total, condição, descrição, efeito de uso); seção do contêiner só aparece com um aberto; chão com "Nada por perto.";
+  - fabricação: categorias com ícone, lista com ícone, estado ("pode fabricar", "faltam materiais", "falta habilidade") e marca, detalhe com materiais em slots (tem / precisa), requisitos, descontos e devolve, botão Fabricar no tema;
+  - menu do botão direito com o nome do item no topo e destaque ferrugem; abas sublinhadas; números com vírgula.
+  - Corrigido: "mouse sobre o item + tecla 1–8" não vinculava (a condição comparava uma chave que a origem não tem).
+  - Testes: +4 (prévia centrada, destino válido/inválido, encaixes, tecla com o mouse sobre o item): `_teste_inventario_visual` 57, total **636**. Capturas: 6 (inventário, arrastando válido e inválido, menu, fabricação pode e falta).
+- ✅ **Revisão 2 (playtest do Victor, 03/12/2026): inventário compacto, dica flutuante, atalhos na HUD, armazenamento estilo "chão + contêineres", rodinha, mochilas e fabricação compacta:**
+  - Inventário em três áreas (Equipamento | Mochila | armazenamento externo); saíram o painel fixo de detalhes e a barra de atalhos repetida. Janela justa no conteúdo (926 px a 1920×1080, 100%).
+  - Dica flutuante depois de 1 s parado sobre o item (nome, ícone, tipo e onde está, quantidade, peso unitário e total, condição, capacidade da mochila, descrição, efeito de uso); some ao sair, ao clicar, no arraste e com o menu.
+  - Atalhos: alvos invisíveis exatamente sobre os 1–8 da HUD (só leem a posição dela) recebem arrastar, reordenar, menu e dica; mouse + 1–8 continua vinculando.
+  - Armazenamento: coluna de ícones com o chão (padrão) e cada contêiner ou mochila no chão ao alcance (`Interacoes.armazens_perto`, alcance de antes); nome ao passar o mouse, destaque do escolhido, atualização 4×/s, volta ao chão ao se afastar. Menu do item no chão: "Abrir" para mochila.
+  - Rodinha: consumida pela tela aberta (janela, véu e `_unhandled_input`), inclusive no fim da rolagem das listas.
+  - Mochilas (`Inventario`: `SLOTS_BASE` 15, `SLOTS_MAX` 40, `CAPACIDADE_BASE_KG` 30, `capacidade_kg()`, `pessoal`, `tirar_mochila()`, `aceita()`, conteúdo em `"conteudo"` na instância): `mochila_1`/`_2`/`_3` provisórias em `itens.json` (20/45, 27/70, 40/100; pesos 0,6/1,0/1,6 kg) com ícones provisórios gerados (`tests/util/gerar_icones_mochila.gd`). Grade de 40 com cadeado nos que faltam; encaixe Costas ativo; "Tirar (guardar nos bolsos)" e "Largar no chão (com o que tem dentro)"; mochila no chão vira armazenamento (`ItemNoChao3D.inventario_mochila()`). Sem modelo 3D, roupa ou receita.
+  - Fabricação: categorias | pesquisa e lista | detalhe estreito (materiais em uma coluna com tem/precisa, requisitos, descontos, devolve, estado e Fabricar em largura total); sem a mochila e sem os cabeçalhos "Receitas"/"Detalhes da receita".
+  - Cena cinza: "Armário" (16 espaços) ao lado do baú e as três mochilas no chão perto do início, para o playtest.
+  - Corrigido: a tela citava a classe `Conteiner3D` e o Godot vazava scripts ao sair (mesmo caso do `HudJogo`); agora confere pelo método.
+  - Testes: `_teste_inventario` 95 (mochilas: capacidades, troca, conteúdo que sai e volta, peso sem contar duas vezes, mochila cheia fora de baú e de outra mochila, tirar sem espaço, sobrecarga pela capacidade, save) e `_teste_inventario_visual` 88 (dica, atalhos na HUD, chão e vários contêineres, distância, rodinha, cadeados, vestir e largar mochila com conteúdo). Total de **685 na Godot**, todos passando, sem vazamento. Capturas (9): inventário com o chão, dica, arrastando para a HUD, armário escolhido, menu, mochila de 40, sem mochila, fabricação pode e falta.
+- ✅ **Revisão 3 (playtest do Victor, 03/12/2026, usabilidade):**
+  - Dica em 0,75 s. I = Inventário, Tab = Fabricação (ação `fabricacao` em `Controles`, remapeável; rodapé mostra as teclas atuais); a tecla da aba atual fecha; ignoradas digitando na pesquisa.
+  - Posição exata: `Inventario.colocar(j, ...)`, `trocar_com(i, destino, j)`, `tirar(enc, j)`, `tirar_mochila(..., j)`, `ItemNoChao3D.pegar(d, j)`; a mão solta no slot escolhido.
+  - Auto-organizar: `Inventario.organizar()` + botão com ícone e dica "Auto-organizar" no cabeçalho da mochila.
+  - Sem a mensagem "X no atalho N." (erros continuam).
+  - Slots 55/53 px (eram 48/46), número de quantidade maior; grade contínua de 40 sem o texto da mochila.
+  - Vestir mochila do chão e de contêineres: `Inventario.vestir_de_fora()`, `ItemNoChao3D.retirar_tudo()`, arrastar para Costas e "Vestir (costas)" no menu.
+  - Testes: `_teste_inventario` 107 (+12), `_teste_inventario_visual` 104 (+16). Total de **713 na Godot**, todos passando, sem vazamento. Capturas refeitas (9).
+- ✅ **Revisão 4 (playtest do Victor, 03/12/2026, refinamentos):**
+  - Separação discreta "Mochila: [nome]" / "Sem mochila equipada" entre os 15 do corpo e os da mochila (slots no mesmo tamanho).
+  - Desequipar direto para contêiner, chão e fora da janela: `Inventario.cabe_inteiro()`, `peca_do_encaixe()`, `tirar_para()`, `retirar_encaixe()`; mochila com conteúdo nunca vai para baú.
+  - Ícones da coluna de armazenamento recebem o arraste (`AreaSoltar` no botão, sem bloquear o clique): primeiro lugar compatível; chão = largar; tudo ou nada.
+  - Soltar fora da janela larga no chão (área no véu, sem destaque); atalhos da HUD continuam vinculando.
+  - Shift + arrastar = 1 unidade (`qtd_do_arraste`, quantidade no dado do arraste e na prévia); `ItemNoChao3D.guardar_em(inv, j, qtd)`.
+  - Fabricar em quantidade: `analisar_receita/fabricar(..., qtd)` (1–99, tudo ou nada, totem 1 por jogador) e seletor [−][n][+].
+  - Testes: `_teste_inventario` 118 (+11), `_teste_inventario_visual` 147 (+43). Total de **767 na Godot**, todos passando, sem vazamento. Capturas refeitas (9).
+- ✅ **Revisão 5 (playtest do Victor, 03/12/2026, ajustes finais):** (inventário e fabricação aprovados pelo Victor)
+  - Corrigido: soltar sobre os ícones laterais de armazenamento (e fora da janela) não fazia nada. Causa: a `AreaSoltar` usava `set_anchors_preset(FULL_RECT)`, que muda as âncoras mas não os offsets; dentro de um `Button` (que não é contêiner) ela ficava 0×0, o mouse caía no botão (que bloqueia) e o soltar era recusado. Agora `set_anchors_and_offsets_preset`. O mesmo valia para a área de soltar fora da janela (no véu).
+  - Os testes anteriores chamavam `soltar()` direto; agora há arraste real (eventos de mouse no viewport) para os ícones, com destaque, Shift, contêiner já escolhido, encaixe, inválido, chão, clique e fora da janela. Corrigida também a sujeira de dois testes antigos da rodinha (mandavam "pressionado" sem "solto" e prendiam o foco do mouse).
+  - Dica em 0,5 s. Rodapé removido nas duas abas; confirmações removidas; erros num aviso temporário sobre a borda da janela.
+  - Testes: `_teste_inventario_visual` 159 (+12). Total de **779 na Godot**, todos passando, sem vazamento. Capturas refeitas (9).
+- ✅ **Correção do alvo da tecla E (playtest do Victor, 03/12/2026; aprovada em 04/12/2026):** encostado no baú, a fogueira ao lado tomava o E.
+  - Causa: `Interacoes.melhor` escolhia primeiro pela prioridade (fogueira 6 > baú 1) e só depois pela distância, e media até o centro; o alcance da fogueira é o raio de calor (2,5 m).
+  - Solução: distância até a borda (`Interativo.meia_base`, `ponto_interacao`) > alinhamento com a frente do personagem > prioridade contextual (`PRIORIDADE_PRINCIPAL`/`PRIORIDADE_SUPORTE`), obstáculo por raio (`Interacoes.acessivel`), pequena histerese. O E e a dica usam a mesma escolha.
+  - Cena cinza: o "Armário" estava dentro da `Caixa_Girada` (bloqueado); foi para o lado do baú (-3,8; 7,5).
+  - Testes: `_teste_interativos` 63 (+15), inclusive o E real na cena. Total de **794 na Godot**, todos passando, sem vazamento.
+- ⬜ **Marco de personagens e equipamentos definitivos (M3D-04):** trocar a silhueta cinza da área de equipamento pelo personagem 3D real (espécie, corpo-base, aparência, roupas, armaduras, acessórios, mochila, equipamentos visíveis), reaproveitando o modelo do jogo; avaliar pré-visualização 3D que só redesenha quando algo muda (GTX 1650).
+- ⬜ Isqueiro e broca não vão para atalho (não são "ferramenta" nem "de usar" nos dados); decidir quando o acender sair do menu da fogueira.
+- 💭 Comparar equipamentos. (Shift + arrastar e auto-organizar já feitos nas revisões 3 e 4.)
 
 ## M3D-02.5A — Identidade visual e HUD (✅ `d5a8907`, aprovada integralmente em 03/12/2026 após o playtest em janela própria, 579 verificações)
 - ✅ Preservados: layout, tamanhos, proporções, cores e margens (32 px). Escala da interface padrão 100% para jogadores novos; a preferência já salva é respeitada. Escala e teclas continuam configuráveis.
@@ -160,7 +232,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - Testes: `_teste_hud` 40 (3 resoluções × 5 escalas sem cortes nem sobreposição, margem de 32 px), `_teste_controles` 21. Total de **578 na Godot**, todos passando. Capturas: claro, escuro, vampiro, 150% e 80%.
 - ✅ **Rev. 3 e 4 (ajuste fino, 03/12/2026):** margem inferior de 48 px testada e revertida para 32 px (o corte era do jogo integrado ao editor); bloco do relógio na proporção de 80% como novo 100%, objetivo −10%. `_teste_hud` 41. Total de **579 na Godot**, todos passando.
 - ⬜ **Ctrl combinado com outra tecla também aciona o agachar** (o Ctrl sozinho alterna a postura): Ctrl+F5…F10 e o futuro Ctrl+G agacham o personagem. Corrigir no marco correspondente (02.5E, com o salvar rápido, ou no combate, com o Ctrl+G), sem mudar o agachar.
-- ⬜ 02.5B: atalhos 1–8 ligados à mochila (arrastar; sem arremessáveis). 02.5C: painel DEV no Ctrl+F5 (hoje a tecla está reservada e não abre nada) e a escala da interface no menu.
+- ✅ 02.5B: atalhos 1–8 ligados à mochila (ver a seção da 02.5B). ⬜ 02.5C: painel DEV no Ctrl+F5 (hoje abre só as ferramentas DEV do inventário) e a escala da interface no menu.
 - 💭 Ocultar as barras sozinho quando cheias (opção futura). Sangramento como condição quando existir no 3D. Ícones originais no novo estilo. Fonte OFL própria.
 - ⬜ Arremessáveis (Ctrl+G / G / botão esquerdo), no marco do combate; ver `DECISOES_DESIGN.md` A8.
 - ⬜ 02.6 Ciclo e fases do sol (sol/lua e WorldEnvironment das 6 fases), vindo do M3D-01.

@@ -67,6 +67,7 @@ var descanso: float = 100.0                  ## 100 = descansado
 var morto: bool = false
 var carga: float = 0.0                       ## sobrecarga da mochila (0 a 1), revista sempre que a mochila muda
 var inventario: Inventario = Inventario.new()
+var atalhos: Atalhos = Atalhos.new()          ## teclas 1–8 (02.5B): vínculos com itens reais da mochila
 
 # --- saúde, infecção e sangue (regras em Doencas, Infeccao e Sangue; números em data/sobrevivencia/regras.json) ---
 var doenca: Dictionary = {}                  ## vazio = saudável; {tipo, horas, total, estagio, origem}
@@ -99,7 +100,14 @@ var _ultimo_dano: String = ""
 
 
 func _init() -> void:
+	inventario.pessoal = true                  # veste mochila; slots do corpo + os da mochila (02.5B)
 	inventario.mudou.connect(_atualizar_carga)
+	inventario.mudou.connect(_conferir_atalhos)
+
+
+## Item individual que saiu da mochila: o atalho dele solta (02.5B). Método, não lambda: sem ciclo de referência.
+func _conferir_atalhos() -> void:
+	atalhos.limpar_invalidos(inventario)
 
 
 ## Peso da mochila → carga (2D: _carga = inventario.sobrecarga()). Afeta velocidade, fôlego e pulo (fórmulas do 2D).
@@ -491,7 +499,7 @@ func para_dict() -> Dictionary:
 		"genero": genero, "local_inicio": local_inicio, "incubacao": incubacao_h, "stamina": stamina,
 		"descanso": descanso, "sol": sol, "doenca": doenca.duplicate(true),
 		"sangue": [sangue_t, sangue_forca, sangue_vel], "sequela": sequela_h,
-		"habilidades": habilidades.duplicate()}.merged(inventario.para_dict())
+		"habilidades": habilidades.duplicate(), "atalhos": atalhos.para_dict()}.merged(inventario.para_dict())
 
 
 func de_dict(d: Dictionary) -> void:
@@ -516,6 +524,7 @@ func de_dict(d: Dictionary) -> void:
 	sangue_t = float(sg[0])
 	sangue_forca = float(sg[1])
 	sangue_vel = float(sg[2])
+	atalhos.de_dict(d.get("atalhos", []) as Array)
 	habilidades.clear()
 	for h in d.get("habilidades", []) as Array:
 		habilidades.append(str(h))

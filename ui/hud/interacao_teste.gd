@@ -79,6 +79,7 @@ func _rotulo(cor: Color) -> Label:
 
 
 func _process(delta: float) -> void:
+	Interacoes.menu_aberto = _menu.visible        # 02.5B: com o menu aberto, 1–9 escolhem opção, não acionam atalho
 	if EscalaInterface.valor != _escala:
 		_posicionar()
 	var corpo: Node3D = Jogadores.local()

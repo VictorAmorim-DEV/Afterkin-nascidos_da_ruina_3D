@@ -10,7 +10,8 @@ var dono: Node3D = null                      ## corpo de quem montou (null = cam
 
 func _ready() -> void:
 	super()
-	prioridade = 5
+	prioridade = PRIORIDADE_PRINCIPAL
+	meia_base = Vector2(0.5, 1.0)
 	alcance_m = RegrasSobrevivencia.num("cama", "alcance_m")
 	add_to_group("cama")
 	var estrado := BoxMesh.new()

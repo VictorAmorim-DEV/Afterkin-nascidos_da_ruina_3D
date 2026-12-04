@@ -29,7 +29,7 @@ Subetapas internas (decididas pelo Victor em 30/11/2026; o escopo oficial do mar
 - **02.4** ✅ `85bab31` (aprovada integralmente em 02/12/2026, 532 verificações; revisões 2 e 3 do playtest: fogueira persistente, combustível com limite de 24 h, ignição, lenha, receita da broca, aquecimento gradual e itens no chão básicos; valores de calor, combustível e ignição seguem experimentais) Sobrevivência: água, fogueira, cama, doenças e infecção (+ sangue), e **usar itens** (comer, beber, remédios...; beber água devolve a garrafa vazia, regra do 2D). Regras em `data/sobrevivencia/regras.json`; decisões abertas em `PENDENCIAS.md`.
 - **02.5** Interfaces, HUD, salvamento e fluxo do personagem, em etapas aprovadas pelo Victor (02/12/2026), nesta ordem:
   - **02.5A** ✅ `d5a8907` (aprovada integralmente em 03/12/2026, 579 verificações; revisões do playtest: escala, margens de 32 px, legibilidade, escala da interface 80–150% com 100% como padrão e teclas DEV em Ctrl+F5…F10) Identidade visual e HUD: tema reutilizável, barras por espécie, condições, minimapa com bússola, relógio e temperatura, equipamento, atalhos 1–8 e habilidades F1–F4 (espaços).
-  - **02.5B** Inventário e fabricação visuais (slots, ícones, arrastar, dividir, contêineres, atalhos ligados à mochila).
+  - **02.5B** ✅ (aprovada integralmente em 04/12/2026 após o playtest final: revisão visual, revisões 2 a 5 e a correção do alvo da tecla E; 794 verificações) Inventário e fabricação visuais (slots, ícones, arrastar, dividir, contêineres, atalhos ligados à mochila e arrastados direto na HUD, dica flutuante, armazenamento "chão + contêineres", mochilas provisórias de 15/20/27/40 espaços, I/Tab, posição exata, auto-organizar, vestir mochila do chão, desequipar direto para contêiner/chão, ícones de armazenamento como destino, soltar fora da janela, Shift + arrastar, fabricar em quantidade) e alvo único da tecla E (distância até a borda, direção, prioridade contextual).
   - **02.5C** Menu ESC, configurações, diário (caderno), painel DEV (F5), diagnósticos preservados.
   - **02.5D** Criação do personagem (espécie, gênero, origem, kit).
   - **02.5E** Salvamento e carregamento (3 espaços, versionado, escrita segura, mundo × personagens, itens no chão e estruturas da partida).
@@ -68,6 +68,7 @@ Escopo oficial do marco:
 - Um humano e um vampiro animados.
 - Pipeline avançado de personagens no Blender: rig padrão e retarget, biblioteca de animações, roupas modulares, bake de texturas PBR (ver `PIPELINE_BLENDER.md` e `PENDENCIAS.md`).
 - Rever a colisão do personagem deitado com o modelo definitivo (pendência do M3D-01).
+- Área de equipamento do inventário: trocar a silhueta provisória pelo personagem 3D real com roupas, mochila e equipamentos visíveis (pré-visualização econômica; ver `DECISOES_DESIGN.md`, revisão 4 da 02.5B).
 - Luz das 6 fases.
 - **Teste de desempenho:** a noite do ataque com 15 vampiros e 7 NPCs, na meta de `PADRAO_TECNICO.md` §5.
 - Presets Baixo, Médio e Alto no menu.
