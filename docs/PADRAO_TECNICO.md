@@ -61,6 +61,7 @@ Meta (Victor, 28/11/2026): **1080p, 40 fps estáveis no preset Médio**, buscand
 - Medir sempre com o benchmark padronizado do laboratório (`docs/DESEMPENHO.md`, metodologia em `data/graficos/benchmark.json`) no PC do Victor, com a janela em foco. Perfis gráficos em `data/graficos/perfis.json` (`ponte/graficos.gd`).
 
 ## 6. Rede (depois do esqueleto e do núcleo; validação técnica)
+> 06/12/2026: três formas de jogar no futuro (`DECISOES_DESIGN.md` A9): **campanha local** (solo, ESC pausa), **co-op da campanha hospedado pelo anfitrião** (autoridade no host; é o que esta seção descreve) e **MMORPG** (autoridade no servidor; sem marco nem infraestrutura definidos). Não antecipar rede nem abstrações: o que já vale é estado serializável em `core/`, intenção separada do corpo e IDs que poderão virar persistentes.
 - **Sala no PC do host, até 10 jogadores.** Autoridade no host; os clientes mandam intenção (andar, atacar, usar).
 - **Godot MultiplayerAPI:** ENet para LAN/teste; Epic Online Services para lobby, amigos e retransmissão. Conferir custos e limites antes.
 - A camada `rede/` fica separada da loja (Steam, Epic, launcher).

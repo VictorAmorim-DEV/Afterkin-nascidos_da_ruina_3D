@@ -46,6 +46,9 @@ Para achar uma regra, use `grep -n "<termo>"` neste arquivo e leia só a seção
 - **Distâncias de interação e combate continuam valendo** (todas em metros): mordida, alcance do tiro, testemunha, portão, 14 m para dormir.
 
 ## A5. Multiplayer
+> Atualizado em 06/12/2026: o jogo tem dois modos (Modo História, com cooperativo integrado, e Multiplayer MMORPG).
+> Ver **A9**. O que está abaixo vale para o **cooperativo da campanha**.
+
 Continua planejado para **até 10 jogadores**, sujeito a validação técnica:
 - sala no PC do host;
 - Epic Online Services para amigos, lobby e retransmissão;
@@ -61,6 +64,7 @@ O código nasce "por jogador" desde o primeiro dia (regra do co-op, Parte B).
 4. Tamanho do mapa e lista final de lugares.
 5. Realocação dos ninhos de morcegos.
 6. NPC do ato 2 que explica as raças.
+7. Conflitos das decisões de 06/12/2026: **resolvidos** (A10.1). Conflitos da progressão RPG (07/12/2026): **resolvidos** (A10.8); distribuição nos marcos aprovada (A10.9).
 
 ## A7. Mapa de leitura da Parte B
 | Assunto | Seção da Parte B |
@@ -209,7 +213,7 @@ Referência: Ref. 20 Rev. 02 + imagens complementares do Victor (só inspiraçã
 - **Ícones:** os do 2D (`assets/ui/icones`) e ícones vetoriais finos desenhados em código, provisórios até os ícones originais no novo estilo.
 - **Decisões da 02.5 (para as próximas etapas):** diário em caderno de papel envelhecido; save versionado desde a v1, **3 espaços** no modo individual, escrita segura (temporário, validação e backup), salvamento automático ao dormir e ao sair; mundo e personagens separados; compatível com o AWE. Criação do personagem: as quatro espécies liberadas só no modo DEV; no normal, as regras oficiais de disponibilidade.
 
-### Inventário visual e fabricação (M3D-02.5B, 03/12/2026; aguardando aprovação)
+### Inventário visual e fabricação (M3D-02.5B, 03/12/2026; aprovado, `63f8ef0`)
 - **Uma janela, duas abas** (Inventário e Fabricação), centrada entre a margem de cima e os atalhos da HUD, que continuam visíveis. Segue a escala da interface; se não couber, só a janela reduz.
 - **Atalhos 1–8 apontam para itens reais:** o individual pelo uid, o empilhável pelo id (a soma das pilhas). Nada se copia. Item individual que sai da mochila desfaz o vínculo; o empilhável que acaba fica apagado até voltar. Um item tem no máximo um atalho. São pessoais (moram no personagem e vão no save dele).
 - **Tecla de atalho:** ferramenta equipa ou desequipa, vestível veste, item de usar usa (mesmas regras da mochila). Não age com um menu de interação aberto nem com o inventário aberto.
@@ -279,6 +283,308 @@ Referência: Ref. 20 Rev. 02 + imagens complementares do Victor (só inspiraçã
 - "1 tile = 64 u, 1 metro = 49,48 u", chunks de 1024 u, `IsoMath`, sprites, `CanvasModulate`: são do motor 2D. No 3D tudo é em **metros**.
 - "Uma única cidade da ilha e o entorno" (§12) e os lugares de início e respawn padrão (Q55): revisar quando o mapa menor for aprovado.
 - "Teste curto de 3D em ramo separado" (PENDENCIAS do 2D): substituído pelo projeto 3D novo.
+- "Sem MMO e sem servidor dedicado por enquanto" ("Marco 3 e o formato do jogo"): substituído em 06/12/2026 pelo modo **Multiplayer — MMORPG**, independente da campanha (A9). O formato da campanha (sala no PC do anfitrião) continua.
+- "Apenas uma espécie sobreviverá" (quando aparecer em textos antigos): substituído por **"Apenas uma raça sobreviverá"** (A9).
+- "Sem nível de personagem" / "cada habilidade tem o seu nível" / "sem hotbar": substituídos em 07/12/2026 pela progressão RPG (nível, XP, atributos, habilidades, árvores); a hotbar aprovada fica (A10).
+
+## A9. Modos de jogo, MMORPG e guerra das raças (Victor, 06/12/2026; só documentado)
+Decisões oficiais de 06/12/2026. Valem sobre a Parte B onde houver conflito. Nenhum sistema de rede, MMORPG ou
+cooperativo se implementa agora: o desenvolvimento continua na fundação do jogo e na campanha.
+
+### A9.1 Decisões aprovadas
+**Objetivo central: "APENAS UMA RAÇA SOBREVIVERÁ."** Uma raça pode ter várias espécies aliadas. As raças e espécies
+oficiais continuam as mesmas (Vocabulário, Parte B); nenhuma nova é criada.
+
+**Modo História (campanha)**
+- Campanha narrativa jogada **sozinho ou em cooperativo**, no mesmo modo (não há "solo" e "co-op" separados).
+- História, atos, personagens e acontecimentos já definidos continuam (VISAO_DO_JOGO §8).
+- Começa humano; as transformações seguem as regras existentes (infecção, mordida do vampiro, ritual).
+- Cutscene inicial com o contexto do mundo e o resgate do humano (Toné).
+- Missões principais, secundárias e específicas de cada espécie.
+
+**Cooperativo integrado à campanha**
+- Começar sozinho; convidar amigos ao criar a campanha ou numa campanha já em andamento.
+- Convite pela Steam (ou plataforma compatível) e por **código de convite**.
+- Quem cria é o **anfitrião** e hospeda o mundo.
+- O código aparece no menu da sessão cooperativa, com botão para copiar; há "Entrar com código".
+
+**Multiplayer — MMORPG** (experiência independente da campanha)
+- Mundo online compartilhado; narrativa livre, com missões opcionais e específicas de cada espécie.
+- Escolha inicial de **raça e espécie** entre as opções oficiais disponíveis.
+- Espécies da mesma raça são aliadas; raças diferentes são inimigas.
+- Cutscene inicial própria (contexto do mundo), **sem** o resgate do humano, que é exclusivo da campanha.
+- Comércio, construção, invasões, cooperação entre aliados e guerras entre raças.
+- **Um personagem por servidor** por jogador; personagens diferentes em servidores diferentes. Personagens,
+  equipamentos, habilidades e progresso **não** se transferem entre servidores.
+- Infraestrutura, hospedagem, capacidade e modelo comercial: **não definidos**.
+
+**Menu principal:** Modo História · Multiplayer · Configurações · Créditos · Sair.
+- **Modo História:** Continuar · Novo jogo · Carregar jogo · Entrar com código · Voltar.
+- **Multiplayer:** Continuar · Criar novo personagem · Selecionar servidor · Voltar.
+- O que depende de sistema ainda inexistente fica **indisponível** (visível e desligado) até o marco dele.
+
+**Fluxos do MMORPG**
+- **Continuar:** bloqueado sem personagem multiplayer; com personagem, abre a seleção com o último personagem
+  usado expandido. Não conecta direto ao mundo.
+- **Criar novo personagem:** abre a lista de servidores; só servidores onde o jogador ainda não tem personagem;
+  depois a criação de personagem, vinculada só àquele servidor. Segundo personagem no mesmo servidor é impedido.
+- **Selecionar servidor:** lista de servidores, marcando onde o jogador já tem personagem. Escolhido o servidor,
+  abre a seleção de personagem: mostra o personagem, se existir, ou "Criar personagem" (criação vinculada a ele).
+
+**Tela de seleção de personagem do MMORPG** (uma só, compartilhada pelos fluxos)
+- Personagem 3D real no centro, com o que tem de fato equipado (roupas, armaduras, mochila, armas, acessórios),
+  animações discretas de repouso, fundo da base principal da espécie.
+- Topo: informações do servidor escolhido. Coluna direita: os servidores onde o jogador tem personagem; clicar
+  expande o personagem dele, clicar de novo retrai; um expandido por vez; trocar de servidor atualiza personagem,
+  cenário e informações.
+- Informações: nome, raça, espécie, vida, fôlego, fome, sede (ou o equivalente da espécie), infecção e condições
+  **conhecidas**, descanso, habilidades e especialização atual. Ex. ilustrativo: "Humano — Médico atirador" (não
+  cria classes fixas; níveis e XP passaram a existir em 07/12/2026, A10). Vale a regra de descoberta: estágio e prazo
+  só com **Diagnóstico**.
+- Botões: **Acordar** (centro, embaixo do personagem; só ele entra no mundo), **Voltar** (canto inferior direito),
+  **Criar personagem** (servidor sem personagem). Antes de Acordar o personagem não fica vulnerável no mundo.
+
+**Bases, bosses e guerras** (conceitos anteriores preservados e adaptados)
+- Bases de jogadores podem sofrer invasões. Cada espécie tem sua base principal; cada raça, sua **base mestra**.
+- Espécies da mesma raça cooperam e pedem reforços.
+- Os bosses exigidos de **todas** as espécies da raça precisam cair para liberar o ataque à base mestra, que tem
+  boss próprio. O **totem mestre** fica protegido até cumprir os requisitos; destruí-lo **extingue a raça**.
+- Objetivo final: restar uma raça.
+
+**Comércio:** mesma raça negocia normalmente nas bases autorizadas; raças diferentes, em **mercados negros** (ou
+estrutura equivalente).
+
+**Morte no MMORPG:** renasce; os itens perdidos ficam no **cadáver e na mochila**; inimigos podem saquear; nada se
+perde indevidamente nem se duplica; o equipamento perdido não volta sozinho ao personagem renascido.
+
+**Menu ESC e pausa:** campanha **solo offline** pausa o mundo; campanha **cooperativa online** e **MMORPG** abrem o
+menu sem pausar. No co-op, o menu ganha depois: convidar amigos, informações da partida, código, copiar código e
+quem é o anfitrião.
+
+**Configurações gráficas:** os sistemas atuais continuam. Expansão futura para **Baixo, Médio, Alto, Ultra e
+Personalizado**, com ajuste individual de cada recurso (níveis e "Desativado" quando fizer sentido). Nenhuma opção
+fictícia ou sem efeito real. Os gráficos continuam nunca mudando sozinhos (A3).
+
+**Arquitetura futura** (nos marcos apropriados, sem antecipar): separar campanha local, co-op hospedado pelo jogador
+e MMORPG; autoridade do anfitrião (co-op) e do servidor (MMORPG); sincronizar entidades, combate, inventários,
+equipamentos e estruturas; identificação persistente de personagens, servidores, itens e estruturas; persistência de
+mundos e personagens; validação de ações; proteção contra trapaça e duplicação; testes de desempenho e escala.
+
+### A9.2 Conceitos anteriores substituídos
+- "Sem MMO e sem servidor dedicado por enquanto" → existe o modo **Multiplayer — MMORPG** (futuro, sem marco
+  oficial ainda). A sala no PC do anfitrião continua para a campanha.
+- "Apenas uma espécie sobreviverá" → **"Apenas uma raça sobreviverá."**
+- Co-op como formato do jogo inteiro → co-op é **parte do Modo História**, que também se joga sozinho.
+- "Código da sala" → **código de convite** da campanha, mostrado e copiável no menu da sessão cooperativa.
+
+### A9.3 Regras preservadas
+- Raças, espécies, características, habilidades, transformações, vantagens e desvantagens (Parte B, Vocabulário e
+  Marco 3).
+- Campanha: começar humano; a natureza é conquistada ou sofrida no mundo (o "contra o escolha sua raça" vale para a
+  campanha); os quatro finais (todos terminam com uma raça só: a cura global devolve todos à forma humana); raça
+  extinta; trégua de 2 dias quando o amigo vira; regra do co-op; reputação por jogador; caído e reanimação; morte
+  comum e permanente opcional; personagem salvo por mundo.
+- ~~Sem nível de personagem; cada habilidade tem o seu nível~~ (substituído em 07/12/2026, A10.3); sem classes fixas.
+- Bases por espécie com boss que não renasce, mini bosses que renascem, base-mestra com totem.
+- Diagnóstico e descoberta de informações; HUD e inventário aprovados.
+- Gráficos nunca mudam sozinhos; perfis atuais (02.1).
+
+### A9.4 Questões pendentes (não decidir sem o Victor)
+- **Co-op da campanha:** limite definitivo (até 10 continua como objetivo, a validar); tecnologia de conexão,
+  descoberta de sessões e retransmissão; persistência dos personagens convidados; entrada narrativa de quem chega
+  numa campanha em andamento; desconexões; transformação e alianças entre os participantes.
+- **MMORPG – guerra:** renascimento dos bosses; janelas de invasão; proteção offline; consequências da extinção;
+  destino dos personagens extintos; fim ou reinício dos servidores; temporadas ou ciclos de guerra; equilíbrio de
+  população entre raças.
+- **MMORPG – comércio:** segurança, neutralidade, economia, taxas, NPCs intermediários e onde ficam os mercados negros.
+- **MMORPG – morte:** saque entre aliados, o que se preserva das habilidades, locais de renascimento, duração dos
+  cadáveres, consequências da extinção da raça.
+- **MMORPG – servidores:** infraestrutura, hospedagem, capacidade, modelo comercial.
+- **Especializações:** como funcionam e como aparecem na seleção de personagem.
+
+### A9.5 Impactos futuros nos sistemas e marcos
+- **02.5C:** menu ESC com a regra de pausa e espaço para as opções do co-op (sem controles falsos); configurações
+  só com o que tem efeito real. Requisitos em `PENDENCIAS.md`.
+- **02.5D (criação de personagem):** na campanha todos começam humanos; a escolha de raça e espécie é só do MMORPG.
+  A criação deve servir aos dois modos sem antecipar o MMORPG.
+- **02.5E (salvamento):** "Continuar" e "Carregar jogo" do Modo História; identificação persistente de personagens,
+  itens e estruturas (base para o co-op e o MMORPG).
+- **02.5F (morte):** a regra do MMORPG (cadáver com itens, saque por inimigos) é outra; a da campanha continua.
+- **M3D-04:** personagem 3D real reaproveitado na área de equipamento e, depois, na seleção do MMORPG; presets de
+  gráficos crescem para Ultra e Personalizado quando houver recursos reais para ajustar.
+- **M3D-06 (rede):** co-op da campanha: convite (Steam/código), entrar numa campanha em andamento, menu da sessão.
+- **M3D-07, marco 5 (guerra das raças):** base mestra, totem mestre, bosses de todas as espécies, extinção.
+- **MMORPG:** sem marco oficial; precisa de decisão do Victor (A9.7).
+
+### A9.6 Requisitos da M3D-02.5C vindos destas decisões
+Ver `PENDENCIAS.md`, seção "M3D-02.5C — requisitos".
+
+### A9.7 Conflitos e lacunas para decisão do Victor
+> **Resolvidos pelo Victor em 07/12/2026: ver A10.1.** O texto abaixo fica como histórico.
+
+1. **"Contra o escolha sua raça"** (VISAO §5: a natureza nunca é escolhida num menu) × MMORPG com escolha inicial de
+   raça e espécie. Proposta registrada: vale só para a campanha. Confirmar.
+2. **Humanos não têm espécie** na tabela oficial. No MMORPG, "raça e espécie" para humano: só "Humano"? Confirmar.
+3. **Quais naturezas são jogáveis no MMORPG?** Hoje só Humano e vampiro são jogáveis; Necróticos e Bestiais são
+   ameaças e "jogáveis" estão fora do escopo (ROADMAP). Confirmar quais entram e quando.
+4. **Fora do escopo do ROADMAP:** "servidor dedicado 24 h" e "PvP fora da guerra das raças". O MMORPG precisa dos
+   dois. Mantido fora do escopo atual; falta decidir em que marco o MMORPG entra (os oficiais vão até o M3D-07).
+5. **Identidade "sem nível, raridade em cores nem hotbar"** (VISAO §5, "contra os MMOs"): presume-se que vale também
+   no MMORPG. Confirmar.
+6. **Cutscene para quem entra depois** (VISAO §8: quem entra depois na sala vê a cutscene, com o resgate) × entrada
+   narrativa dos convidados em campanha em andamento (pendente). Hoje fica a regra antiga, até a decisão.
+7. **"Se o host sai, a sala fecha"** (Parte B) continua; convites para campanha em andamento só com o anfitrião online.
+   Confirmar se é isso ou se a campanha deve poder continuar sem ele no futuro.
+8. **Raça extinta na campanha** (render-se e transformar-se ou morrer como os últimos) continua; no MMORPG é pendente.
+9. **Onde fica o menu principal:** a 02.5C (ESC, configurações) não lista o menu principal. Proposta: o esqueleto
+   do menu (com as opções indisponíveis desligadas) na 02.5C ou na 02.5E (quando houver Continuar/Carregar). Decidir.
+
+---
+
+## A10. Progressão RPG, balanceamento e formato do MMORPG (Victor, 07/12/2026; só documentado)
+Complementa a A9 e resolve os conflitos da A9.7. Nada disto está implementado; nenhum valor aqui é definitivo.
+
+### A10.1 Resolução dos conflitos da A9.7 (aprovada)
+1. **Escolha de raça:** "a natureza nunca se escolhe num menu" vale **só no Modo História** (começa humano, pode se
+   transformar). No MMORPG, raça e espécie se escolhem no início, entre as opções jogáveis disponíveis.
+2. **Humano** é a espécie única da raça humana (nomenclatura oficial). Raça com uma só espécie disponível: a espécie
+   se seleciona sozinha na criação. Sem subdivisões humanas novas.
+3. **Espécies jogáveis:** o objetivo futuro se amplia, inclusive Necróticos e Bestiais, preservando a classificação
+   oficial. Humano e vampiro continuam a prioridade. Cada espécie é decidida individualmente (gameplay, lore,
+   animações, equipamentos, balanceamento); nenhuma é jogável automaticamente.
+4. **MMORPG** é uma **fase futura independente**, depois da validação dos sistemas fundamentais e do co-op. Os marcos
+   oficiais M3D-00 a M3D-07 ficam como estão; os marcos do MMORPG não têm numeração nem roadmap ainda.
+5. **Progressão:** a regra "sem nível nem XP" é substituída pelo sistema da A10.2. A **hotbar** aprovada (1–8 e
+   F1–F4) fica. **Sem raridade por cores** por enquanto. **Sem classe fixa** escolhida na criação.
+6. **Convidados na campanha:** o resgate inicial fica na narrativa. Quem entra depois recebe uma introdução própria,
+   sem reiniciar a história nem repetir a cutscene ao anfitrião. Começando todos juntos, avaliar uma introdução para
+   vários participantes. Detalhes narrativos pendentes.
+7. **Saída do anfitrião:** fica a regra atual. Ele hospeda; ao encerrar, o mundo é salvo, a sessão co-op termina e os
+   convidados são desconectados de forma adequada. Migração de anfitrião e hospedagem dedicada da campanha estão fora
+   do escopo.
+8. **Extinção na campanha:** ficam a rendição, a transformação permitida ou a morte, os quatro finais e a trégua;
+   adapta-se só o que conflitar com "apenas uma raça sobreviverá". No MMORPG, as consequências seguem pendentes.
+9. **Menu principal** entra na **M3D-02.5C**, com as estruturas da A9.1. O que depende de criação de personagem,
+   salvamento, co-op ou MMORPG fica indisponível até o sistema funcionar. Nada fictício.
+
+### A10.2 Decisões aprovadas (direção geral)
+- **Progressão híbrida**, inspirada no conceito de evolução de personagem e classe de Lineage 2, com identidade própria.
+  O núcleo é **compartilhado** entre o Modo História (solo ou co-op) e o MMORPG.
+- Contempla: nível de personagem; experiência (XP); **pontos de atributo** e **pontos de habilidade** (sistemas
+  distintos); aprendizado pela prática e pelo conhecimento; habilidades básicas, ativas, passivas, reativas, técnicas,
+  biológicas da espécie e de suporte/cooperação; árvores de habilidades; missões de especialização; especializações
+  avançadas e possibilidade de híbridas.
+- Sem classe fixa inicial: a especialização se constrói na jornada. Em certos níveis abrem-se caminhos, que podem
+  pedir missão, treinamento, conhecimento ou outro requisito coerente com a lore; cumprido, desbloqueia a árvore.
+- As árvores obrigam escolhas: ninguém domina todas as especializações ao mesmo tempo. Híbridos ganham versatilidade
+  sem necessariamente superar o especialista puro.
+- **Habilidades usáveis** reaproveitam no futuro os atalhos **F1–F4** da HUD. Podem ter: requisitos (nível, atributo,
+  conhecimento, habilidade anterior, missão), custos (fôlego, recurso específico, materiais), equipamento compatível,
+  preparação, recarga, duração, alcance e condições de interrupção. Nem todas usam os mesmos recursos.
+- **Balanceamento assimétrico** entre raças e espécies (vantagens, desvantagens, biologia e especializações próprias).
+  Humanos competitivos por tecnologia, armas, equipamento, conhecimento, treino e habilidades próprias.
+- Poderes fortes têm limites, custos, fraquezas e resposta possível de outras espécies; a origem do sobrenatural é
+  coerente com a lore (infecção, mutação). Nível alto **não** torna o veterano praticamente invulnerável a iniciantes;
+  equipamento, estratégia, preparo, posição e habilidade do jogador continuam decisivos. Ajustes PvE/PvP separados
+  quando necessário.
+- **Campanha:** finais narrativos definitivos; nenhum wipe automático. O núcleo de gameplay é compartilhado entre os
+  modos sempre que possível; as regras de campanha, co-op e MMORPG ficam separadas.
+
+### A10.3 Conceitos anteriores substituídos
+- "Sem nível de personagem; cada habilidade tem o seu nível" (VISAO §5; A9.3) → nível de personagem + XP + pontos;
+  o aprendizado pela prática continua como uma das fontes de progressão (coexistem: A10.8, item 1).
+- "Contra os MMOs: não há nível, raridade em cores nem hotbar" → há nível; a hotbar aprovada fica; raridade por cores
+  continua fora (por enquanto).
+- "O diário mostra o progresso sem nível" → o diário continua; o nível passa a existir.
+- Ex. da seleção do MMORPG "não cria níveis nem XP" (A9.1) → níveis e XP existem; classe fixa continua não existindo.
+
+### A10.4 Regras preservadas
+- Sem classe fixa na criação; sem raridade por cores; hotbar 1–8 e F1–F4 da HUD aprovada.
+- Balanceamento atual de vida, fôlego, movimento, carga e sobrevivência: **não muda** com estas decisões.
+- Classificação oficial das raças e espécies; nenhuma espécie ou poder novo sem decisão.
+- Campanha com finais definitivos, trégua, rendição/transformação/morte; regra do co-op; Diagnóstico e descoberta.
+- Os gráficos nunca mudam sozinhos; dados (habilidades, árvores, receitas) em arquivos, nunca em código.
+
+### A10.5 Propostas conceituais (em estudo; não aprovadas como regra)
+- **Atributos (proposta inicial):** Força (FOR), Destreza (DES), Constituição (CON), Agilidade (AGI),
+  Inteligência (INT), Percepção (PER). Cada espécie pode ter atributos naturais diferentes; o jogador recebe e
+  distribui pontos ao evoluir. Definitivos, fórmulas, quantidade de pontos, limites e efeitos: aprovação posterior.
+- **Capacidades especiais em estudo:** invisibilidade/camuflagem, invocações, regeneração, barreiras, manipulação de
+  energia, habilidades psíquicas e outras manifestações. Não autorizam criar espécies nem poderes específicos.
+- **Transformação × progressão (direção proposta):** preservar nível e XP; preservar conhecimentos biologicamente
+  compatíveis; adaptar os atributos naturais à nova espécie; desabilitar habilidades incompatíveis; abrir caminhos
+  biológicos novos; avaliar missões de adaptação e de especialização depois da transformação. (Combina com o já
+  oficial: especializações humanas adormecidas, "eco" na espécie.)
+- **MMORPG – formato dos servidores (alternativas):** partidas de duração limitada; persistentes; com wipes;
+  organizados em **Eras** (conceito preferido, ainda não decidido). Numa Era, cada servidor vive sua história
+  (sobrevivência, reconstrução, conflitos, guerras, extinções); quando restar uma raça, a Era pode se encerrar.
+  Wipes, temporadas e reinícios **não** são regras aprovadas e não bloqueiam o desenvolvimento atual.
+- **Novo Jogo+** na campanha: só possibilidade futura.
+
+### A10.6 Valores ilustrativos (não usar como definitivos)
+- Nível 1 sobrevivente; nível 20 primeira missão de especialização e escolha de caminho; nível 40 especialização
+  avançada ou híbrida.
+- Caminhos: Médico, Atirador, Engenheiro, Explorador; híbrido Médico atirador.
+
+### A10.7 Questões pendentes (não decidir sem o Victor)
+- Fontes de XP e ritmo; atributos definitivos, fórmulas, pontos por nível, limites e efeitos; nível máximo.
+- Conversão de atributos, pontos, especializações e habilidades na transformação.
+- Lista de habilidades, árvores, caminhos, níveis de escolha e requisitos de cada missão de especialização.
+- Proteção contra diferença de nível (PvP e co-op); ajustes PvE/PvP.
+- Espécies jogáveis além de humano e vampiro (uma a uma).
+- MMORPG – Eras: wipe total ou parcial; reinício do mundo; o que se preserva (personagens, níveis, habilidades);
+  legado da conta; títulos, conquistas, recompensas cosméticas; histórico de guerras; eventos ambientais por Era;
+  duração dos ciclos; entrada em Eras avançadas; consequências da extinção; rendição e transformação; proteção
+  offline; declaração de guerra; janelas de invasão; equilíbrio populacional; outras condições de encerramento;
+  hospedagem e capacidade.
+- Introdução narrativa dos convidados e versão para vários participantes (A10.1, item 6).
+
+### A10.8 Conflitos da progressão: resolvidos pelo Victor (07/12/2026)
+1. **Nível do personagem e nível da habilidade coexistem.** O do personagem é a evolução geral; o da habilidade, o
+   grau de domínio. Habilidades podem exigir nível, atributos, pontos, prática, conhecimento e missões. Nem toda
+   habilidade tem nível, nem o mesmo máximo.
+2. **Sem limite numérico de especializações** por enquanto. O limite natural vem de pontos, requisitos, caminhos das
+   árvores e escolhas. Conhecimentos e habilidades básicas de várias áreas são permitidos; ninguém domina todas as
+   especializações avançadas ao mesmo tempo; híbridos preservados (versáteis, sem necessariamente superar o puro).
+3. **Fontes de XP:** atividades relevantes: missões, exploração e descobertas, combate, bosses e mini bosses,
+   aprendizado, fabricação, construção, Medicina, sobrevivência ativa e outras coerentes com a especialização. A
+   progressão não se concentra em matar. Reputação e consequências preservadas. Morte de aliado não dá XP por padrão.
+   Ficar AFK não dá XP. No futuro: proteção contra exploração, repetição artificial e mortes combinadas entre jogadores.
+4. **Sem escala global automática** dos inimigos pelo nível. Ameaças naturais, com dificuldade por região, inimigo,
+   evento e contexto; o inimigo comum não fica mais forte porque o personagem subiu. Regiões perigosas acessíveis
+   antes da hora (salvo restrição narrativa). Evoluir dá sensação real de melhora. No co-op, níveis diferentes
+   dividem o mesmo mundo e as mesmas ameaças. No futuro: ajuste de bosses, invasões e eventos pelo número de
+   participantes.
+5. **Sem distribuição de atributos na 02.5D**; o escopo aprovado da criação e das origens fica.
+6. **Balanceamento atual preservado:** vida, fôlego, movimento, carga, necessidades e características das espécies.
+   No futuro, avaliar o status efetivo = atributos naturais da espécie + atributos distribuídos + equipamentos +
+   habilidades + condições e modificadores temporários. Nenhuma fórmula ou valor muda agora.
+
+**Ainda pendente (não impede os marcos atuais; decidir no marco indicado):**
+- Valores, fórmulas, requisitos e progressão de cada habilidade; curvas e limites de XP; fontes específicas (M3D-03).
+- Redistribuição de pontos e troca de especialização (M3D-07 item 1).
+- Pontos iniciais livres, atributos vindos da origem ou só por evolução (M3D-03, ao criar os atributos).
+- Níveis recomendados, dificuldade das regiões, ajuste por número de participantes (M3D-03 para o Ato 1; M3D-06 co-op).
+- Antiexploração de XP (M3D-03 básico; M3D-06 co-op; fase MMORPG para PvP).
+- Fórmula do status efetivo (M3D-03, junto dos atributos).
+
+### A10.9 Distribuição nos marcos (aprovada pelo Victor em 07/12/2026)
+- **02.5C a 02.5G:** escopo atual, sem progressão RPG. A 02.5C inclui o menu principal.
+- **02.5E (salvamento):** formato versionado e com migração, para receber depois níveis, atributos, habilidades e
+  especializações. **Sem campos fictícios antecipados.**
+- **M3D-03:** núcleo mínimo: níveis, XP, pontos de atributo, pontos de habilidade, aprendizado pela prática e
+  primeiras habilidades utilizáveis (F1–F4). **Testes de balanceamento começam aqui**, junto das primeiras
+  implementações, sem esperar o M3D-07. Dados em arquivos.
+- **M3D-04:** animações e efeitos audiovisuais das primeiras habilidades.
+- **M3D-06:** autoridade do anfitrião, sincronização e persistência da progressão no co-op.
+- **M3D-07 item 1:** árvores de habilidades, missões de especialização, especializações avançadas e híbridas.
+- **M3D-07 marco 4:** habilidades biológicas e relação entre transformação e progressão.
+- **M3D-07 marco 5:** balanceamento aprofundado entre raças e espécies.
+- **Fase MMORPG:** integração online, PvP, persistência, guerras e sistemas próprios. O formato dos servidores segue
+  pendente (Eras preferidas, sem aprovação de wipes, reinícios, preservação, capacidade ou hospedagem) e não bloqueia
+  os próximos marcos.
+- Arquitetura: estado da progressão serializável em `core/`; operações (ganhar XP, gastar ponto, usar habilidade)
+  validáveis por quem tem a autoridade; nada de rede ou abstração antecipada.
 
 ---
 

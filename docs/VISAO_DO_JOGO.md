@@ -7,7 +7,11 @@ Identidade, história e mundo. Valores e regras detalhadas: `DECISOES_DESIGN.md`
 Experiência central: **humano à beira de virar monstro.** Você começa humano. O mundo tenta te transformar (mordida, tentação, ritual), e você decide se resiste ou aceita e o que faz com o que se tornou. A sobrevivência é a base. A transformação é o drama que atravessa o jogo.
 
 ## 2. Formato
-- **Modo história cooperativo de 1 a 10 jogadores** (calibrado para 1–4). A sala roda no PC de quem cria, como em Green Hell e The Forest; sem MMO e sem servidor dedicado por enquanto. Rede sujeita a validação técnica.
+**Objetivo central: "APENAS UMA RAÇA SOBREVIVERÁ."** (06/12/2026; substitui "apenas uma espécie". Uma raça pode ter várias espécies aliadas.)
+
+Dois modos (decisão de 06/12/2026; detalhes em `DECISOES_DESIGN.md` A9):
+- **Modo História:** a campanha, jogada **sozinho ou em cooperativo** no mesmo modo (de 1 a 10 jogadores, calibrado para 1–4). Quem cria é o anfitrião e hospeda o mundo, como em Green Hell e The Forest; amigos entram por convite (Steam ou plataforma compatível) ou código, ao criar ou com a campanha em andamento. Rede sujeita a validação técnica.
+- **Multiplayer — MMORPG:** independente da campanha. Mundo online compartilhado, escolha inicial de raça e espécie, um personagem por servidor, narrativa livre com missões opcionais, comércio, construção, invasões e guerra entre raças. Fase futura independente, depois do núcleo e do co-op; formato dos servidores em estudo (preferência atual: **Eras**, que se encerram quando resta uma raça; nada de wipe aprovado). Infraestrutura e modelo comercial não definidos.
 - 3D isométrico realista (ver `DIRECAO_ARTISTICA.md`).
 - Dificuldade da sala: Novato, Intermediário e Expert. Morte permanente opcional (desligada por padrão).
 
@@ -23,15 +27,15 @@ Como vampiro o loop se inverte: sai à noite, volta antes do sol e caça sangue.
 
 ## 5. Por que o jogador continua
 - A tentação concreta da infecção.
-- O **diário**, que mostra o progresso sem nível.
+- O **diário** e a **progressão RPG** (nível, atributos, habilidades, árvores e especializações construídas na jornada; 07/12/2026, `DECISOES_DESIGN.md` A10).
 - As relações: os NPCs lembram, cobram e se vingam.
 - A guerra das raças e os quatro finais.
 - Rejogar com outra origem, especialização ou natureza.
 
 O que diferencia o Afterkin:
 - **Contra DayZ e Zomboid:** a sobrevivência tem arco, e virar monstro abre um segundo jogo.
-- **Contra os MMOs:** não há nível, raridade em cores nem hotbar. Poder é o que você sabe, carrega, é e conhece.
-- **Contra o "escolha sua raça":** a natureza é conquistada ou sofrida no mundo, nunca escolhida num menu.
+- **Sem raridade em cores nem classe fixa.** Há nível e hotbar (07/12/2026), mas o nível nunca torna o veterano invulnerável: poder é também o que você sabe, carrega, é e conhece, e como joga.
+- **Contra o "escolha sua raça":** na campanha, a natureza é conquistada ou sofrida no mundo, nunca escolhida num menu. (No MMORPG a raça e a espécie se escolhem no início: conflito registrado em `DECISOES_DESIGN.md` A9.7.)
 
 ## 6. Identidade do personagem (três eixos)
 - **Origem**, o que você era antes:
@@ -44,8 +48,8 @@ O que diferencia o Afterkin:
 - **Especializações**, o que você aprende jogando:
   - Medicina já existe.
   - Engenharia e Furtividade estão planejadas.
-  - Não há limite fixo; o custo (tempo, reputação, tarefas) é que limita.
-  - **Cada habilidade tem o seu nível**, e o personagem não tem.
+  - Árvores de habilidades obrigam escolhas; o custo (tempo, reputação, tarefas, pontos) limita. Híbridos são possíveis, sem superar o especialista puro.
+  - O personagem tem **nível, XP, pontos de atributo e de habilidade**; cada habilidade também tem o seu grau de domínio, que melhora pela prática (os dois coexistem; A10.8). XP vem de atividades relevantes, não só de matar; o mundo não escala com o nível.
 - **Natureza**, o que você se tornou: humano, ou uma espécie de outra raça.
 - **Gênero** (Homem/Mulher): as falas se ajustam com `{filho/filha}` e `{cidadão/cidadã}`.
 
@@ -59,7 +63,7 @@ Exemplo: *"Enfermeira, Medicina + Furtividade, Vampira que serviu o Ancestral."*
 | **Necróticos** | zumbi, carniçal, esqueleto, múmia | os mortos que levantaram; força, horda | zumbi = ameaça, não jogável |
 | **Bestiais** | lobisomem, homem-tigre (talvez "Bárbaro"), Ratman | gente que virou fera nas matas e esgotos | rato = ameaça, não jogável |
 
-- A guerra é **entre raças**. Espécies da mesma raça são aliadas. Nenhuma natureza é "a melhor": o equilíbrio vem da **troca de acesso**, não de números iguais.
+- A guerra é **entre raças**, e **apenas uma raça sobreviverá**. Espécies da mesma raça são aliadas. Nenhuma natureza é "a melhor": o equilíbrio vem da **troca de acesso**, não de números iguais.
 - Os humanos chamam os vampiros de **"os da noite"**, nunca de "vampiro".
 - Ao se transformar, as especializações humanas ficam adormecidas e surgem as da espécie. Elas podem dar um "eco" (ex.: Medicina → regenera mais rápido).
 - Quem volta a ser humano recupera tudo e ganha um bônus contra a espécie que foi.
@@ -75,7 +79,7 @@ Exemplo: *"Enfermeira, Medicina + Furtividade, Vampira que serviu o Ancestral."*
 - O jogador estava na estrada quando o carro saiu da pista. "Fica comigo, cidadão. Fica comigo..."
 - O **Toné**, guarda da Vila dos Pescadores, achou o carro capotado na estrada da costa com três vampiros rondando. Deu dois tiros para o alto e arrastou o jogador até a caminhonete.
 - O jogador acorda na **enfermaria da Vila**. A primeira fala é "O que aconteceu? Onde estou?".
-- A cutscene provisória cita as quatro raças. A completa (queda do mundo, espécies, militares, resgate de carro) vem quando houver arte.
+- A cutscene provisória cita as quatro raças. A completa (queda do mundo, espécies, militares, resgate de carro) vem quando houver arte. O resgate é **exclusivo da campanha**; o MMORPG terá cutscene própria, só com o contexto do mundo.
 - Quem entra depois na sala também vê a cutscene. Dá para pular a partir de 5 s, segurando ESC por 2 s.
 
 **Ato 1 (missão principal, do grupo):**
@@ -99,7 +103,7 @@ No ato 2, outro NPC (a definir) explica as raças e as espécies.
 
 **A guerra das raças (marcos futuros):**
 - Cada espécie tem uma base com um boss que não renasce; os mini bosses renascem.
-- A **base-mestra** da raça, protegida por um **totem**, só aparece quando caem os bosses de todas as espécies da raça.
+- A **base-mestra** da raça, protegida por um **totem**, só aparece quando caem os bosses de todas as espécies da raça. Ela tem boss próprio, e a destruição do totem mestre extingue a raça. Espécies da mesma raça cooperam e pedem reforços; bases de jogadores podem ser invadidas (A9).
 - Profanos no MVP: o ninho do **Vampiro Ancestral**. Humanos: a fortaleza dos militares, com um comandante.
 
 **Os quatro finais** (sem tela de fim: depois do epílogo o mundo continua):

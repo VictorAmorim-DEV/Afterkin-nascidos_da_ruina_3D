@@ -89,6 +89,7 @@ res://
 - **Teste:** `tests/_teste_<sistema>.gd` para cada sistema de `core/` e `ponte/`.
 
 ## 5. Multiplayer (o que a estrutura já garante)
+> Vale para o co-op da campanha (anfitrião) e servirá de base ao MMORPG (servidor), decidido em 06/12/2026 (`DECISOES_DESIGN.md` A9). Nada de rede ou MMORPG se cria antes do marco dele.
 - O estado do mundo e de cada personagem vive em `core/`, em forma de dicionário serializável. É o que o host sincroniza.
 - O corpo (`entidades/`) aplica intenções: o controlador local lê `Controles` e um controlador de rede vem depois. O corpo não sabe de onde a intenção veio.
 - `rede/` depende de `core`/`ponte`, e nunca o contrário.

@@ -139,6 +139,32 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ✅ Forward+ mantido como renderizador principal experimental; perfis seguem configuráveis. Os números do benchmark são referência inicial, não o desempenho do jogo final.
 - 💭 Revisar os valores dos perfis no benchmark final (02.7), com carga representativa.
 
+## Modos de jogo, cooperativo e MMORPG (decisões do Victor de 06/12/2026; só documentadas — `DECISOES_DESIGN.md` A9)
+- ✅ Documentado: dois modos (Modo História com cooperativo integrado; Multiplayer — MMORPG), "apenas uma raça sobreviverá", menu principal e submenus, fluxos e tela de seleção do MMORPG, bases/bosses/totem mestre, comércio, morte no MMORPG, ESC e pausa, gráficos futuros, arquitetura futura.
+- ✅ **Conflitos da A9.7 resolvidos pelo Victor (07/12/2026, A10.1)** — histórico: escolha de raça no MMORPG × "contra o escolha sua raça"; humano sem espécie; naturezas jogáveis no MMORPG; em que marco entra o MMORPG (servidor 24 h e PvP estão fora do escopo); "sem nível/hotbar" no MMORPG; cutscene de quem entra depois; campanha sem o anfitrião; raça extinta no MMORPG; onde fica o menu principal (02.5C ou 02.5E).
+- ⬜ **Co-op da campanha (antes do M3D-06):** limite definitivo (10 como objetivo); conexão, descoberta de sessões e retransmissão; persistência dos convidados; entrada narrativa em campanha em andamento; desconexões; transformação e alianças entre participantes.
+- ⬜ **MMORPG (sem marco):** infraestrutura, hospedagem, capacidade, modelo comercial; renascimento de bosses, janelas de invasão, proteção offline, extinção e destino dos extintos, fim/reinício de servidores, temporadas, equilíbrio de população; mercados negros (segurança, neutralidade, economia, taxas, NPCs, lugares); morte (saque entre aliados, habilidades, respawn, duração dos cadáveres); especializações na seleção de personagem.
+- ⬜ **Adaptar depois** o que conflitar com "apenas uma raça sobreviverá" e com os dois modos, sistema a sistema, quando cada um for implementado (sem reescrever o histórico).
+- ⬜ **Arquitetura futura (marcos apropriados, sem antecipar):** separar campanha local, co-op hospedado e MMORPG; autoridade do anfitrião/servidor; sincronização (entidades, combate, inventários, equipamentos, estruturas); IDs persistentes (personagens, servidores, itens, estruturas); persistência; validação de ações; anti-trapaça e anti-duplicação; testes de desempenho e escala.
+- ⬜ **Gráficos (M3D-04 em diante):** Baixo, Médio, Alto, Ultra e Personalizado, ajuste individual por recurso; só opções com efeito real.
+
+## M3D-02.5C — requisitos (06/12/2026; a 02.5C só começa quando o Victor mandar)
+- ⬜ Menu ESC: na campanha **solo offline** pausa o mundo (é o único modo que existe hoje). Deixar a estrutura pronta para, no co-op e no MMORPG, abrir sem pausar, sem criar botões falsos agora.
+- ⬜ Nada de opções do co-op (convidar, código, anfitrião) ainda: entram com o M3D-06.
+- ⬜ Configurações: só o que já tem efeito real (perfis gráficos atuais, escala da interface 80–150%, controles, áudio se houver). Ultra e Personalizado ficam para quando existirem recursos para ajustar.
+- ⬜ Diário (caderno), painel DEV (Ctrl+F5) e diagnósticos preservados, como já previsto.
+- ⬜ Menu principal (Modo História · Multiplayer · Configurações · Créditos · Sair, com submenus da A9.1): **entra na 02.5C** (A10.1). O que depende de criação de personagem, salvamento, co-op ou MMORPG fica visível e desligado. Nada fictício.
+- ⬜ Nada da progressão RPG na 02.5C.
+
+## Progressão RPG (decisões do Victor de 07/12/2026; só documentadas — `DECISOES_DESIGN.md` A10)
+- ✅ Documentado: progressão híbrida compartilhada entre os modos, atributos propostos (FOR, DES, CON, AGI, INT, PER), especializações, habilidades em F1–F4, balanceamento assimétrico, transformação × progressão, Eras em estudo, Novo Jogo+ em estudo.
+- ✅ Conflitos da A10.8 resolvidos e distribuição nos marcos aprovada (07/12/2026, A10.9).
+- ⬜ **02.5E:** salvamento versionado e com migração para a progressão futura, sem campos fictícios.
+- ⬜ **M3D-03:** núcleo mínimo da progressão + testes de balanceamento; decidir lá: valores e curvas de XP, fontes específicas, pontos iniciais (livres, da origem ou só por evolução), fórmula do status efetivo, níveis/dificuldade das regiões do Ato 1, antiexploração básica.
+- ⬜ **M3D-06:** progressão no co-op (autoridade, sincronização, persistência); ajuste de bosses/eventos pelo número de participantes.
+- ⬜ **M3D-07:** redistribuição de pontos e troca de especialização (item 1); transformação × progressão (marco 4); balanceamento entre raças (marco 5).
+- ⬜ Pendentes de design: fórmulas, pontos, limites, efeitos, nível máximo, lista de habilidades e árvores, conversão na transformação, proteção por diferença de nível, espécies jogáveis uma a uma, formato do MMORPG (A10.7).
+
 ## M3D-02 — próximas subetapas
 - ✅ 02.2 aprovada (ver a seção abaixo).
 - ✅ 02.3 aprovada (`ad57914`).

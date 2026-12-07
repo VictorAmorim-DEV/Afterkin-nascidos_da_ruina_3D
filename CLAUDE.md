@@ -1,6 +1,6 @@
 # Afterkin: Nascidos da Ruína (versão 3D)
 
-RPG de sobrevivência cooperativo (1 a 10 jogadores), 3D isométrico realista, em Godot 4.7. Pitch: *"Um RPG de
+RPG de sobrevivência, 3D isométrico realista, em Godot 4.7. Dois modos (06/12/2026): **Modo História** (campanha solo ou cooperativa, 1 a 10 jogadores, hospedada pelo anfitrião) e **Multiplayer — MMORPG** (futuro, sem marco). Objetivo central: **apenas uma raça sobreviverá** (`docs/DECISOES_DESIGN.md` A9). Pitch: *"Um RPG de
 sobrevivência em que o mundo lembra do que você fez, e quer te transformar no monstro que você jurou combater."*
 
 Este projeto recomeça em 3D o que o Afterkin 2D já provou. O 2D fica intacto e serve de referência, sem nunca ser alterado:

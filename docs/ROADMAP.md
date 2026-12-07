@@ -30,9 +30,9 @@ Subetapas internas (decididas pelo Victor em 30/11/2026; o escopo oficial do mar
 - **02.5** Interfaces, HUD, salvamento e fluxo do personagem, em etapas aprovadas pelo Victor (02/12/2026), nesta ordem:
   - **02.5A** ✅ `d5a8907` (aprovada integralmente em 03/12/2026, 579 verificações; revisões do playtest: escala, margens de 32 px, legibilidade, escala da interface 80–150% com 100% como padrão e teclas DEV em Ctrl+F5…F10) Identidade visual e HUD: tema reutilizável, barras por espécie, condições, minimapa com bússola, relógio e temperatura, equipamento, atalhos 1–8 e habilidades F1–F4 (espaços).
   - **02.5B** ✅ `63f8ef0` (aprovada integralmente em 04/12/2026 após o playtest final: revisão visual, revisões 2 a 5 e a correção do alvo da tecla E; 794 verificações) Inventário e fabricação visuais (slots, ícones, arrastar, dividir, contêineres, atalhos ligados à mochila e arrastados direto na HUD, dica flutuante, armazenamento "chão + contêineres", mochilas provisórias de 15/20/27/40 espaços, I/Tab, posição exata, auto-organizar, vestir mochila do chão, desequipar direto para contêiner/chão, ícones de armazenamento como destino, soltar fora da janela, Shift + arrastar, fabricar em quantidade) e alvo único da tecla E (distância até a borda, direção, prioridade contextual).
-  - **02.5C** Menu ESC, configurações, diário (caderno), painel DEV (F5), diagnósticos preservados.
+  - **02.5C** Menu ESC, configurações, diário (caderno), painel DEV (F5), diagnósticos preservados. Requisitos vindos das decisões de 06/12/2026 (modos de jogo) em `PENDENCIAS.md` ("M3D-02.5C — requisitos"): ESC pausa só na campanha solo offline; configurações só com o que tem efeito real; **menu principal entra aqui** (opções sem sistema visíveis e desligadas; A10.1).
   - **02.5D** Criação do personagem (espécie, gênero, origem, kit).
-  - **02.5E** Salvamento e carregamento (3 espaços, versionado, escrita segura, mundo × personagens, itens no chão e estruturas da partida).
+  - **02.5E** Salvamento e carregamento (3 espaços, versionado, escrita segura, mundo × personagens, itens no chão e estruturas da partida). Versionado e com migração para receber depois a progressão RPG, sem campos fictícios (A10.9).
   - **02.5F** Morte e renascimento (regras do 2D, mochila no corpo, cama).
   - **02.5G** Integração e validação (regressão, resoluções, desempenho).
 - **02.6** Ciclo solar: sol/lua e WorldEnvironment das 6 fases, ligados ao relógio da 02.2.
@@ -51,6 +51,7 @@ Escopo oficial do marco:
 **Ferramenta paralela — Afterkin World Editor (AWE):** editor do mundo dentro da Godot, arquitetura e cronograma **aprovados** em 02/12/2026 (`ROADMAP_AWE.md`). AWE-00 depois do M3D-02; AWE-01 no começo do M3D-03, com marcadores básicos, para montar a Vila dos Pescadores e o ato 1 já no AWE desde os blocos cinza. Os módulos acompanham os marcos abaixo sem mudar o escopo deles.
 
 ## M3D-03 — Ato 1 inteiro em blocos cinza (o jogo de verdade, sem arte)
+- **Progressão RPG, núcleo mínimo** (A10.9): níveis, XP, pontos de atributo e de habilidade, aprendizado pela prática, primeiras habilidades em F1–F4; testes de balanceamento desde já. Sem escala global dos inimigos.
 - Vila dos Pescadores em blocos: muro, 2 portões, torres, casas, enfermaria, praça, fogueira, mural.
 - O ninho, a estrada da costa e o Santuário do Sol.
 - NPCs com navegação e rotina; comunidades, conversas, reputação, escambo, simulação, Medicina, vida na comunidade, portaria, vigilância, consequências.
@@ -64,6 +65,7 @@ Escopo oficial do marco:
 - **Playtest do ato 1 em 3D.** Ele substitui ou complementa o 3.8, conforme a resposta à A6.1.
 
 ## M3D-04 — Fatia visual (decide o visual e o orçamento)
+- Animações e efeitos audiovisuais das primeiras habilidades (A10.9).
 - A rua da Vila com arte final: muro, portões, torres, casas, carros, postes, mato.
 - Um humano e um vampiro animados.
 - Pipeline avançado de personagens no Blender: rig padrão e retarget, biblioteca de animações, roupas modulares, bake de texturas PBR (ver `PIPELINE_BLENDER.md` e `PENDENCIAS.md`).
@@ -71,7 +73,7 @@ Escopo oficial do marco:
 - Área de equipamento do inventário: trocar a silhueta provisória pelo personagem 3D real com roupas, mochila e equipamentos visíveis (pré-visualização econômica; ver `DECISOES_DESIGN.md`, revisão 4 da 02.5B).
 - Luz das 6 fases.
 - **Teste de desempenho:** a noite do ataque com 15 vampiros e 7 NPCs, na meta de `PADRAO_TECNICO.md` §5.
-- Presets Baixo, Médio e Alto no menu.
+- Presets Baixo, Médio e Alto no menu. Depois: Ultra e Personalizado, com ajuste individual de cada recurso (só o que tiver efeito real; `DECISOES_DESIGN.md` A9).
 - Aprovação do Victor do estilo realista mid-poly.
 
 ## M3D-05 — Mundo
@@ -83,28 +85,44 @@ Escopo oficial do marco:
 - Calibrar as distâncias que dependiam do tamanho do mapa (A4).
 
 ## M3D-06 — Teste de rede
+- Autoridade do anfitrião, sincronização e persistência da progressão RPG no co-op (A10.9).
+- Cooperativo **integrado ao Modo História** (não é um modo separado): o anfitrião hospeda a campanha.
 - Sala no host (ENet), 2 a 4 jogadores.
-- Depois Epic Online Services (lobby, amigos, retransmissão), código da sala e convite da Steam.
+- Depois Epic Online Services (lobby, amigos, retransmissão), **código de convite** (mostrado e copiável no menu da sessão) e convite da Steam; entrar numa campanha já em andamento; "Entrar com código" no menu do Modo História.
+- Menu ESC do co-op: não pausa; convidar amigos, informações da partida, código, copiar, anfitrião.
+- Pendentes a decidir antes: limite definitivo, persistência dos convidados, entrada narrativa de quem chega depois, desconexões, transformação e alianças entre os participantes (A9.4).
 - Configurações da sala; caído e reanimação.
 - Medir 10 jogadores.
 
 ## M3D-07 — Marcos de design que faltam (no 3D)
-1. **Níveis de habilidade** (hobbies e trabalhos dão nível; a missão do mestre dá o máximo). Trabalhos com algo para fazer (💭).
+1. **Níveis de habilidade** (hobbies e trabalhos dão nível; a missão do mestre dá o máximo). Trabalhos com algo para fazer (💭). **Aprovado em 07/12/2026: passa a "progressão RPG": árvores de habilidades, missões de especialização, especializações avançadas e híbridas; níveis do personagem e das habilidades coexistem** (`DECISOES_DESIGN.md` A10).
 2. **Etapa 2b:** Mangue Vermelho (Assassinos), Vila Nova da Serra, Rancho do Cânion, Lago da Águia; skill `afterkin-npc`.
 3. **Marco 4 — vida de vampiro:**
    - sangue, sol, território vampírico, Furtividade, ecos das especializações e bônus ao voltar a ser humano;
    - trégua de 2 dias com o amigo que virou, e cativo;
-   - NPC mordido vira em 24 h.
+   - NPC mordido vira em 24 h;
+   - habilidades biológicas e transformação × progressão RPG (A10.9).
 4. **Marco 5 — guerra das raças:**
    - bases e bosses por espécie, base-mestra com totem, Ancestral e fortaleza humana;
-   - ritual, os quatro finais e raça extinta;
-   - o NPC do ato 2.
+   - ritual, os quatro finais e raça extinta ("apenas uma raça sobreviverá"; base mestra com boss próprio, totem mestre, reforços entre espécies aliadas);
+   - o NPC do ato 2;
+   - balanceamento aprofundado entre raças e espécies (A10.9).
 5. **Marco 6 — base e cercos:** construção, Engenharia, cercos noturnos, cela de quarentena.
 6. **Cutscene completa de abertura**, com arte.
 
+## Progressão RPG (decisão de 07/12/2026; distribuição aprovada)
+- Nível, XP, atributos, pontos de habilidade, habilidades em F1–F4, árvores e especializações (`DECISOES_DESIGN.md` A10). Nada se implementa antes do marco.
+- Aprovado: núcleo mínimo e testes de balanceamento no **M3D-03**; animações no **M3D-04**; autoridade e sincronização no **M3D-06**; árvores e especializações no **M3D-07 item 1**; biologia e transformação no **marco 4**; balanceamento entre raças no **marco 5**; PvP e Eras na fase MMORPG.
+
+## Multiplayer — MMORPG (fase futura independente; sem numeração)
+- Modo independente da campanha, já aprovado como conceito (`DECISOES_DESIGN.md` A9): servidores com um personagem por jogador, seleção de personagem com o personagem 3D real e "Acordar", escolha de raça e espécie, comércio, invasões, guerra entre raças, morte com cadáver saqueável.
+- **Fase futura independente** (07/12/2026), depois do núcleo e do co-op validados; roadmap próprio só então. Formato dos servidores em estudo (Eras preferidas; A10.5).
+- **Não entra em nenhum marco atual.** Quando e como (infraestrutura, hospedagem, capacidade, modelo comercial) são decisões do Victor (A9.4, A9.7).
+- Até lá, o desenvolvimento segue na fundação e na campanha, sem antecipar rede nem abstrações.
+
 ## Fora do escopo por enquanto
-- Servidor dedicado 24 h.
-- PvP fora dos casos da guerra das raças.
+- Servidor dedicado 24 h (necessário para o MMORPG; ver acima).
+- PvP fora dos casos da guerra das raças (o MMORPG terá guerra entre raças; ver acima).
 - Bestiais e Necróticos jogáveis.
 - Estações do ano.
 - Sistemas novos de veículo.
