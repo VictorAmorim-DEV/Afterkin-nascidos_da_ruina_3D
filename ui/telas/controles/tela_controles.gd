@@ -1,7 +1,10 @@
 class_name TelaControles
 extends CanvasLayer
-## Tela provisória de controles (abre com a ação "menu", ESC por padrão). Pausa o jogo enquanto está aberta.
-## Clique numa tecla, aperte a nova (tecla ou botão do mouse). ESC cancela. O menu completo vem no M3D-02 e reaproveita isto.
+## Tela provisória de controles. Desde a 02.5C1 abre pelas Configurações (menu principal e menu de pausa); sozinha
+## (cena de benchmark) ainda abre com a ação "menu" (ESC). Pausa o jogo se ninguém pausou antes e só despausa o que pausou.
+## Clique numa tecla, aperte a nova (tecla ou botão do mouse). ESC cancela a troca. A tela completa é da 02.5C2.
+
+signal fechou
 
 ## Só as ações que já fazem algo neste marco. As outras continuam com as teclas do 2D, guardadas no arquivo.
 const ACOES_VISIVEIS: Array[String] = ["move_up", "move_down", "move_left", "move_right", "run", "crouch", "prone", "jump",
@@ -10,6 +13,7 @@ const ACOES_VISIVEIS: Array[String] = ["move_up", "move_down", "move_left", "mov
 var _botoes: Dictionary = {}       ## ação -> Button
 var _esperando: String = ""        ## ação que espera a tecla nova
 var _aviso: Label
+var _pausou: bool = false
 
 
 func _ready() -> void:
@@ -25,13 +29,17 @@ func abrir() -> void:
 	_esperando = ""
 	_aviso.text = "Clique numa tecla para trocar."
 	_atualizar_botoes()
+	_pausou = not get_tree().paused
 	get_tree().paused = true
 
 
 func fechar() -> void:
 	visible = false
 	_esperando = ""
-	get_tree().paused = false
+	if _pausou:
+		get_tree().paused = false
+	_pausou = false
+	fechou.emit()
 
 
 func _input(evento: InputEvent) -> void:
@@ -58,6 +66,8 @@ func _input(evento: InputEvent) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	if has_meta("embutida"):                  # dentro das Configurações: o ESC é do menu que abriu
+		return
 	if evento.is_action_pressed("menu"):
 		if visible:
 			fechar()
@@ -105,7 +115,7 @@ func _montar() -> void:
 	restaurar.pressed.connect(_restaurar)
 	linha.add_child(restaurar)
 	var sair := Button.new()
-	sair.text = "Voltar ao jogo (ESC)"
+	sair.text = "Voltar (ESC)"
 	sair.pressed.connect(fechar)
 	linha.add_child(sair)
 

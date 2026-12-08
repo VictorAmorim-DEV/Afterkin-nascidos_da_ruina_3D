@@ -1,0 +1,10 @@
+{
+	"_nota": "Créditos do menu principal (M3D-02.5C1). Só informações reais registradas no projeto; acrescentar seções aqui, sem mexer no código.",
+	"secoes": [
+		{"titulo": "Afterkin: Nascidos da Ruína", "linhas": ["Um projeto de Victor (VictorAmorim-DEV)."]},
+		{"titulo": "Desenvolvimento", "linhas": ["Programação com a assistência do Claude (Anthropic)."]},
+		{"titulo": "Tecnologia", "linhas": ["Godot Engine 4.7 (licença MIT).", "Jolt Physics (licença MIT)."]},
+		{"titulo": "Arte provisória", "linhas": ["Ícones da interface: Afterkin 2D (próprios).", "Fundo do menu: arte-chave interna do projeto (vila costeira), provisória."]},
+		{"titulo": "Música provisória", "linhas": ["Trilha do menu composta e sintetizada pelo próprio projeto (sem amostras de terceiros)."]}
+	]
+}

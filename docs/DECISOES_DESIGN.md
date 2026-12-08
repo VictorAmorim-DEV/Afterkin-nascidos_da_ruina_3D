@@ -279,6 +279,53 @@ Referência: Ref. 20 Rev. 02 + imagens complementares do Victor (só inspiraçã
   - **Meta:** a Vila dos Pescadores e o ato 1 montados no AWE desde os blocos cinza.
   - **Pendente:** Terrain3D × sistema próprio, por avaliação técnica e benchmark.
 
+### Menu principal e menu de pausa (M3D-02.5C1, 07/12/2026; aguardando aprovação)
+- **Tela inicial** = menu principal (`ui/telas/menu_principal/`). Estrutura da A9.1: Modo História · Multiplayer ·
+  Configurações · Créditos · Sair. AFTERKIN, "Nascidos da Ruína", "Apenas uma raça sobreviverá.", opções à esquerda,
+  versão de desenvolvimento discreta (`application/config/version`).
+- **Bloqueadas, com o motivo na nota:** Continuar/Carregar (02.5E), Novo jogo (02.5D), Entrar com código (M3D-06),
+  as três do Multiplayer (fase MMORPG); na pausa, Salvar/Carregar (02.5E) e Convidar amigos (M3D-06). Nada fictício.
+- **Acesso DEV (refinamento):** "Novo jogo · DEV" dentro do Modo História, logo abaixo do "Novo jogo" bloqueado,
+  com a marca DEV e a nota "sem criação de personagem nem salvamento". Só existe em build de depuração
+  (`Dev.ativo()`); no lançamento não aparece e o "Novo jogo" segue bloqueado. O botão do canto saiu. Continua
+  valendo `-- --cena-teste` e rodar a cena direto no editor.
+- **M3D-02.5C1 concluída (08/12/2026):** o Victor aprovou os menus, a pausa, a hierarquia do ESC e o fluxo DEV. O fundo rev. 4 (com o vento mais forte na vegetação e no capim) fica como solução **provisória**, e não como referência audiovisual definitiva: o vídeo em loop é a solução intermediária preferencial e o cenário 3D, a definitiva (`docs/ESPEC_FUNDO_MENU.md`). Sem novos refinamentos artísticos nesta etapa.
+- **Identidade do menu (rev. 4, playtest de 07/12/2026; PROVISÓRIO):** a vila costeira como CENÁRIO VIVO, sem
+  criaturas. As presenças da rev. 3 (olhos na janela e sob o carro, lanterna da torre, urubus) foram rejeitadas como
+  truques sem corpo e retiradas; com a arte atual (uma imagem só) não há como fazer personagens vivos convincentes, e
+  a regra é: sem arte própria, sem presença improvisada. Os zumbis que já estão na arte ficam. Um vento só, a brisa
+  do mar (de cima à direita para baixo à esquerda), move tudo de forma coerente (`menu_fundo.gdshader`): folhagem,
+  palmeiras e mato balançando com rajadas que atravessam a cena e folhas tremulando; pano vermelho da torre e lona da
+  barraca ondulando presos pela borda de cima; papéis soltos rolando pela rua nas rajadas, com sombra e a luz do chão;
+  chama de verdade no tambor (língua de fogo inclinada pelo vento), luz pulsando no entorno, fumaça que sobe e deita,
+  brasas levadas para a esquerda; mar ondulando com brilhos correndo para a praia e névoa sobre ele; neblina baixa em
+  duas camadas; sombras de nuvens passando; câmera lenta (deriva ~2% e aproximação, `MenuPrincipal.camera_em`) e
+  parallax. Hash de ruído sem seno (o de seno fazia blocos retangulares na neblina). Desligar a animação congela
+  tudo. Medido na GTX 1650 a 1080p sem vsync: ~3,1 ms por quadro (~320 fps). Logo mantido.
+- **Trilha do menu (refinamento rev. 2):** PROVISÓRIA, composta e sintetizada pelo projeto
+  (`tools/menu/gerar_trilha_menu.py`), sem nenhum material de terceiros. A rev. 1 não foi ouvida no playtest: a
+  energia ficava quase toda abaixo de 200 Hz (drones graves), que alto-falante de notebook não reproduz, e tocava a
+  -9 dB. A rev. 2 vive nos médios: acordes lentos em lá menor (pad), melodia esparsa de sino distante, vento médio,
+  grave só de base, reverberação; laço de 96 s; RMS -18 dBFS; volume do player -4 dB. Toca num player filho da
+  raiz, em laço por `AudioStreamPlaylist`, com fade de entrada (3 s) e de saída (0,4 s, que interrompe o de entrada).
+  Sair e fechar a janela param a música antes de fechar; sem janela (`--headless`) ela não toca. Diagnóstico de
+  áudio DEV no menu: Ctrl+F8 (faixa, posição, laço, volumes, bus, mudo, sinal no bus, driver e saída). A C2 traz o
+  volume de música. Opções de trilha definitiva em `PENDENCIAS.md`.
+- **ESC:** a ação "menu" (trocável). Quem está por cima fecha primeiro: menu de contexto → menu do E →
+  inventário/fabricação → (jogo livre) abre a pausa; na pausa: confirmação → tela de configurações aberta →
+  submenu → volta ao jogo. Ordem garantida pela posição do `MenuPausa` na cena (antes do inventário e do menu do E).
+- **Pausa:** `get_tree().paused` (só a campanha solo offline existe): relógio, física/gravidade, movimento,
+  necessidades, fôlego, descanso, doenças, incubação, efeitos, fogueiras e temperatura param; nada acumula e a
+  retomada não dá salto. Ainda não há NPCs nem inimigos 3D; quando vierem, rodam por quadro e param igual.
+  Futuro: co-op online e MMORPG abrem o menu sem pausar (`MenuPausa._deve_pausar()`).
+- **Configurações (até a C2):** gráficos (tela de perfis do 02.1), controles (troca de teclas) e escala da
+  interface 80–150%, em `PainelConfiguracoes`, usado nos dois menus. A tela de controles saiu da cena de testes
+  (abria com ESC); a do benchmark continua como era.
+- **Escala nos menus:** a da interface, limitada a 720 px lógicos de altura (1366×768 a 150% fica em ~107%).
+- **Confirmação** para voltar ao menu e sair do jogo durante a partida, avisando que a sessão de teste será perdida
+  (sem salvamento). A 02.5E troca o aviso por "salvar antes de sair". No menu principal, Sair fecha direto.
+- **Créditos** em `data/ui/creditos.json`, só com informação real.
+
 ### Notas sobre trechos da Parte B que o 3D já não segue
 - "1 tile = 64 u, 1 metro = 49,48 u", chunks de 1024 u, `IsoMath`, sprites, `CanvasModulate`: são do motor 2D. No 3D tudo é em **metros**.
 - "Uma única cidade da ilha e o entorno" (§12) e os lugares de início e respawn padrão (Q55): revisar quando o mapa menor for aprovado.

@@ -148,12 +148,29 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ⬜ **Arquitetura futura (marcos apropriados, sem antecipar):** separar campanha local, co-op hospedado e MMORPG; autoridade do anfitrião/servidor; sincronização (entidades, combate, inventários, equipamentos, estruturas); IDs persistentes (personagens, servidores, itens, estruturas); persistência; validação de ações; anti-trapaça e anti-duplicação; testes de desempenho e escala.
 - ⬜ **Gráficos (M3D-04 em diante):** Baixo, Médio, Alto, Ultra e Personalizado, ajuste individual por recurso; só opções com efeito real.
 
-## M3D-02.5C — requisitos (06/12/2026; a 02.5C só começa quando o Victor mandar)
-- ⬜ Menu ESC: na campanha **solo offline** pausa o mundo (é o único modo que existe hoje). Deixar a estrutura pronta para, no co-op e no MMORPG, abrir sem pausar, sem criar botões falsos agora.
-- ⬜ Nada de opções do co-op (convidar, código, anfitrião) ainda: entram com o M3D-06.
-- ⬜ Configurações: só o que já tem efeito real (perfis gráficos atuais, escala da interface 80–150%, controles, áudio se houver). Ultra e Personalizado ficam para quando existirem recursos para ajustar.
+## M3D-02.5C — requisitos (06/12/2026) e etapas (07/12/2026: C1 menus, C2 configurações, C3 diário, C4 painel DEV e validação)
+- ✅ **C1 — menu principal e menu de pausa** concluída e aprovada pelo Victor em 08/12/2026 (commit `C1HASH`) (`DECISOES_DESIGN.md`, "Menu principal e menu de pausa"; `tests/_teste_menus.gd`, 78 verificações; capturas `tests/util/captura_menus.gd`).
+- ✅ **C1 — refinamento rev. 4** (07/12/2026): cenário vivo sem criaturas (vento coerente na vegetação e nos panos, papéis na rua, chama, fumaça, brasas, mar, neblina, sombras de nuvens, câmera lenta); presenças improvisadas retiradas; trilha rev. 2 e logo mantidos. Vegetação e capim do chão com vento mais forte (08/12/2026). Aprovado como fundo **provisório** (não é a referência audiovisual definitiva).
+- ⬜ **Trilha definitiva do menu (decisão do Victor):** a provisória é própria. Opções de fonte legal, sempre conferindo a licença na página da faixa no dia do download e guardando cópia dela:
+  - CC0 / domínio público, sem crédito obrigatório: FreePD.com; OpenGameArt.org filtrando só CC0.
+  - CC BY 4.0, com crédito: incompetech.com (Kevin MacLeod). Crédito: "“Título” Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0".
+  - Pixabay Music (licença própria do Pixabay, sem crédito obrigatório): conferir as restrições e o risco de Content ID antes.
+  - Encomendar uma trilha original (direitos cedidos por contrato).
+- ⬜ **Fundo do menu: caminhos (08/12/2026, direção do Victor; detalhes em `docs/ESPEC_FUNDO_MENU.md`):**
+  - ✅ atual e provisório: rev. 4 (cenário vivo por shader), que também é o fallback; sem novos personagens nem truques;
+  - ⬜ **intermediário preferencial:** vídeo cinematográfico em loop, produzido fora do projeto. A integração está avaliada:
+    `VideoStreamPlayer` com Ogg Theora (`.ogv`), loop, sem áudio e fallback estático. **Não implementar antes de o vídeo existir**;
+  - ⬜ **definitivo:** cenário 3D real do Afterkin, depois dos assets dos marcos de arte;
+  - 💭 alternativa opcional: arte 2D em camadas (especificação guardada).
+- ⬜ Logo desenhado definitivo (troca só o nó do logo).
+- ⬜ C2, C3 e C4: só quando o Victor mandar.
+- ⬜ (C2) Volume da música (barramento próprio da trilha) na tela de configurações.
+- ⬜ (C2) Opção de desativar as animações do menu (o shader congela, as brasas param e o vídeo futuro cai para a imagem estática); `definir_animacao` já existe.
+- ✅ (C1) Menu ESC: na campanha **solo offline** pausa o mundo (é o único modo que existe hoje). Deixar a estrutura pronta para, no co-op e no MMORPG, abrir sem pausar, sem criar botões falsos agora.
+- ✅ (C1) Co-op: "Convidar amigos" (pausa) e "Entrar com código" (Modo História) visíveis e bloqueados, como o Victor pediu em 07/12/2026; funcionam no M3D-06.
+- 🔄 (C1 acesso; C2 tela completa) Configurações: só o que já tem efeito real (perfis gráficos atuais, escala da interface 80–150%, controles, áudio se houver). Ultra e Personalizado ficam para quando existirem recursos para ajustar.
 - ⬜ Diário (caderno), painel DEV (Ctrl+F5) e diagnósticos preservados, como já previsto.
-- ⬜ Menu principal (Modo História · Multiplayer · Configurações · Créditos · Sair, com submenus da A9.1): **entra na 02.5C** (A10.1). O que depende de criação de personagem, salvamento, co-op ou MMORPG fica visível e desligado. Nada fictício.
+- ✅ (C1) Menu principal (Modo História · Multiplayer · Configurações · Créditos · Sair, com submenus da A9.1): **entra na 02.5C** (A10.1). O que depende de criação de personagem, salvamento, co-op ou MMORPG fica visível e desligado. Nada fictício.
 - ⬜ Nada da progressão RPG na 02.5C.
 
 ## Progressão RPG (decisões do Victor de 07/12/2026; só documentadas — `DECISOES_DESIGN.md` A10)

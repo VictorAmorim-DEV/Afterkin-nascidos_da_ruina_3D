@@ -2,6 +2,9 @@ class_name TelaGraficos
 extends CanvasLayer
 ## Tela provisória de gráficos (ação "graficos", Ctrl+F6). Perfis Baixo/Médio/Alto e cada opção à mão.
 ## Muda só quando o jogador clica; mostra o que o renderizador atual não suporta. No laboratório, roda o benchmark.
+## Desde a 02.5C1 também abre pelas Configurações (embutida: sem o atalho próprio, ESC é do menu que abriu).
+
+signal fechou
 
 const ROTULOS: Dictionary = {
 	"sombras": "Sombras", "escala_render": "Escala de renderização", "modo_escala": "Modo de escala",
@@ -25,7 +28,19 @@ func _ready() -> void:
 	visible = false
 
 
+func abrir() -> void:
+	visible = true
+	_atualizar()
+
+
+func fechar() -> void:
+	visible = false
+	fechou.emit()
+
+
 func _unhandled_input(evento: InputEvent) -> void:
+	if has_meta("embutida"):
+		return
 	if evento.is_action_pressed("graficos"):
 		visible = not visible
 		if visible:
@@ -72,6 +87,12 @@ func _montar() -> void:
 	_botao_bench.text = "Rodar benchmark padronizado"
 	_botao_bench.pressed.connect(_rodar_benchmark)
 	caixa.add_child(_botao_bench)
+	var voltar := Button.new()
+	voltar.name = "Voltar"
+	voltar.text = "Voltar (ESC)"
+	voltar.visible = has_meta("embutida")
+	voltar.pressed.connect(fechar)
+	caixa.add_child(voltar)
 
 
 func _texto(v: Variant) -> String:

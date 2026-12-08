@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://entidades/jogador/jogador.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://mundo3d/camera/camera_rig.tscn" id="4"]
 [ext_resource type="Script" path="res://ui/hud/monitor_desempenho.gd" id="5"]
-[ext_resource type="Script" path="res://ui/telas/controles/tela_controles.gd" id="6"]
+[ext_resource type="Script" path="res://ui/telas/pausa/menu_pausa.gd" id="6"]
 [ext_resource type="Script" path="res://mundo3d/ambiente/tempo_mundo.gd" id="7"]
 [ext_resource type="Script" path="res://ui/hud/diagnostico_personagem.gd" id="8"]
 [ext_resource type="Script" path="res://ui/telas/inventario/tela_inventario.gd" id="9"]
@@ -38,7 +38,7 @@ alvo = NodePath("../Jogador")
 [node name="MonitorDesempenho" type="CanvasLayer" parent="."]
 script = ExtResource("5")
 
-[node name="TelaControles" type="CanvasLayer" parent="."]
+[node name="MenuPausa" type="CanvasLayer" parent="."]
 script = ExtResource("6")
 
 [node name="DiagnosticoPersonagem" type="CanvasLayer" parent="."]

@@ -6,3 +6,5 @@ Todo arquivo de arte que entra no projeto é registrado aqui antes do commit. O 
 |---|---|---|---|---|
 | `assets/modelos/_teste/barril_teste` | gerado por tools/blender/teste_pipeline.py | Afterkin (teste) | própria (teste) | 2026-11-29 |
 | `assets/ui/icones/icone_*.png` (23) | cópia dos ícones do Afterkin 2D (`assets/ui/icons`) | Afterkin (projeto 2D) | própria | 2026-12-02 |
+| `assets/ui/fundos/menu_fundo_provisorio.png` | cópia de `docs/referencias/3d/01_mundo/arte_chave_vila_costeira.png` (biblioteca de referências do projeto) | referência artística do Victor | uso interno provisório (fundo do menu até o cenário 3D; trocar antes de qualquer distribuição) | 2026-12-07 |
+| `assets/audio/musica/menu_trilha_provisoria.wav` | sintetizada do zero por `tools/menu/gerar_trilha_menu.py` (sem amostras de terceiros) | Afterkin (gerada pelo projeto) | própria | 2026-12-07 |
