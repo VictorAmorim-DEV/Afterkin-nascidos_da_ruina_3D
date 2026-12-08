@@ -149,7 +149,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ⬜ **Gráficos (M3D-04 em diante):** Baixo, Médio, Alto, Ultra e Personalizado, ajuste individual por recurso; só opções com efeito real.
 
 ## M3D-02.5C — requisitos (06/12/2026) e etapas (07/12/2026: C1 menus, C2 configurações, C3 diário, C4 painel DEV e validação)
-- ✅ **C1 — menu principal e menu de pausa** concluída e aprovada pelo Victor em 08/12/2026 (commit `C1HASH`) (`DECISOES_DESIGN.md`, "Menu principal e menu de pausa"; `tests/_teste_menus.gd`, 78 verificações; capturas `tests/util/captura_menus.gd`).
+- ✅ **C1 — menu principal e menu de pausa** concluída e aprovada pelo Victor em 08/12/2026 (commit `006e797`) (`DECISOES_DESIGN.md`, "Menu principal e menu de pausa"; `tests/_teste_menus.gd`, 78 verificações; capturas `tests/util/captura_menus.gd`).
 - ✅ **C1 — refinamento rev. 4** (07/12/2026): cenário vivo sem criaturas (vento coerente na vegetação e nos panos, papéis na rua, chama, fumaça, brasas, mar, neblina, sombras de nuvens, câmera lenta); presenças improvisadas retiradas; trilha rev. 2 e logo mantidos. Vegetação e capim do chão com vento mais forte (08/12/2026). Aprovado como fundo **provisório** (não é a referência audiovisual definitiva).
 - ⬜ **Trilha definitiva do menu (decisão do Victor):** a provisória é própria. Opções de fonte legal, sempre conferindo a licença na página da faixa no dia do download e guardando cópia dela:
   - CC0 / domínio público, sem crédito obrigatório: FreePD.com; OpenGameArt.org filtrando só CC0.
