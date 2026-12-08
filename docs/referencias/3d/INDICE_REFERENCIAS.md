@@ -16,6 +16,7 @@ Biblioteca inicial (folhas 00 a 44 e folhas conjuntas), organizada em 28/11/2026
   - usa "Escambo", o termo oficial;
   - acrescenta Sono/Fadiga e a opção "Câmera isométrica (rotação)";
   - é o arquivo mais recente.
+- **Menu principal:** o alvo é `11_interface/AFTERKIN_VISUAL_TARGET_MENU_01.png`, aprovada pelo Victor em 08/12/2026. Ela substitui as referências anteriores como objetivo visual do menu, mas não o fundo provisório implementado na C1. **Proveniência:** imagem enviada pelo Victor em 08/12/2026 (arquivo original "Nascidos da Ruína_ Menu ao Entardecer.png"), sem autoria nem ferramenta registradas. É **referência conceitual interna**: não é asset do jogo, não entra no build e não serve de prova de desempenho.
 - A `ref20_interface_hud_rev01_anterior.png` fica como **referência secundária**, a pedido do Victor (layout alternativo, painel de gamepad). Ela traz nível/XP, que não é oficial.
 - **Duplicata exata removida** com a autorização do Victor (28/11/2026): `e407c39d-141c-4c65-88d3-272e6b2e9378.png`, idêntica a `06_personagens/sobreviventes_humanos.png`.
 - **Sobreposições** (não são duplicatas): `corpos_base_especies_comparativo`, `personalizacao_cabecas_detalhes` e `08_animacoes/esqueletos_e_slots_modulares` repetem os corpos-base com outro foco. `01_mundo/folha_conjunta_sintese_geral` resume várias categorias numa folha só.
@@ -73,6 +74,7 @@ Biblioteca inicial (folhas 00 a 44 e folhas conjuntas), organizada em 28/11/2026
 | Acampamento fortificado | `10_comunidades/acampamento_fortificado.png` | Comunidade murada: torres, portões, tendas, horta, caixa d'água | M3D-03 (comunidades em blocos), M3D-04 | Acampamento Fortificado Pós-Apocalíptico.png |
 | **Ref. 20 — Interface (Rev. 02) — PRINCIPAL** | `11_interface/ref20_interface_hud_rev02_PRINCIPAL.png` | HUD, condição, mapa, inventário, personagem, crafting, diálogo/escambo, diário, configurações | M3D-02 (HUD, mochila, diário, menu) | Interface de Sobrevivência AFTERKIN.png |
 | Ref. 20 — Interface (versão anterior, secundária) | `11_interface/ref20_interface_hud_rev01_anterior.png` | Consulta secundária: layout alternativo e controles de gamepad. Nível/XP não é oficial | M3D-02 (secundária) | Imagem do ChatGPT 28 de nov. de 2026, 22_45_47.png |
+| **Alvo visual do menu principal — APROVADA** | `11_interface/AFTERKIN_VISUAL_TARGET_MENU_01.png` | Composição, enquadramento, atmosfera, luz, logo, tipografia, acabamento e integração personagens/ambiente do menu principal. **Não** muda as opções do menu (valem Modo História, Multiplayer, Configurações, Créditos, Sair) nem o gameplay | Menu definitivo (vídeo ou 3D; `ESPEC_FUNDO_MENU.md`) | Nascidos da Ruína_ Menu ao Entardecer.png |
 | VFX, clima e sobrenatural | `12_efeitos/vfx_clima_sobrenatural.png` | Fogo, fumaça, chuva, neblina, raio, sangue, aura de infecção, queimadura solar | M3D-04 (fogo: M3D-02) | Imagem do ChatGPT 28 de nov. de 2026, 22_46_15.png |
 
 ## Referências iniciais (M3D-00, em `docs/referencias/`)
@@ -87,4 +89,4 @@ Biblioteca inicial (folhas 00 a 44 e folhas conjuntas), organizada em 28/11/2026
 Folhas que se sobrepõem, mas trazem conteúdo diferente, ficam todas: os corpos-base aparecem em 3 folhas com focos diferentes, e a síntese geral é uma folha conjunta.
 
 ## Tamanho e Git
-45 imagens PNG, ~124 MB no total (2 a 3,5 MB cada, entre 1448 × 1086 e 1672 × 941 px). Vão para o **Git LFS** (regra `docs/referencias/3d/**` no `.gitattributes`), para não pesar o histórico. Este índice continua no Git normal.
+46 imagens PNG, ~124 MB no total (2 a 3,5 MB cada, entre 1448 × 1086 e 1672 × 941 px). Vão para o **Git LFS** (regra `docs/referencias/3d/**` no `.gitattributes`), para não pesar o histórico. Este índice continua no Git normal.

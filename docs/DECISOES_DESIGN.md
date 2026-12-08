@@ -23,7 +23,7 @@ Para achar uma regra, use `grep -n "<termo>"` neste arquivo e leia só a seção
 ## A2. Visual
 - **3D isométrico realista:** modelos mid-poly otimizados, materiais PBR, iluminação equilibrada.
 - **Não** à estética low poly facetada e **não** ao fotorrealismo de alto custo.
-- Detalhes em `DIRECAO_ARTISTICA.md`.
+- Detalhes em `DIRECAO_ARTISTICA.md`. Direção em estudo (08/12/2026): realismo estilizado com geometria mid-poly (direção e complexidade se combinam), decidido por três protótipos (A11.2).
 
 ## A3. Hardware
 - **Não exigir hardware de alto desempenho.** A referência é o PC do Victor:
@@ -632,6 +632,42 @@ Complementa a A9 e resolve os conflitos da A9.7. Nada disto está implementado; 
   os próximos marcos.
 - Arquitetura: estado da progressão serializável em `core/`; operações (ganhar XP, gastar ponto, usar habilidade)
   validáveis por quem tem a autoridade; nada de rede ou abstração antecipada.
+
+
+## A11. Direção audiovisual e ferramentas (Victor, 08/12/2026; só documentado)
+Legenda: **[aprovado]** decisão · **[conceito]** direção conceitual · **[futuro]** proposta sem data.
+1. **[aprovado] Referência do menu principal:**
+   - a referência é `docs/referencias/3d/11_interface/AFTERKIN_VISUAL_TARGET_MENU_01.png`, válida só para o menu;
+   - o fundo da C1 continua como provisório;
+   - as opções do menu não mudam;
+   - o logo da imagem é o alvo do logo definitivo (K avermelhado, subtítulo, animação mantida), sem implementar agora;
+   - a frase "Apenas uma raça sobreviverá" deixa de ser obrigatória na identidade oficial (Victor, 08/12/2026): é opcional no logo definitivo, e o menu atual continua com ela.
+
+   Detalhes em `ESPEC_FUNDO_MENU.md`.
+2. **[conceito] Direção artística do gameplay:**
+   - realismo estilizado 3D em estudo, decidido por três protótipos (A cinematográfico, B estilizado, C estilizado sombrio)
+     produzidos fora do projeto;
+   - **não conflita com a A2:** o realismo estilizado é a direção artística, e o mid-poly é a complexidade da geometria;
+     os dois se combinam com PBR, proporções realistas e otimização;
+   - a direção definitiva sai da comparação dos protótipos de gameplay e é validada tecnicamente nos marcos
+     correspondentes;
+   - depois vem a Bíblia de Arte (`DIRECAO_ARTISTICA.md` §10).
+3. **[aprovado] Estratégia do menu:**
+   - **A:** o provisório atual;
+   - **B:** o vídeo em loop, possível intermediário;
+   - **C:** o cenário 3D, preferencial de longo prazo;
+   - **[futuro]** vários cenários por região e espécie.
+4. **[aprovado] Integração ambiental:** é princípio de arte e de técnica (`DIRECAO_ARTISTICA.md` §10). As ferramentas
+   ficam para avaliação no AWE-03.
+5. **[conceito] ADS — Afterkin Development Suite** (`ADS.md`):
+   - ferramentas modulares sobre a Godot e o Blender: AWE, AAW, ACE, AGE, ASE e AQ;
+   - o AWE vira um módulo do ADS, com o plano aprovado (A8) intacto;
+   - operações reutilizáveis para o Claude (`place_asset`, `validate_world`...), com contratos a definir;
+   - cada ferramenta só quando houver necessidade concreta.
+6. **[futuro] Skills do Claude Code** (centralizadas no repositório, em `.claude/skills/`): `afterkin-diretor-de-arte`, `-auditor-de-arte`, `-auditor-3d`, `-auditor-ui` e
+   `-diretor-de-audio`, depois da Bíblia de Arte. A aprovação final é sempre humana.
+7. **[aprovado] Hardware e metas mantidos** (A3, `PADRAO_TECNICO.md` §5). A qualidade se valida na Godot; imagem
+   conceitual não prova desempenho.
 
 ---
 

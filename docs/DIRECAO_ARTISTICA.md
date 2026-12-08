@@ -97,3 +97,53 @@ Um **DirectionalLight3D** faz o sol e a lua, girando com a hora. O `WorldEnviron
 - **Arte de referência do 2D** (só para estudo de clima e paleta; não é asset 3D):
   - `assets/new_assets/*.png` do repositório 2D;
   - `../imagens/` ao lado dele: cidades, acampamentos, cachoeira, construções.
+
+## 10. Direção audiovisual em estudo (Victor, 08/12/2026)
+**Estado:** direção em estudo. O alvo oficial (§1, `DECISOES_DESIGN.md` A2) continua valendo até a aprovação dos protótipos.
+- **Direção preferencial em estudo:** realismo estilizado em 3D, com atmosfera cinematográfica pós-apocalíptica, materiais PBR,
+  proporções realistas e geometria otimizada para a perspectiva isométrica.
+- **Realismo estilizado × mid-poly:** não são conflitantes. O primeiro é a direção artística e o segundo, a complexidade da
+  geometria; combinam-se com PBR, proporções realistas e otimização. A direção definitiva sai dos protótipos e é validada
+  tecnicamente nos marcos.
+- **Três protótipos personalizados**, produzidos fora do projeto e enviados pelo Victor, com a mesma composição para comparar
+  só a direção: **A** realismo cinematográfico · **B** realismo estilizado · **C** estilizado sombrio. O Claude não gera
+  protótipos improvisados. A escolha alimenta a "Aprovação do estilo" do M3D-04.
+- **Referência aprovada do menu principal:** `referencias/3d/11_interface/AFTERKIN_VISUAL_TARGET_MENU_01.png`
+  (`ESPEC_FUNDO_MENU.md`). Vale **só para o menu** (composição, luz, logo, tipografia, acabamento, integração entre
+  personagens e ambiente), e não como padrão de todo o gameplay.
+- **Objetivo:** evitar estilos misturados, escalas e proporções diferentes, luz incoerente, cara de montagem, modelos
+  genéricos, retrabalho e inconsistência entre personagens, cenários e interface.
+
+### Bíblia de Arte (futura; depois dos protótipos)
+Documento oficial a criar **depois da aprovação dos protótipos**. Vai cobrir:
+- identidade artística, paletas, proporções e escalas;
+- personagens e espécies, roupas e equipamentos;
+- construções, materiais PBR, vegetação, terrenos e biomas, integração ambiental;
+- iluminação e clima;
+- HUD e interfaces;
+- animações, efeitos visuais e cinematics;
+- trilha sonora e efeitos sonoros;
+- requisitos técnicos, otimização e desempenho;
+- critérios de aprovação artística;
+- proveniência e licenças.
+
+As skills de arte e áudio (`ADS.md`) seguem a Bíblia.
+
+### Integração ambiental (princípio aprovado)
+Nenhum objeto fica "pousado" no mundo: todos se ligam ao chão e ao entorno.
+- árvores com raízes, folhas caídas e transição orgânica do solo;
+- construções com musgo, sujeira e entulho na base;
+- estradas com rachaduras, mato e desgaste;
+- rios com margens úmidas, lama, pedras e vegetação;
+- praias com a transição entre areia seca e molhada;
+- veículos abandonados tomados pelo mato e assentados no terreno;
+- fogueiras com cinzas e solo escurecido;
+- trilhas com desgaste natural.
+
+Ferramentas para isso (materiais de transição, decals, pintura de terreno, distribuição procedural) ficam para avaliação no
+AWE-03 (`ROADMAP_AWE.md`).
+
+### Validação
+- A qualidade visual só se aprova com **testes reais na Godot**, no hardware de referência (GTX 1650 4 GB, Ryzen 7 4800,
+  16 GB) e nas metas do `PADRAO_TECNICO.md`.
+- Imagem conceitual não prova desempenho nem viabilidade.

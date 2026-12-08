@@ -3,21 +3,58 @@
 Direção do Victor (08/12/2026): a produção audiovisual do fundo fica separada da implementação do menu. Nada de simular
 personagens ou movimentos complexos sobre a imagem estática.
 
-| Papel | Solução | Estado |
-|---|---|---|
-| **Atual (provisório)** | Rev. 4: cenário vivo por shader sobre `assets/ui/fundos/menu_fundo_provisorio.png` | ✅ em uso; também é o fallback |
-| **Intermediário preferencial** | Vídeo cinematográfico em loop, produzido fora do projeto | ⬜ aguarda o vídeo |
-| **Definitivo (longo prazo)** | Cenário 3D real do Afterkin | ⬜ depende dos assets dos marcos de arte |
-| Alternativa | Arte 2D em camadas (abaixo) | 💭 opcional, não obrigatória |
+## 0. Referência oficial e alvo (Victor, 08/12/2026)
+**Alvo visual aprovado:** `referencias/3d/11_interface/AFTERKIN_VISUAL_TARGET_MENU_01.png` (vila costeira ao pôr do sol,
+farol, humano na torre, zumbis pequenos na praia, tambor com fogo). Vale como referência de:
+- composição, enquadramento, atmosfera, realismo e iluminação;
+- identidade visual, logo e tipografia;
+- acabamento e integração entre personagens e ambiente.
+
+Substitui as referências anteriores como objetivo do menu, mas **não** o fundo provisório da C1.
+
+**Não muda as funções do menu.** As opções da imagem ("Novo jogo", "Carregar jogo") são só ilustração; valem as aprovadas:
+Modo História · Multiplayer · Configurações · Créditos · Sair.
+
+**Logo (alvo; não implementar agora):**
+- tipografia marcante e elegante, desgastada, com textura de ruína;
+- destaque avermelhado na letra **K** e o subtítulo **Nascidos da Ruína**;
+- identidade própria e boa leitura;
+- mantém o conceito da animação aprovada (desgaste e brilho que passa);
+- a frase "Apenas uma raça sobreviverá" é **opcional** (não é obrigatória na identidade, 08/12/2026); o menu atual continua com ela.
+
+**Menu vivo definitivo, na composição da referência:**
+- **Humano na torre:** olha o horizonte, respira, muda de leve a postura e a cabeça, e a roupa e o cabelo reagem ao vento.
+- **Zumbis:** pequenos e distantes, perto da costa. Andam devagar, com pausas e mudanças de direção, na escala, luz e sombra
+  do ambiente.
+- **Ambiente:**
+  - mar com ondas, espuma e reflexos;
+  - vegetação tropical (árvores, galhos, folhas, mato e capim) no vento;
+  - bandeira, tecidos e lonas balançando; folhas secas, poeira e detritos levados pelo vento;
+  - fogo com chamas, fumaça, brasas e luz dinâmica;
+  - neblina, nuvens em movimento, sombras e reflexos coerentes;
+  - câmera lenta e cinematográfica.
+
+Tudo com a mesma direção de arte, luz, perspectiva, escala e clima. Física real, animação, shader ou partícula, conforme o
+caso; sem simulação pesada quando uma solução visual otimizada der o mesmo resultado. **O desempenho é requisito.**
+
+**Futuro (não definir agora):** vários cenários cinematográficos no menu, representando regiões e espécies do Afterkin.
+
+## Estratégia
+| | Solução | Papel | Estado |
+|---|---|---|---|
+| **A** | Rev. 4: cenário vivo por shader sobre `assets/ui/fundos/menu_fundo_provisorio.png` | provisório aprovado na C1; também é o fallback | ✅ em uso, sem novos refinamentos |
+| **B** | Vídeo cinematográfico em loop, produzido fora do projeto | possível solução intermediária (não é física em tempo real) | ⬜ aguarda o vídeo |
+| **C** | Cenário 3D real do Afterkin (`ADS.md`, módulo ASE) | **preferencial de longo prazo**; reaproveita os assets no jogo | ⬜ depois dos assets (M3D-04 em diante) |
+| — | Arte 2D em camadas (§4) | alternativa opcional | 💭 não obrigatória |
 
 ## 1. Fundo atual (rev. 4, provisório)
 O vento da brisa do mar move a vegetação (copas, palmeiras, mato e capim do chão), o pano da torre, a lona e os papéis. Há
 também fogo com a luz no entorno, fumaça, brasas, mar ondulando com brilho, duas camadas de névoa, sombras de nuvem,
 câmera lenta e parallax. Não recebe mais personagens nem truques: fica como referência visual e como imagem de fallback.
 
-## 2. Vídeo cinematográfico em loop (intermediário preferencial)
+## 2. Vídeo cinematográfico em loop (possível solução intermediária)
 **Conteúdo:**
-- vila costeira pós-apocalíptica, vista elevada, no enquadramento da arte atual, com os 35% da esquerda mais escuros para o menu;
+- vila costeira pós-apocalíptica, vista elevada, na composição da referência oficial (§0), com os 35% da esquerda mais escuros para o menu;
 - mar com ondas naturais;
 - vento na vegetação: galhos, folhas e capim;
 - tecidos e lonas balançando, papéis e folhas secas levados pelo vento;
@@ -59,7 +96,7 @@ O vídeo não precisa ter todas as raças e **não deve ter** logo, texto, HUD n
   - em disco, cerca de 30–80 MB por 30 s, dentro do LFS (adicionar a regra `*.ogv` antes do primeiro commit).
 - **Nada é implementado antes do vídeo existir:** sem player fictício nem vídeo de teste.
 
-## 3. Cenário 3D real (definitivo, longo prazo)
+## 3. Cenário 3D real (preferencial de longo prazo)
 O menu vira uma cena 3D do próprio jogo: a vila costeira modelada, com câmera cinematográfica. Pode reutilizar:
 - modelos oficiais, personagens com rig e animações;
 - vegetação com o vento do jogo, construções, materiais PBR;

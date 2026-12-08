@@ -158,11 +158,12 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - Encomendar uma trilha original (direitos cedidos por contrato).
 - ⬜ **Fundo do menu: caminhos (08/12/2026, direção do Victor; detalhes em `docs/ESPEC_FUNDO_MENU.md`):**
   - ✅ atual e provisório: rev. 4 (cenário vivo por shader), que também é o fallback; sem novos personagens nem truques;
-  - ⬜ **intermediário preferencial:** vídeo cinematográfico em loop, produzido fora do projeto. A integração está avaliada:
+  - ⬜ **possível intermediário (B):** vídeo cinematográfico em loop, produzido fora do projeto. A integração está avaliada:
     `VideoStreamPlayer` com Ogg Theora (`.ogv`), loop, sem áudio e fallback estático. **Não implementar antes de o vídeo existir**;
-  - ⬜ **definitivo:** cenário 3D real do Afterkin, depois dos assets dos marcos de arte;
+  - ⬜ **preferencial de longo prazo (C):** cenário 3D real do Afterkin na composição da referência aprovada `AFTERKIN_VISUAL_TARGET_MENU_01.png` (08/12/2026), depois dos assets dos marcos de arte;
+  - 💭 vários cenários cinematográficos no menu (regiões e espécies); não definir agora;
   - 💭 alternativa opcional: arte 2D em camadas (especificação guardada).
-- ⬜ Logo desenhado definitivo (troca só o nó do logo).
+- ⬜ Logo desenhado definitivo (troca só o nó do logo). Alvo aprovado em 08/12/2026: o logo de `AFTERKIN_VISUAL_TARGET_MENU_01.png` (K avermelhado, subtítulo, desgaste), mantendo a animação. A frase "Apenas uma raça sobreviverá" é opcional. Não implementar agora.
 - ⬜ C2, C3 e C4: só quando o Victor mandar.
 - ⬜ (C2) Volume da música (barramento próprio da trilha) na tela de configurações.
 - ⬜ (C2) Opção de desativar as animações do menu (o shader congela, as brasas param e o vídeo futuro cai para a imagem estática); `definir_animacao` já existe.
@@ -347,3 +348,12 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 
 ## Decisões em aberto
 Ver `docs/DECISOES_DESIGN.md` A6 (1, 2 parcial, 4, 5, 6).
+
+## Direção audiovisual e ADS (Victor, 08/12/2026; só documentado; `DECISOES_DESIGN.md` A11)
+- ⬜ **Protótipos de arte A/B/C** (realismo cinematográfico, realismo estilizado, estilizado sombrio): o Victor produz e envia; depois, comparar e escolher, dentro da aprovação de estilo do M3D-04.
+- ⬜ **Bíblia de Arte** oficial: depois da escolha do protótipo (`DIRECAO_ARTISTICA.md` §10).
+- ⬜ **Centralizar as skills do Afterkin no repositório** (`.claude/skills/`, compartilháveis entre desenvolvedores), avaliando a migração de `afterkin-ideia` e `afterkin-playtest`, que hoje estão na pasta de usuário. Antes, verificar instruções pessoais e caminhos locais que não devem ser compartilhados. Não migrar, criar nem modificar agora.
+- ⬜ **Skills** `afterkin-diretor-de-arte`, `-auditor-de-arte`, `-auditor-3d`, `-auditor-ui` e `-diretor-de-audio`: depois da Bíblia; não criar antes.
+- 💭 **ADS** (`ADS.md`): AAW, ACE, AGE, ASE e AQ só por necessidade concreta de um marco; o AWE segue o `ROADMAP_AWE.md`.
+- 💭 **Operações reutilizáveis do Claude** (`place_asset`, `scatter_vegetation`, `validate_world`, `capture_scene`, `benchmark_scene`...): contratos definidos junto da primeira necessidade (provavelmente no AWE-00/01).
+- ⬜ **Integração ambiental:** avaliar as ferramentas de transição no AWE-03.

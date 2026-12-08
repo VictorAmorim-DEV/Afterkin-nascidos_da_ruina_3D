@@ -2,6 +2,8 @@
 
 Decisão do Victor em 02/12/2026 (`DECISOES_DESIGN.md` A8); **arquitetura e cronograma aprovados** no mesmo dia. **Ainda não implementado.** A fundação começa depois do M3D-02. Cada módulo evolui junto do marco do jogo que precisa dele. Os marcos do jogo (M3D-00 a M3D-07, `ROADMAP.md`) continuam valendo e não mudam por causa do AWE.
 
+**08/12/2026:** o AWE passa a ser um módulo do **ADS — Afterkin Development Suite** (`ADS.md`). Este planejamento continua valendo sem mudanças.
+
 ## Objetivo
 O Victor edita o mundo visualmente no editor da Godot, e o Claude edita o mesmo mundo por script. Os dois trabalham sobre os mesmos dados, assets e cenas do jogo.
 
@@ -36,7 +38,7 @@ O Victor edita o mundo visualmente no editor da Godot, e o Claude edita o mesmo 
 | **AWE-00** | Arquitetura, catálogo, formato do bloco, carregador em jogo (`mundo3d/`), esqueleto do plugin, validador headless, exclusão na exportação | Depois de concluir o M3D-02, antes do M3D-03 (aprovado) |
 | **AWE-01** | Biblioteca com busca e pré-visualização; inserir, selecionar (múltipla), mover, girar, escalar, duplicar, apagar; grade e encaixe; desfazer/refazer; salvar/carregar; testar com o jogador; **marcadores básicos** | Começo do M3D-03 (aprovado: montar a Vila e o ato 1 em blocos) |
 | **AWE-02** | Construções modulares: paredes, pisos, telhados, portas, janelas, interiores; geradores de prédios | Durante M3D-03 e M3D-04 (aprovado) |
-| **AWE-03** | Terreno, relevo e materiais; vegetação por pincel e MultiMesh; estradas, calçadas, pontes; rios, lagos, cachoeiras; biomas | Durante M3D-04 e M3D-05 (aprovado) |
+| **AWE-03** | Terreno, relevo e materiais (avaliar transições de integração ambiental: decals, pintura de terreno, distribuição procedural; `DIRECAO_ARTISTICA.md` §10); vegetação por pincel e MultiMesh; estradas, calçadas, pontes; rios, lagos, cachoeiras; biomas | Durante M3D-04 e M3D-05 (aprovado) |
 | **AWE-04** | Edição completa dos elementos de gameplay (NPCs, rotinas, comunidades, missões, criaturas) conforme os sistemas existirem | Conforme os sistemas de gameplay (aprovado) |
 | **AWE-05** | Automação procedural e validação avançada (orçamentos, navegação, oclusão, acessibilidade) | Do M3D-05 em diante (aprovado) |
 
