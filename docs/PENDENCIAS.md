@@ -264,7 +264,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - 💭 Comparar equipamentos. (Shift + arrastar e auto-organizar já feitos nas revisões 3 e 4.)
 
 ## M3D-02.5A — Identidade visual e HUD (✅ `d5a8907`, aprovada integralmente em 03/12/2026 após o playtest em janela própria, 579 verificações)
-- ✅ **Revisão completa da HUD:** aprovada pelo Victor em 08/12/2026, com 935 verificações; hash no commit da revisão. Alvo: `AFTERKIN_VISUAL_TARGET_GAMEPLAY_01.png`. Passa a ser a referência funcional e visual da HUD, no lugar do layout da 02.5A.
+- ✅ **Revisão completa da HUD:** aprovada pelo Victor em 08/12/2026, com 935 verificações (`33f4023`). Alvo: `AFTERKIN_VISUAL_TARGET_GAMEPLAY_01.png`. Passa a ser a referência funcional e visual da HUD, no lugar do layout da 02.5A.
   - **Aprovados:** retrato circular, nível integrado, cinco barras, paleta, gradientes e metal, Barlow Semi Condensed, condições e Diagnóstico, minimapa circular com Norte fixo (padrão) e acompanhar câmera, hora e temperatura, aviso do dia, painel de missões, barra de acesso rápido (minimizar, fechar, restaurar, preferência ao iniciar), atalhos B, I, M, J e ESC, hotbar 1–8, F1–F4 em 2x2, equipamento e arremessável G, integração com inventário e fabricação, escalas e resoluções.
   - **Ajuste final:** +1 ponto nos objetivos, nas teclas da barra rápida, nos números e quantidades dos slots e nos rumos do minimapa; painel de missões 12 px mais baixo.
   - **Controles conferidos:** girar a câmera é **vírgula e ponto**; E interage e Q transforma. O "Q/E" do checklist anterior foi erro de descrição; nada mudou.
