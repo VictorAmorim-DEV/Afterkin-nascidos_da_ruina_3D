@@ -67,6 +67,10 @@ var _personagem: Control
 var _objetivo: PanelContainer
 var _obj_titulo: Label
 var _obj_itens: VBoxContainer
+var obj_btn_minimizar: BotaoRapido
+var obj_btn_fechar: BotaoRapido
+var missoes_recolhidas: bool = false
+var missoes_fechadas: bool = false
 var _condicoes: HFlowContainer
 var _relogio: PanelContainer
 var _equipamento: HBoxContainer
@@ -152,7 +156,7 @@ func _reorganizar() -> void:
 	_relogio.offset_top = m + LADO_MAPA - 16.0
 	_relogio.offset_bottom = _relogio.offset_top + rel.y
 	_alt_relogio = rel.y
-	_objetivo.offset_top = _relogio.offset_bottom + 22.0          # respiro maior sob a temperatura (aprovação, 08/12/2026)
+	_objetivo.offset_top = _relogio.offset_bottom + 62.0          # bem afastado da temperatura (Victor, 08/12/2026)
 	_objetivo.offset_bottom = _objetivo.offset_top
 	var esq: float = m + BarraRapidaHud.LADO + VAO
 	var dir: float = largura - m - _habilidades.get_combined_minimum_size().x - VAO - _equipamento.get_combined_minimum_size().x - VAO
@@ -392,7 +396,20 @@ func _montar_objetivo() -> void:
 	c.add_theme_constant_override("separation", 4)
 	_obj_titulo = TemaAfterkin.rotulo("", FONTE_OBJ_TITULO, Color("f0c53d"))
 	_obj_titulo.add_theme_font_override("font", TemaAfterkin.fonte_hud(true))
-	c.add_child(_obj_titulo)
+	_obj_titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# "-" recolhe (fica só o título) e "x" fecha; fechado, volta pelo diário de missões (J, na C3) e, até lá, pelas
+	# configurações ("Mostrar o painel de missões"). Os mesmos botões da barra de acesso rápido.
+	var topo := HBoxContainer.new()
+	topo.add_theme_constant_override("separation", 6)
+	topo.add_child(_obj_titulo)
+	obj_btn_minimizar = BotaoRapido.novo("minimizar_missoes", "menos", BarraRapidaHud.LADO_CONTROLE, "Recolher o painel de missões")
+	obj_btn_fechar = BotaoRapido.novo("fechar_missoes", "fechar", BarraRapidaHud.LADO_CONTROLE, "Fechar o painel de missões (volta pelo diário de missões)")
+	for b in [obj_btn_minimizar, obj_btn_fechar]:
+		(b as Control).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		topo.add_child(b)
+	obj_btn_minimizar.pressed.connect(func() -> void: recolher_missoes(not missoes_recolhidas))
+	obj_btn_fechar.pressed.connect(fechar_missoes)
+	c.add_child(topo)
 	_obj_itens = VBoxContainer.new()
 	_obj_itens.add_theme_constant_override("separation", 3)
 	for i in MAX_ITENS_OBJ:
@@ -533,6 +550,34 @@ func restaurar_barra() -> void:
 	barra_rapida.expandir()
 
 
+## Painel de missões: recolher deixa só o título (o "-" vira "abrir"); fechar esconde até "Ativar painel de missões".
+func recolher_missoes(v: bool) -> void:
+	missoes_recolhidas = v
+	_obj_itens.visible = not v
+	obj_btn_minimizar._icone.tipo = "mais" if v else "menos"
+	obj_btn_minimizar.tooltip_text = "Abrir o painel de missões" if v else "Recolher o painel de missões"
+	_encostar_objetivo()
+	_encostar_objetivo.call_deferred()            # de novo depois que o tamanho mínimo do conteúdo se atualizar
+
+
+## Mantém o painel encostado na margem direita (alinhado ao minimapa): ao recolher, ele encolhe para a direita.
+func _encostar_objetivo() -> void:
+	_objetivo.offset_left = _objetivo.offset_right
+	_objetivo.offset_bottom = _objetivo.offset_top
+
+
+func fechar_missoes() -> void:
+	missoes_fechadas = true
+	_objetivo.visible = false
+
+
+## Volta o painel aberto e completo (diário de missões na C3; hoje pelas configurações).
+func ativar_painel_missoes() -> void:
+	missoes_fechadas = false
+	_objetivo.visible = _obj_titulo.text != "" or _obj_itens.get_children().any(func(h: Control) -> bool: return h.visible)
+	recolher_missoes(false)
+
+
 ## Nível e XP (M3D-03): a apresentação está pronta; ninguém chama ainda, porque não há dado real.
 func definir_progressao(nivel: int, fracao_xp: float) -> void:
 	retrato.nivel = str(nivel) if nivel > 0 else ""
@@ -558,7 +603,7 @@ func definir_objetivo(titulo: String, texto: String) -> void:
 		h.visible = i < linhas.size()
 		if h.visible:
 			(h.get_child(1) as Label).text = linhas[i].strip_edges()
-	_objetivo.visible = titulo != "" or texto != ""
+	_objetivo.visible = (titulo != "" or texto != "") and not missoes_fechadas   # fechado pelo jogador continua fechado
 
 
 func _process(delta: float) -> void:

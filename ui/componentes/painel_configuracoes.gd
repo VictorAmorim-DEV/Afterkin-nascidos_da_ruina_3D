@@ -13,6 +13,8 @@ var _telas: Dictionary = {}                     ## "graficos"/"controles" -> Can
 var _escala: Dictionary = {}                    ## valor -> Button
 var barra_ao_iniciar: CheckButton
 var mostrar_barra: Button                       ## só aparece com uma partida aberta (há HUD na árvore)
+var mostrar_missoes: Button                     ## provisório até o diário de missões (J, C3); mesma linha da barra
+var linha_restaurar: HBoxContainer
 var orientacao_minimapa: OptionButton           ## 0 = Norte fixo (padrão), 1 = Acompanhar câmera
 
 
@@ -66,7 +68,20 @@ func _init() -> void:
 	mostrar_barra.text = "Mostrar a barra de acesso rápido agora"
 	mostrar_barra.focus_mode = Control.FOCUS_ALL
 	mostrar_barra.pressed.connect(_mostrar_barra)
-	add_child(mostrar_barra)
+	linha_restaurar = HBoxContainer.new()
+	linha_restaurar.name = "LinhaRestaurar"
+	linha_restaurar.add_theme_constant_override("separation", 12)
+	linha_restaurar.add_child(mostrar_barra)
+	mostrar_missoes = Button.new()
+	mostrar_missoes.name = "MostrarMissoes"
+	mostrar_missoes.text = "Ativar painel de missões"
+	mostrar_missoes.focus_mode = Control.FOCUS_ALL
+	mostrar_missoes.pressed.connect(func() -> void:
+		var hud: Node = get_tree().get_first_node_in_group("hud_jogo")
+		if hud != null:
+			hud.call("ativar_painel_missoes"))
+	linha_restaurar.add_child(mostrar_missoes)
+	add_child(linha_restaurar)
 	var fim := MenuOpcoes.new()
 	fim.name = "Fim"
 	add_child(fim)
@@ -80,6 +95,7 @@ func _ready() -> void:
 	barra_ao_iniciar.set_pressed_no_signal(PreferenciasJogo.barra_ao_iniciar)
 	orientacao_minimapa.select(0 if PreferenciasJogo.minimapa_norte_fixo else 1)
 	mostrar_barra.visible = get_tree().get_first_node_in_group("hud_jogo") != null
+	linha_restaurar.visible = mostrar_barra.visible
 
 
 ## Reexibe a barra na partida aberta, sem reiniciar; a preferência de início não muda.
@@ -92,6 +108,7 @@ func _mostrar_barra() -> void:
 func focar() -> void:
 	if is_inside_tree():
 		mostrar_barra.visible = get_tree().get_first_node_in_group("hud_jogo") != null
+		linha_restaurar.visible = mostrar_barra.visible
 	lista.focar_primeira()
 
 

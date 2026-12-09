@@ -166,6 +166,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ⬜ Logo desenhado definitivo (troca só o nó do logo). Alvo aprovado em 08/12/2026: o logo de `AFTERKIN_VISUAL_TARGET_MENU_01.png` (K avermelhado, subtítulo, desgaste), mantendo a animação. A frase "Apenas uma raça sobreviverá" é opcional. Não implementar agora.
 - ⬜ C2, C3 e C4: só quando o Victor mandar.
 - ⬜ (C2) **Categoria "JOGO"** nas configurações (Victor, 08/12/2026): mostrar a barra de acesso rápido ao iniciar (já existe provisória no painel), exibir/restaurar a barra, sensibilidade do mouse (ligada só às ações de mouse que usarem o parâmetro; sem mexer em WASD nem na mira aprovada), textos de dano (quando houver dano; nada fictício), preferências visuais da HUD e outras a detalhar.
+- ⬜ (C3) Diário de missões (J): opção "Ativar painel de missões", chamando `HudJogo.ativar_painel_missoes()`, que já existe.
 - ⬜ (M3D-04) Retrato real do personagem na HUD (aparência, gênero, espécie, transformações, equipamento visível); hoje é um busto provisório (`RetratoHud`).
 - ⬜ (C2) Volume da música (barramento próprio da trilha) na tela de configurações.
 - ⬜ (C2) Opção de desativar as animações do menu (o shader congela, as brasas param e o vídeo futuro cai para a imagem estática); `definir_animacao` já existe.
@@ -267,6 +268,11 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ✅ **Revisão completa da HUD:** aprovada pelo Victor em 08/12/2026, com 935 verificações (`33f4023`). Alvo: `AFTERKIN_VISUAL_TARGET_GAMEPLAY_01.png`. Passa a ser a referência funcional e visual da HUD, no lugar do layout da 02.5A.
   - **Aprovados:** retrato circular, nível integrado, cinco barras, paleta, gradientes e metal, Barlow Semi Condensed, condições e Diagnóstico, minimapa circular com Norte fixo (padrão) e acompanhar câmera, hora e temperatura, aviso do dia, painel de missões, barra de acesso rápido (minimizar, fechar, restaurar, preferência ao iniciar), atalhos B, I, M, J e ESC, hotbar 1–8, F1–F4 em 2x2, equipamento e arremessável G, integração com inventário e fabricação, escalas e resoluções.
   - **Ajuste final:** +1 ponto nos objetivos, nas teclas da barra rápida, nos números e quantidades dos slots e nos rumos do minimapa; painel de missões 12 px mais baixo.
+  - **Painel de missões (08/12/2026, aprovado pelo Victor):**
+    - Desceu mais 40 px (62 px abaixo da temperatura).
+    - "-" recolhe e deixa só o título, encolhendo para a direita; o botão vira "+" para abrir de novo.
+    - "x" fecha, e o painel continua fechado mesmo quando o objetivo muda.
+    - Fechado, volta por **"Ativar painel de missões"**: hoje nas configurações (ESC), na mesma linha de "Mostrar a barra de acesso rápido agora"; no diário de missões (J), quando a C3 chegar.
   - **Controles conferidos:** girar a câmera é **vírgula e ponto**; E interage e Q transforma. O "Q/E" do checklist anterior foi erro de descrição; nada mudou.
   - **Pendências futuras:** nível e XP reais (M3D-03), habilidades reais (roadmap), retrato real (M3D-04), ícones artísticos definitivos, mapa completo (M3D-05), diário (C3), categoria JOGO (C2) e padronização pela Bíblia de Arte.
   - **Personagem (rev. 2):**

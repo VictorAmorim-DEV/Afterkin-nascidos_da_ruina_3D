@@ -204,6 +204,7 @@ func _cena() -> void:
 	await frames(2)
 	checa(perto(angle_difference(hud.minimapa.giro, float(rig.get("giro"))), 0.0, 0.01), "minimapa usa o giro real da câmera (%.2f)" % hud.minimapa.giro)
 	await _orientacao_minimapa(hud, rig)
+	await _painel_missoes(hud)
 	await fisica(12)
 	checa(hud.minimapa.marcadores.any(func(m: Array) -> bool: return str(m[0]).begins_with("fogueira")), "marcadores: fogueiras do mapa")
 	# margens, sobreposição e cortes: 3 resoluções × 5 escalas da interface
@@ -378,6 +379,10 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	await _clicar(br.botoes["diario"])
 	var c3: bool = not tela.visible and not pausa.aberto
 	checa(c1 and c2 and c3 and sel, "clique: mochila abre o inventário (destacada), ferramentas a fabricação; mapa e diário não abrem nada %s" % str([c1, c2, c3, sel]))
+	await _clicar(hud.obj_btn_minimizar)
+	var rec: bool = hud.missoes_recolhidas
+	await _clicar(hud.obj_btn_minimizar)
+	checa(rec and not hud.missoes_recolhidas, "clique real no \"-\" do painel de missões recolhe e abre")
 	await _clicar(br.botoes["configuracoes"])
 	var g1: bool = pausa.aberto and pausa.config.visible and root.get_tree().paused
 	await _tecla(KEY_ESCAPE)
@@ -504,6 +509,38 @@ func _tecla(k: int) -> void:
 
 
 ## Orientação do minimapa (08/12/2026): Norte fixo é o padrão; acompanhar câmera é a segunda opção (preferência salva).
+## Painel de missões (08/12/2026): afastado do relógio, "-" recolhe (só o título) e "x" fecha; volta por "Ativar
+## painel de missões" (configurações hoje; diário de missões J na C3). Fechado continua fechado ao trocar o objetivo.
+func _painel_missoes(hud: HudJogo) -> void:
+	var obj: Control = hud.raiz.get_node("Objetivo")
+	var rel: Rect2 = (hud.raiz.get_node("Relogio") as Control).get_global_rect()
+	var alt0: float = obj.size.y
+	var dir0: float = obj.get_global_rect().end.x
+	checa(obj.get_global_rect().position.y - rel.end.y >= 55.0, "painel de missões bem afastado da temperatura (%.0f px)" % (obj.get_global_rect().position.y - rel.end.y))
+	hud.obj_btn_minimizar.pressed.emit()   # clique real do mesmo BotaoRapido já testado na barra rápida
+	await frames(2)
+	checa(hud.missoes_recolhidas and not hud._obj_itens.visible and obj.visible and obj.size.y < alt0 - 20.0 and hud._obj_titulo.text != ""
+		and perto(obj.get_global_rect().end.x, dir0, 0.5) and obj.size.x < 200.0,
+		"\"-\" recolhe o painel: fica só o título, encolhendo para a direita (borda direita fixa)")
+	hud.obj_btn_minimizar.pressed.emit()   # clique real do mesmo BotaoRapido já testado na barra rápida
+	await frames(2)
+	checa(not hud.missoes_recolhidas and hud._obj_itens.visible and perto(obj.size.y, alt0, 1.0), "o mesmo botão abre de novo")
+	hud.obj_btn_fechar.pressed.emit()
+	await frames(2)
+	hud.definir_objetivo("Outro lugar", "Um objetivo")
+	checa(not obj.visible and hud.missoes_fechadas, "\"x\" fecha o painel, e ele continua fechado ao trocar o objetivo")
+	var painel := PainelConfiguracoes.new()
+	hud.add_child(painel)
+	await frames(2)
+	checa(painel.mostrar_missoes.is_visible_in_tree(), "configurações: \"Ativar painel de missões\" aparece durante a partida")
+	painel.mostrar_missoes.pressed.emit()
+	await frames(2)
+	checa(obj.visible and not hud.missoes_fechadas and hud._obj_itens.visible, "\"Ativar painel de missões\" mostra as missões ativas de novo")
+	painel.queue_free()
+	hud.definir_objetivo("Área de teste", "Experimente a água\nExperimente a fogueira\nExperimente a cama")
+	await frames(2)
+
+
 func _orientacao_minimapa(hud: HudJogo, rig: Node) -> void:
 	var mm: MinimapaHud = hud.minimapa
 	checa(PreferenciasJogo.minimapa_norte_fixo and mm.norte_fixo, "Norte fixo é o padrão do minimapa")

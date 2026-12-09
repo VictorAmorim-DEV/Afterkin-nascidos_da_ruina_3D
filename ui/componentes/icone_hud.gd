@@ -142,6 +142,9 @@ func _figura() -> void:
 			draw_colored_polygon(ombro, _c)
 		"menos":
 			draw_line(p.call(.24, .5), p.call(.76, .5), _c, w * 1.2, true)
+		"mais":                                     # painel recolhido: "+" abre de novo
+			draw_line(p.call(.24, .5), p.call(.76, .5), _c, w * 1.2, true)
+			draw_line(p.call(.5, .24), p.call(.5, .76), _c, w * 1.2, true)
 		"fechar":
 			draw_line(p.call(.26, .26), p.call(.74, .74), _c, w * 1.2, true)
 			draw_line(p.call(.74, .26), p.call(.26, .74), _c, w * 1.2, true)
