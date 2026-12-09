@@ -1,6 +1,6 @@
 class_name TelaInventario
 extends CanvasLayer
-## Inventário visual e fabricação (M3D-02.5B; ação "inventory", I). Substitui a tela provisória da 02.3/02.4.
+## Inventário visual e fabricação (M3D-02.5B; ação "inventory", B desde a revisão da HUD de 08/12/2026; fabricação, I). Substitui a tela provisória da 02.3/02.4.
 ## Aba Inventário (revisão 2, playtest do Victor): equipamento (silhueta provisória com os encaixes ligados ao
 ## corpo), mochila (15 slots do corpo + os da mochila vestida, até 40; os que faltam aparecem com cadeado) com peso e
 ## sobrecarga pela capacidade atual, e o armazenamento externo à direita, estilo "chão + contêineres por perto": uma
@@ -117,6 +117,7 @@ var _acc: float = 0.0
 
 func _ready() -> void:
 	layer = 92
+	add_to_group("tela_inventario")
 	Controles.iniciar()
 	EscalaInterface.carregar()
 	_montar()
@@ -200,16 +201,10 @@ func abrir_conteiner(_quem: Node3D, cont: Node3D) -> void:
 
 func _unhandled_input(evento: InputEvent) -> void:
 	var tecla_inv: bool = evento.is_action_pressed("inventory")
-	if tecla_inv or evento.is_action_pressed("fabricacao"):   # I = Inventário, Tab = Fabricação; a da aba atual fecha
+	if tecla_inv or evento.is_action_pressed("fabricacao"):   # B = Inventário, I = Fabricação; a da aba atual fecha
 		if _digitando():
 			return
-		var n: int = 0 if tecla_inv else 1
-		if visible and aba == n:
-			fechar()
-		else:
-			if not visible:
-				abrir()
-			_trocar_aba(n)
+		alternar_aba(0 if tecla_inv else 1)
 		get_viewport().set_input_as_handled()
 		return
 	if not visible:
@@ -230,7 +225,17 @@ func _unhandled_input(evento: InputEvent) -> void:
 			return
 
 
-## Digitando na pesquisa: I e Tab são texto, não abrem nem fecham nada.
+## Abre na aba pedida, troca de aba, ou fecha se ela já está aberta (tecla B/I e a barra de acesso rápido da HUD).
+func alternar_aba(n: int) -> void:
+	if visible and aba == n:
+		fechar()
+	else:
+		if not visible:
+			abrir()
+		_trocar_aba(n)
+
+
+## Digitando na pesquisa: B e I são texto, não abrem nem fecham nada.
 func _digitando() -> bool:
 	return visible and get_viewport().gui_get_focus_owner() is LineEdit
 

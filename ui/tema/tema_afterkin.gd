@@ -18,11 +18,13 @@ const ALERTA := Color("c0463a")
 const SOMBRA_TEXTO := Color(0, 0, 0, 0.7)
 
 # --- cores funcionais (barras e ícones) ---
-const VIDA := Color("8e2a2a")
-const FOME := Color("a8582a")
-const SEDE := Color("4f7286")
-const FOLEGO := Color("a88a3a")
-const FADIGA := Color("6d6282")
+# Acabamento final da HUD (08/12/2026): mais vivas, sem neon (base nas sugestões do Victor, um pouco contidas para
+# conversar com o metal gasto). O sol do vampiro continua o mesmo.
+const VIDA := Color("d23a33")
+const FOME := Color("e0873a")
+const SEDE := Color("38a4d8")
+const FOLEGO := Color("e3c63f")
+const FADIGA := Color("a187d9")
 const SOL := Color("c9a046")
 const SANGUE := Color("7a1f24")
 const FRIO := Color("6f8fa6")
@@ -105,6 +107,72 @@ static func rotulo(texto: String = "", tam: int = FONTE, cor: Color = TEXTO) -> 
 	l.add_theme_color_override("font_color", cor)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
+
+
+# --- tipografia da HUD (08/12/2026) ---
+# Barlow Semi Condensed (Jeremy Tribby, SIL OFL 1.1; assets/fontes/barlow_semi_condensed, licença em OFL.txt e em
+# assets/LICENCAS.md). Arquivos locais, três pesos: Regular (texto comum), Medium (destaque secundário) e SemiBold
+# (nível, hora, títulos, números importantes). Números tabulares ("tnum") para não dançarem ao mudar.
+const PASTA_FONTE_HUD: String = "res://assets/fontes/barlow_semi_condensed/BarlowSemiCondensed-%s.ttf"
+static var _fontes_hud: Dictionary = {}
+static var _tema_hud: Theme = null
+
+
+## peso: "Regular", "Medium" ou "SemiBold". forte = SemiBold (compatível com as chamadas anteriores).
+static func fonte_hud(forte: bool = false) -> Font:
+	return fonte_hud_peso("SemiBold" if forte else "Regular")
+
+
+static func fonte_hud_media() -> Font:
+	return fonte_hud_peso("Medium")
+
+
+static func fonte_hud_peso(peso: String) -> Font:
+	if not _fontes_hud.has(peso):
+		var base: FontFile = load(PASTA_FONTE_HUD % peso)
+		var f := FontVariation.new()
+		f.base_font = base if base != null else ThemeDB.fallback_font
+		f.opentype_features = {TextServerManager.get_primary_interface().name_to_tag("tnum"): 1}
+		_fontes_hud[peso] = f
+	return _fontes_hud[peso]
+
+
+## Tema da HUD: o mesmo da interface, com a fonte da HUD e uma sombra um pouco mais macia para ler no claro e no escuro.
+static func tema_hud() -> Theme:
+	if _tema_hud != null:
+		return _tema_hud
+	var t: Theme = tema().duplicate()
+	t.default_font = fonte_hud()
+	t.set_color("font_shadow_color", "Label", Color(0, 0, 0, 0.55))
+	t.set_constant("shadow_outline_size", "Label", 4)
+	_tema_hud = t
+	return t
+
+
+# --- revisão completa da HUD (08/12/2026; alvo: AFTERKIN_VISUAL_TARGET_GAMEPLAY_01.png) ---
+const OURO := Color("c9a24e")                 ## dourado envelhecido: seleção (item na mão, botão ativo) e títulos de missão
+const METAL_CLARO := Color("8d8678")          ## aro de metal gasto (luz)
+const METAL_ESCURO := Color("2a2723")         ## aro de metal gasto (sombra)
+const GRAFITE := Color("15140f", 0.86)        ## fundo das peças circulares e placas
+
+
+## Aro de metal gasto: anel escuro largo, luz fina em cima à esquerda, sombra embaixo à direita (sem textura).
+static func anel(ci: CanvasItem, c: Vector2, r: float, larg: float = 4.0) -> void:
+	ci.draw_arc(c, r - larg * 0.5, 0.0, TAU, 64, METAL_ESCURO, larg, true)
+	ci.draw_arc(c, r - 0.5, PI * 0.75, PI * 1.75, 40, Color(METAL_CLARO, 0.85), 1.2, true)
+	ci.draw_arc(c, r - 0.5, -PI * 0.25, PI * 0.75, 40, Color(0, 0, 0, 0.7), 1.2, true)
+	ci.draw_arc(c, r - larg + 0.5, 0.0, TAU, 64, Color(METAL_CLARO, 0.35), 1.0, true)
+
+
+## Moldura retangular de metal gasto: traço escuro por fora, luz fina em cima, sombra embaixo e cantos marcados.
+static func moldura(ci: CanvasItem, r: Rect2, cor_cantos: Color = Color(METAL_CLARO, 0.9), canto: float = 7.0) -> void:
+	ci.draw_rect(r, Color(0, 0, 0, 0.75), false, 1.0)
+	var i: Rect2 = r.grow(-1.0)
+	ci.draw_line(i.position, Vector2(i.end.x, i.position.y), Color(METAL_CLARO, 0.45), 1.0)
+	ci.draw_line(Vector2(i.position.x, i.end.y), i.end, Color(0, 0, 0, 0.6), 1.0)
+	ci.draw_line(i.position, Vector2(i.position.x, i.end.y), Color(METAL_CLARO, 0.22), 1.0)
+	ci.draw_line(Vector2(i.end.x, i.position.y), i.end, Color(METAL_CLARO, 0.22), 1.0)
+	cantos(ci, i, cor_cantos, canto, 1.0)
 
 
 # =====================================================================

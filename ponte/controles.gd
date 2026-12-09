@@ -29,7 +29,11 @@ const ACOES := [
 ## quando o jogo roda integrado (F5/F6 rodar, F7 pausar, F8 parar, F9 pausa forçada, F10–F12 depurador), então as
 ## ferramentas DEV e o salvar/carregar rápido usam Ctrl+F5…Ctrl+F10 (versão 3; conferido no editor 4.7 em 03/12/2026).
 ## Quem tinha o arquivo antigo recebe as teclas novas dessas ações uma vez; as outras trocas do jogador ficam.
-const VERSAO_TECLAS: int = 3
+## Versão 4 (revisão da HUD, 08/12/2026): Inventário I → B, Fabricação Tab → I (Tab fica livre) e Beber sangue B → V
+## (B era dele; a ação ainda não tem efeito). Só migra quem ainda estava no padrão antigo e só se a tecla nova estiver
+## livre: personalização do jogador nunca é sobrescrita.
+const VERSAO_TECLAS: int = 4
+const MIGRAR_V4: Dictionary = {"inventory": [KEY_I, KEY_B], "fabricacao": [KEY_TAB, KEY_I], "morder": [KEY_B, KEY_V]}
 const MUDARAM_V3: Array[String] = ["painel_dev", "graficos", "monitor_desempenho", "diagnostico", "salvar_rapido", "carregar_rapido"]
 const MUDARAM_V2: Array[String] = ["painel_dev", "graficos", "monitor_desempenho", "diagnostico", "salvar_rapido", "carregar_rapido",
 	"atalho_1", "atalho_2", "atalho_3", "atalho_4", "atalho_5", "atalho_6", "atalho_7", "atalho_8",
@@ -39,8 +43,8 @@ const MUDARAM_V2: Array[String] = ["painel_dev", "graficos", "monitor_desempenho
 const PADROES := {
 	"move_up": {"tecla": KEY_W}, "move_down": {"tecla": KEY_S}, "move_left": {"tecla": KEY_A}, "move_right": {"tecla": KEY_D},
 	"run": {"tecla": KEY_SHIFT}, "crouch": {"tecla": KEY_CTRL}, "prone": {"tecla": KEY_Z}, "jump": {"tecla": KEY_SPACE},
-	"interact": {"tecla": KEY_E}, "attack": {"mouse": MOUSE_BUTTON_LEFT}, "morder": {"tecla": KEY_B},
-	"transform": {"tecla": KEY_Q}, "flashlight": {"tecla": KEY_F}, "inventory": {"tecla": KEY_I}, "fabricacao": {"tecla": KEY_TAB}, "diario": {"tecla": KEY_J},
+	"interact": {"tecla": KEY_E}, "attack": {"mouse": MOUSE_BUTTON_LEFT}, "morder": {"tecla": KEY_V},
+	"transform": {"tecla": KEY_Q}, "flashlight": {"tecla": KEY_F}, "inventory": {"tecla": KEY_B}, "fabricacao": {"tecla": KEY_I}, "diario": {"tecla": KEY_J},
 	"minimapa": {"tecla": KEY_M}, "salvar_rapido": {"tecla": KEY_F9, "ctrl": true}, "carregar_rapido": {"tecla": KEY_F10, "ctrl": true},
 	"menu": {"tecla": KEY_ESCAPE},
 	"camera_girar_esq": {"tecla": KEY_COMMA}, "camera_girar_dir": {"tecla": KEY_PERIOD},
@@ -80,9 +84,36 @@ static func iniciar() -> void:
 		var ev2: InputEvent = _de_dict(cfg.get_value("controles", acao2, {}))
 		if ev2 != null:
 			_definir(acao2, ev2)
+	if versao < 4:
+		_migrar_v4()
 	aplicar_video_audio(cfg)
 	if antigo:
 		salvar(cfg)
+
+
+## v3 → v4: primeiro tira quem estava no padrão antigo (a ordem importa: B sai do morder antes de ir para o inventário),
+## depois põe a tecla nova se ninguém mais a usa; se estiver ocupada, a ação volta para a tecla antiga.
+static func _migrar_v4() -> void:
+	var mover: Array[String] = []
+	for acao in MIGRAR_V4:
+		var ev: InputEvent = evento(acao)
+		if ev is InputEventKey and (ev as InputEventKey).physical_keycode == MIGRAR_V4[acao][0] and not _com_modificador(ev as InputEventKey):
+			mover.append(acao)
+			InputMap.action_erase_events(acao)
+	for acao in mover:
+		var novo := InputEventKey.new()
+		novo.physical_keycode = MIGRAR_V4[acao][1]
+		var livre: bool = true
+		for a in ACOES:
+			if str(a[0]) != acao and _igual(evento(str(a[0])), novo):
+				livre = false
+		if not livre:
+			novo.physical_keycode = MIGRAR_V4[acao][0]
+		_definir(acao, novo)
+
+
+static func _com_modificador(k: InputEventKey) -> bool:
+	return k.ctrl_pressed or k.shift_pressed or k.alt_pressed or k.meta_pressed
 
 
 ## Evento principal de uma ação (o que o menu mostra e troca).

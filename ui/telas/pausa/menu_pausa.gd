@@ -54,6 +54,15 @@ func abrir() -> void:
 		get_tree().paused = true
 
 
+## Engrenagem da barra de acesso rápido (revisão da HUD): abre o menu já nas configurações. A hierarquia do ESC
+## continua a mesma (fecha a tela aberta, volta à lista e por fim ao jogo).
+func abrir_configuracoes() -> void:
+	if get_tree().paused and not aberto:      # alguém já parou o jogo: não empilha (igual ao ESC)
+		return
+	abrir()
+	_mostrar_config()
+
+
 ## Volta ao jogo: o mundo retoma de onde parou (nada acumulou durante a pausa).
 func fechar() -> void:
 	if not aberto:

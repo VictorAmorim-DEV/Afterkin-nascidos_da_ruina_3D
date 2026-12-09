@@ -1,7 +1,8 @@
 class_name PainelConfiguracoes
 extends VBoxContainer
 ## Acesso às configurações que já têm efeito real (M3D-02.5C1): gráficos (tela de perfis do 02.1), controles
-## (troca de teclas) e escala da interface (80–150%). Serve ao menu principal e ao menu de pausa. A tela
+## (troca de teclas), escala da interface (80–150%) e, desde a revisão da HUD (08/12/2026), "Jogo": a barra de
+## acesso rápido ao iniciar (Sim/Não) e reexibi-la agora. Serve ao menu principal e ao menu de pausa. A tela
 ## completa de configurações é da 02.5C2 e substitui o miolo daqui sem mudar quem a abre.
 
 signal voltar
@@ -10,6 +11,9 @@ var camada_base: int = 96                       ## as telas abertas daqui ficam 
 var lista: MenuOpcoes
 var _telas: Dictionary = {}                     ## "graficos"/"controles" -> CanvasLayer
 var _escala: Dictionary = {}                    ## valor -> Button
+var barra_ao_iniciar: CheckButton
+var mostrar_barra: Button                       ## só aparece com uma partida aberta (há HUD na árvore)
+var orientacao_minimapa: OptionButton           ## 0 = Norte fixo (padrão), 1 = Acompanhar câmera
 
 
 func _init() -> void:
@@ -32,6 +36,37 @@ func _init() -> void:
 		b.pressed.connect(_definir_escala.bind(e))
 		linha.add_child(b)
 		_escala[e] = b
+	# JOGO (provisório até a categoria "JOGO" da C2): barra de acesso rápido da HUD
+	# a orientação do minimapa fica na linha do título (sem crescer o painel: o menu a 150% continua sem sobrepor)
+	var linha_jogo := HBoxContainer.new()
+	linha_jogo.add_theme_constant_override("separation", 12)
+	var tit: Label = TemaAfterkin.titulo("Jogo", TemaAfterkin.FONTE_PEQUENA)
+	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	linha_jogo.add_child(tit)
+	var rot_mm: Label = TemaAfterkin.rotulo("Orientação do minimapa", TemaAfterkin.FONTE_PEQUENA, TemaAfterkin.TEXTO)
+	rot_mm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	linha_jogo.add_child(rot_mm)
+	orientacao_minimapa = OptionButton.new()
+	orientacao_minimapa.name = "OrientacaoMinimapa"
+	orientacao_minimapa.focus_mode = Control.FOCUS_ALL
+	orientacao_minimapa.add_item("Norte fixo", 0)
+	orientacao_minimapa.add_item("Acompanhar câmera", 1)
+	orientacao_minimapa.item_selected.connect(func(i: int) -> void: PreferenciasJogo.definir_minimapa_norte_fixo(i == 0))
+	linha_jogo.add_child(orientacao_minimapa)
+	add_child(linha_jogo)
+	barra_ao_iniciar = CheckButton.new()
+	barra_ao_iniciar.name = "BarraAoIniciar"
+	barra_ao_iniciar.text = "Mostrar a barra de acesso rápido ao iniciar a partida"
+	barra_ao_iniciar.focus_mode = Control.FOCUS_ALL
+	barra_ao_iniciar.toggled.connect(func(v: bool) -> void: PreferenciasJogo.definir_barra_ao_iniciar(v))
+	add_child(barra_ao_iniciar)
+	mostrar_barra = Button.new()
+	mostrar_barra.name = "MostrarBarra"
+	mostrar_barra.text = "Mostrar a barra de acesso rápido agora"
+	mostrar_barra.focus_mode = Control.FOCUS_ALL
+	mostrar_barra.pressed.connect(_mostrar_barra)
+	add_child(mostrar_barra)
 	var fim := MenuOpcoes.new()
 	fim.name = "Fim"
 	add_child(fim)
@@ -40,10 +75,23 @@ func _init() -> void:
 
 func _ready() -> void:
 	EscalaInterface.carregar()
+	PreferenciasJogo.carregar()
 	_marcar_escala()
+	barra_ao_iniciar.set_pressed_no_signal(PreferenciasJogo.barra_ao_iniciar)
+	orientacao_minimapa.select(0 if PreferenciasJogo.minimapa_norte_fixo else 1)
+	mostrar_barra.visible = get_tree().get_first_node_in_group("hud_jogo") != null
+
+
+## Reexibe a barra na partida aberta, sem reiniciar; a preferência de início não muda.
+func _mostrar_barra() -> void:
+	var hud: Node = get_tree().get_first_node_in_group("hud_jogo")
+	if hud != null:
+		hud.call("restaurar_barra")
 
 
 func focar() -> void:
+	if is_inside_tree():
+		mostrar_barra.visible = get_tree().get_first_node_in_group("hud_jogo") != null
 	lista.focar_primeira()
 
 

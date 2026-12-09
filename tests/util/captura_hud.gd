@@ -21,6 +21,14 @@ func _salvar(nome: String) -> void:
 	print("captura: ", c, " ", img.get_size())
 
 
+func _vincular(d: PersonagemDados, n: int, id: String) -> void:
+	for i in d.inventario.tamanho:
+		var x: Variant = d.inventario.slots[i]
+		if x != null and str(x["id"]) == id:
+			d.atalhos.vincular(n, d.inventario, i)
+			return
+
+
 func _rodar() -> void:
 	root.size = Vector2i(1920, 1080)
 	EscalaInterface.carregar()
@@ -43,10 +51,37 @@ func _rodar() -> void:
 	d.inventario.adicionar_parcial("machado", 1)
 	d.inventario.alternar_equipado(d.inventario.slots.find(d.inventario.slots.filter(func(s: Variant) -> bool: return s != null and str(s["id"]) == "machado")[0]))
 	d.doenca = Doencas.nova("Leptospirose")
+	d.inventario.adicionar_parcial("pedra", 3)
+	_vincular(d, 0, "machado")                   # atalhos reais da mochila (o machado na mão fica dourado)
 	(cena.get_node("InteracaoTeste") as InteracaoTeste).aviso("Você sente o corpo quente e pesado.")
 	rig.call("encaixar")
 	await _esperar(240)
 	await _salvar("hud_1_humano_manha")
+	var img_p: Image = root.get_texture().get_image().get_region(Rect2i(0, 0, 560, 170))   # recorte do bloco do personagem, ampliado 2×
+	img_p.resize(1120, 340, Image.INTERPOLATE_LANCZOS)
+	img_p.save_png(ProjectSettings.globalize_path("user://capturas/hud_1g_personagem_recorte.png"))
+	var hud: HudJogo = cena.get_node("HudJogo")
+	hud.barra_rapida.minimizar()
+	await _salvar("hud_1b_barra_minimizada")
+	hud.barra_rapida.fechar()
+	await _salvar("hud_1c_barra_fechada")
+	hud.barra_rapida.expandir()
+	var tela: TelaInventario = cena.get_node("TelaInventario")
+	tela.alternar_aba(0)
+	hud.atualizar_agora(d)
+	await _salvar("hud_1d_inventario")
+	tela.alternar_aba(1)
+	hud.atualizar_agora(d)
+	await _salvar("hud_1e_fabricacao")
+	tela.fechar()
+	# 1366×768 (a janela muda; o projeto estica a mesma base)
+	DisplayServer.window_set_size(Vector2i(1366, 768))
+	root.size = Vector2i(1366, 768)
+	await _esperar(20)
+	await _salvar("hud_1f_1366x768")
+	DisplayServer.window_set_size(Vector2i(1920, 1080))
+	root.size = Vector2i(1920, 1080)
+	await _esperar(20)
 	# 2) noite, câmera girada (legibilidade no escuro; bússola e minimapa giram)
 	rel.definir(12, 22 * 60.0 + 30.0)
 	# o ciclo solar é da 02.6: aqui só se apaga a luz da cena para ver a HUD num ambiente escuro
@@ -65,6 +100,10 @@ func _rodar() -> void:
 	rig.call("encaixar")
 	await _esperar(30)
 	await _salvar("hud_2_noite_camera_girada")
+	PreferenciasJogo.minimapa_norte_fixo = false      # só na memória: o arquivo de quem joga não muda
+	await _esperar(5)
+	await _salvar("hud_2b_noite_camera_girada_acompanhar")
+	PreferenciasJogo.minimapa_norte_fixo = true
 	for x in luzes:
 		(x[0] as DirectionalLight3D).light_energy = float(x[1])
 	if env != null:
@@ -80,6 +119,7 @@ func _rodar() -> void:
 	d.inventario.adicionar_parcial("pistola", 1)
 	d.inventario.adicionar_parcial("municao", 24)
 	d.inventario.alternar_equipado(0)
+	_vincular(d, 0, "pistola")
 	j.global_position = Vector3(6.0, 0.0, -4.0)
 	rel.definir(12, 14 * 60.0 + 10.0)
 	rig.call("encaixar")

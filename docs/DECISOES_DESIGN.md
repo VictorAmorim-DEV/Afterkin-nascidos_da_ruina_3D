@@ -668,6 +668,35 @@ Legenda: **[aprovado]** decisão · **[conceito]** direção conceitual · **[fu
    `-diretor-de-audio`, depois da Bíblia de Arte. A aprovação final é sempre humana.
 7. **[aprovado] Hardware e metas mantidos** (A3, `PADRAO_TECNICO.md` §5). A qualidade se valida na Godot; imagem
    conceitual não prova desempenho.
+8. **[aprovado] Referência do gameplay e da HUD** (08/12/2026):
+   - A referência é `docs/referencias/3d/11_interface/AFTERKIN_VISUAL_TARGET_GAMEPLAY_01.png`.
+   - Vale para acabamento gráfico, realismo, materiais, iluminação, vegetação, integração ambiental, identidade e estética
+     da HUD.
+   - **Não** valem: a câmera da imagem (a isométrica aprovada continua), mecânicas, valores, missões, equipamentos e
+     atalhos ilustrativos.
+   - **Direção de produção** (detalhe na Bíblia de Arte):
+     - fonte high poly quando preciso; final mid/high poly otimizado por categoria;
+     - PBR, retopologia, bake, LOD e colisão simplificada;
+     - validação técnica e de desempenho.
+9. **[aprovado] HUD revisada pela referência** (aguarda o playtest; `PENDENCIAS.md`):
+   - Layout:
+     - retrato e barras no canto superior esquerdo;
+     - minimapa, relógio (cápsula com fase e hora; temperatura embaixo) e objetivo à direita;
+     - o dia não fica fixo: "Dia N" aparece no alto, no centro, e some em ~15 s, ao entrar na partida e quando o dia vira;
+     - barra de acesso rápido vertical no canto inferior esquerdo;
+     - atalhos no centro;
+     - equipamento e F1–F4 no canto inferior direito.
+   - **Teclas:** Inventário **B**, Fabricação **I**, Mapa M, Diário J; **Tab livre**; Beber sangue foi de B para **V**,
+     por conflito (provisório e remapeável na tela de controles).
+   - **Acabamento final** (08/12/2026, aprovado o layout): cores mais vivas nas barras, tipografia própria da HUD
+     (Barlow Semi Condensed, SIL OFL 1.1; Regular, Medium e SemiBold) e nível integrado ao retrato.
+   - **Aprovada pelo Victor em 08/12/2026:** esta HUD é a referência funcional e visual (substitui o layout da 02.5A).
+     Paleta e tipografia entram na futura Bíblia de Arte.
+   - **Minimapa:** Norte fixo no topo por padrão (mapa, rumos, marcadores e seta na mesma referência geográfica:
+     Norte = -Z, Leste = +X). "Acompanhar câmera" fica como opção em Configurações; a definitiva vai para JOGO, na C2.
+   - A barra de acesso rápido começa expandida em toda partida, salvo a preferência "mostrar ao iniciar" (categoria
+     JOGO da C2). Minimizar ou fechar vale só para a partida.
+   - A engrenagem abre as configurações; o ESC mantém a hierarquia.
 
 ---
 

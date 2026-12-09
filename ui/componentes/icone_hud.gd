@@ -2,7 +2,8 @@ class_name IconeHud
 extends Control
 ## Ícone de traço fino desenhado em código (sem textura): provisório e leve, no estilo do tema. Só redesenha quando
 ## o tipo ou a cor mudam. Tipos: vida, fome, sede, folego, fadiga, sol, sangue, termometro, doenca, infeccao,
-## aquecido, exausto, sobrecarga, rato, cama, sequela, e as seis fases do relógio (fase_0 … fase_5).
+## aquecido, exausto, sobrecarga, rato, cama, sequela, as seis fases do relógio (fase_0 … fase_5) e, na revisão da HUD,
+## engrenagem, mochila, ferramentas, mapa, diario, retrato (provisório), menos, fechar e expandir.
 
 var tipo: String = "":
 	set(v):
@@ -17,6 +18,7 @@ var cor: Color = TemaAfterkin.TEXTO:
 
 
 var _c: Color = TemaAfterkin.TEXTO        ## cor desta passada (sombra ou a cor do ícone)
+var espessura: float = 1.0                 ## multiplica o traço (as barras de status usam ícones mais sólidos)
 
 
 static func novo(t: String, c: Color, lado: float = 16.0) -> IconeHud:
@@ -41,7 +43,7 @@ func _draw() -> void:
 func _figura() -> void:
 	var s: float = minf(size.x, size.y)
 	var o: Vector2 = (size - Vector2(s, s)) * 0.5
-	var w: float = maxf(1.2, s / 11.0)
+	var w: float = maxf(1.2, s / 11.0) * espessura
 	# todas as figuras são feitas numa caixa 0..1 e escaladas para o tamanho do ícone
 	var p := func(x: float, y: float) -> Vector2: return o + Vector2(x, y) * s
 	match tipo:
@@ -101,6 +103,51 @@ func _figura() -> void:
 			_poli([p.call(.5, .88), p.call(.12, .46), p.call(.24, .2), p.call(.5, .32), p.call(.76, .2), p.call(.88, .46)], w)
 			draw_line(p.call(.5, .32), p.call(.42, .54), _c, w, true)
 			draw_line(p.call(.42, .54), p.call(.56, .66), _c, w, true)
+		"engrenagem":                               # barra de acesso rápido (revisão da HUD, 08/12/2026)
+			var cg: Vector2 = p.call(.5, .5)
+			draw_arc(cg, s * 0.27, 0.0, TAU, 20, _c, w, true)
+			draw_arc(cg, s * 0.1, 0.0, TAU, 12, _c, w, true)
+			for k in 8:
+				var ag: float = TAU * float(k) / 8.0
+				var dg := Vector2(cos(ag), sin(ag))
+				var tg := Vector2(-dg.y, dg.x) * s * 0.06
+				draw_colored_polygon(PackedVector2Array([cg + dg * s * 0.25 + tg, cg + dg * s * 0.42 + tg * 0.7,
+					cg + dg * s * 0.42 - tg * 0.7, cg + dg * s * 0.25 - tg]), _c)
+		"mochila":
+			_poli([p.call(.24, .3), p.call(.76, .3), p.call(.82, .9), p.call(.18, .9)], w)
+			draw_arc(p.call(.5, .3), s * 0.14, PI, TAU, 10, _c, w, true)
+			_poli([p.call(.32, .56), p.call(.68, .56), p.call(.68, .76), p.call(.32, .76)], w)
+			draw_line(p.call(.32, .64), p.call(.68, .64), _c, w * 0.8, true)
+		"ferramentas":                              # martelo e chave cruzados
+			draw_line(p.call(.2, .86), p.call(.68, .32), _c, w * 1.3, true)
+			_poli([p.call(.52, .18), p.call(.76, .1), p.call(.9, .26), p.call(.7, .44)], w, true)
+			draw_line(p.call(.8, .86), p.call(.34, .36), _c, w * 1.3, true)
+			draw_arc(p.call(.28, .28), s * 0.13, PI * 0.15, PI * 1.6, 12, _c, w * 1.2, true)
+		"mapa":
+			_poli([p.call(.1, .22), p.call(.36, .12), p.call(.64, .22), p.call(.9, .12), p.call(.9, .8), p.call(.64, .9),
+				p.call(.36, .8), p.call(.1, .9)], w)
+			draw_line(p.call(.36, .12), p.call(.36, .8), _c, w * 0.8, true)
+			draw_line(p.call(.64, .22), p.call(.64, .9), _c, w * 0.8, true)
+		"diario":
+			_poli([p.call(.5, .22), p.call(.86, .14), p.call(.86, .8), p.call(.5, .88)], w)
+			_poli([p.call(.5, .22), p.call(.14, .14), p.call(.14, .8), p.call(.5, .88)], w)
+			for yy in [.36, .5, .64]:
+				draw_line(p.call(.22, yy - .04), p.call(.42, yy), _c, w * 0.6, true)
+		"retrato":                                  # PROVISÓRIO: busto genérico até existir o retrato real do personagem
+			draw_circle(p.call(.5, .36), s * 0.17, _c)
+			var ombro := PackedVector2Array()
+			for k in 17:
+				var ar: float = PI + PI * float(k) / 16.0
+				ombro.append(p.call(.5, 1.0) + Vector2(cos(ar) * s * 0.36, sin(ar) * s * 0.4))
+			draw_colored_polygon(ombro, _c)
+		"menos":
+			draw_line(p.call(.24, .5), p.call(.76, .5), _c, w * 1.2, true)
+		"fechar":
+			draw_line(p.call(.26, .26), p.call(.74, .74), _c, w * 1.2, true)
+			draw_line(p.call(.74, .26), p.call(.26, .74), _c, w * 1.2, true)
+		"expandir":                                 # barra minimizada: três traços (abre de novo)
+			for yy in [.3, .5, .7]:
+				draw_line(p.call(.24, yy), p.call(.76, yy), _c, w * 1.1, true)
 		"fase_0":                                   # madrugada: lua e estrela
 			_lua(o, s * 0.8, w)
 			_estrela(p.call(.82, .2), s * 0.07)

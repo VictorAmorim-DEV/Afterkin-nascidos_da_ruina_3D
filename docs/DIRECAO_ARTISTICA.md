@@ -114,6 +114,30 @@ Um **DirectionalLight3D** faz o sol e a lua, girando com a hora. O `WorldEnviron
 - **Objetivo:** evitar estilos misturados, escalas e proporções diferentes, luz incoerente, cara de montagem, modelos
   genéricos, retrabalho e inconsistência entre personagens, cenários e interface.
 
+- **Referência aprovada do gameplay e da HUD:** `referencias/3d/11_interface/AFTERKIN_VISUAL_TARGET_GAMEPLAY_01.png`.
+  - Vale para acabamento, realismo, materiais, luz, vegetação, integração ambiental e estética da HUD.
+  - Não vale para a câmera (fica a isométrica aprovada), nem para mecânicas, valores, missões, equipamentos ou atalhos da
+    imagem.
+- **Direção de produção** (a detalhar na Bíblia):
+  - modelo-fonte high poly quando preciso;
+  - modelo final mid/high poly otimizado por categoria;
+  - PBR, retopologia, bake dos detalhes, LOD e colisão simplificada;
+  - validação técnica e de desempenho no jogo.
+- **HUD** (revisão de 08/12/2026): uma linguagem só para tudo:
+  - grafite translúcido e moldura de metal gasto (traço escuro, luz fina em cima, cantos marcados);
+  - aro de metal no retrato, na bússola e nos botões;
+  - dourado envelhecido só para a seleção e o título da missão;
+  - ícones de traço desenhados em código (provisórios, sem textura externa);
+  - cores das necessidades vivas, sem neon: vida `d23a33`, fome `e0873a`, sede `38a4d8`, fôlego `e3c63f`, fadiga
+    `a187d9`, com gradiente discreto e reflexo suave;
+  - tipografia da HUD: **Barlow Semi Condensed** (OFL), números tabulares, Regular, Medium e SemiBold, com contorno e
+    sombra macios para ler no claro e no escuro. As outras interfaces seguem a definição da Bíblia de Arte.
+  - **Aprovado em 08/12/2026, para a Bíblia de Arte:**
+    - paleta de status: vida `#D23A33`, fome `#E0873A`, sede `#38A4D8`, fôlego `#E3C63F`, fadiga `#A187D9`, sol
+      `#C9A046`, título dourado `#F0C53D`, metal `#8D8678`/`#2A2723`, ouro envelhecido `#C9A24E`;
+    - tipografia: Barlow Semi Condensed, com Regular (texto), Medium (secundário em destaque) e SemiBold (nível, hora,
+      títulos e números).
+
 ### Bíblia de Arte (futura; depois dos protótipos)
 Documento oficial a criar **depois da aprovação dos protótipos**. Vai cobrir:
 - identidade artística, paletas, proporções e escalas;

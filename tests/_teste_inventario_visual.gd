@@ -447,26 +447,26 @@ func _revisao3(cena: Node, tela: TelaInventario, hud: HudJogo, j: Jogador, d: Pe
 	tela._process(0.15)
 	checa(not cedo and tela.dica_visivel(), "dica depois de 0,5 s (revisão 5)")
 	tela.desfocar(o)
-	# I e Tab
+	# B (inventário) e I (fabricação); Tab fica livre
 	tela.fechar()
 	await frames(2)
-	await _tecla(KEY_TAB)
+	await _tecla(KEY_I)
 	var t1: bool = tela.visible and tela.aba == 1
-	await _tecla(KEY_I)
+	await _tecla(KEY_B)
 	var t2: bool = tela.visible and tela.aba == 0
-	await _tecla(KEY_I)
+	await _tecla(KEY_B)
 	var t3: bool = not tela.visible
-	await _tecla(KEY_I)
+	await _tecla(KEY_B)
 	var t4: bool = tela.visible and tela.aba == 0
-	await _tecla(KEY_TAB)
-	var t5: bool = tela.visible and tela.aba == 1
-	await _tecla(KEY_TAB)
-	checa(t1 and t2 and t3 and t4 and t5 and not tela.visible, "Tab abre a fabricação, I o inventário, troca de aba e a tecla da aba atual fecha (%s)" % str([t1, t2, t3, t4, t5]))
-	await _tecla(KEY_TAB)
-	tela._busca.grab_focus()
 	await _tecla(KEY_I)
-	await _tecla(KEY_TAB)
-	checa(tela.visible and tela.aba == 1, "digitando na pesquisa: I e Tab não trocam nem fecham")
+	var t5: bool = tela.visible and tela.aba == 1
+	await _tecla(KEY_I)
+	checa(t1 and t2 and t3 and t4 and t5 and not tela.visible, "I abre a fabricação, B o inventário, troca de aba e a tecla da aba atual fecha (%s)" % str([t1, t2, t3, t4, t5]))
+	await _tecla(KEY_I)
+	tela._busca.grab_focus()
+	await _tecla(KEY_B)
+	await _tecla(KEY_I)
+	checa(tela.visible and tela.aba == 1, "digitando na pesquisa: B e I não trocam nem fecham")
 	tela._busca.release_focus()
 	var cam: CameraRig = cena.get_node("CameraRig")
 	var z0: float = cam.distancia_alvo
@@ -477,7 +477,7 @@ func _revisao3(cena: Node, tela: TelaInventario, hud: HudJogo, j: Jogador, d: Pe
 	await frames(2)
 	_soltar_rodinha(MOUSE_BUTTON_WHEEL_DOWN)
 	checa(perto(cam.distancia_alvo, z0, 0.001), "rodinha sem zoom com a fabricação aberta")
-	await _tecla(KEY_I)
+	await _tecla(KEY_B)
 	# posição exata
 	for i in inv.tamanho:
 		inv.slots[i] = null
@@ -754,7 +754,7 @@ func _revisao4(cena: Node, tela: TelaInventario, hud: HudJogo, j: Jogador, d: Pe
 	tela._qtd_fab.grab_focus()
 	await frames(1)
 	await _tecla(KEY_I)
-	checa(tela.visible and tela.aba == 1, "digitando a quantidade, I e Tab não acionam nada")
+	checa(tela.visible and tela.aba == 1, "digitando a quantidade, I (a tecla da aba atual) não aciona nada")
 	tela._qtd_fab.release_focus()
 	tela._trocar_aba(0)
 	tela._atualizar()

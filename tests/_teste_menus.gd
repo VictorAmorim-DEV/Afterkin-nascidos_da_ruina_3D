@@ -212,10 +212,17 @@ func _vida(menu: MenuPrincipal) -> void:
 	checa(tocadores == 1, "navegar pelos submenus não duplica a música (%d player na raiz)" % tocadores)
 	checa(menu.animar and (menu.fundo.material as ShaderMaterial).shader != null and menu.logo.material is ShaderMaterial,
 		"neblina, fogo e brilho do logo animados por shader (uma passada só no fundo)")
+	var px0: Vector2 = (menu.fundo.material as ShaderMaterial).get_shader_parameter("parallax")   # de onde parte (o mouse já andou antes)
 	_evento_mouse(Vector2(1800, 200), null)
 	await create_timer(0.6).timeout
+	# O parallax persegue o alvo (posição do mouse) com suavização exponencial, partindo de onde estava (o mouse já
+	# andou nos passos anteriores). A verificação é relativa: andou na direção do alvo, uma fração mínima, sem passar.
 	var px: Vector2 = (menu.fundo.material as ShaderMaterial).get_shader_parameter("parallax")
-	checa(px.x > 0.2 and px.y < -0.2, "parallax leve segue o mouse (%s)" % str(px))
+	var tam_m: Vector2 = menu.get_viewport().get_visible_rect().size
+	var alvo_px: Vector2 = ((menu.get_viewport().get_mouse_position() / tam_m - Vector2(0.5, 0.5)) * 2.0).clamp(Vector2(-1, -1), Vector2(1, 1))
+	var ida: Vector2 = alvo_px - px0
+	var andou: Vector2 = px - px0
+	checa(alvo_px.x > 0.1 and alvo_px.y < -0.1 and andou.normalized().dot(ida.normalized()) > 0.98 and andou.length() > ida.length() * 0.3 		and andou.length() < ida.length(), "parallax leve segue o mouse, suave, sem passar do alvo (%s → %s, alvo %s)" % [str(px0), str(px), str(alvo_px)])
 	_evento_mouse(Vector2(960, 540), null)
 	menu.definir_animacao(false)
 	await frames(2)
@@ -354,17 +361,17 @@ func _pausa(cena: Node) -> void:
 func _hierarquia(cena: Node) -> void:
 	var pausa: MenuPausa = cena.get_node("MenuPausa")
 	var tela: TelaInventario = cena.get_node("TelaInventario")
-	await _tecla(KEY_I)
-	checa(tela.visible and tela.aba == 0, "I abre o inventário")
+	await _tecla(KEY_B)
+	checa(tela.visible and tela.aba == 0, "B abre o inventário")
 	await _tecla(KEY_ESCAPE)
 	checa(not tela.visible and not pausa.aberto, "com o inventário aberto, ESC só fecha o inventário")
-	await _tecla(KEY_TAB)
-	checa(tela.visible and tela.aba == 1, "Tab abre a fabricação")
+	await _tecla(KEY_I)
+	checa(tela.visible and tela.aba == 1, "I abre a fabricação")
 	await _tecla(KEY_ESCAPE)
 	checa(not tela.visible and not pausa.aberto, "com a fabricação aberta, ESC só fecha a fabricação")
 	var d: PersonagemDados = Jogadores.dados_de(cena.get_node("Jogador"))
 	d.inventario.adicionar_parcial("pedra", 2)
-	await _tecla(KEY_I)
+	await _tecla(KEY_B)
 	var i: int = -1
 	for k in d.inventario.tamanho:
 		if d.inventario.slots[k] != null:
@@ -414,16 +421,19 @@ func _bloqueio(cena: Node) -> void:
 	var pos: Vector3 = j.global_position
 	var vel: Vector3 = j.velocity
 	var postura: int = j.postura
-	for k in [KEY_I, KEY_TAB, KEY_E, KEY_SPACE, KEY_1, KEY_Z, KEY_W]:
+	# Espaço num botão focado da pausa é "aceitar" (padrão de interface); aqui o que se testa é o jogo parado, então
+	# sem foco. (Antes o Tab da fabricação tirava o foco de Continuar por acaso; o Tab agora está livre.)
+	get_root().gui_release_focus()
+	for k in [KEY_B, KEY_I, KEY_E, KEY_SPACE, KEY_1, KEY_Z, KEY_W]:
 		await _tecla(k)
 	await _clique_em(Vector2(1500, 500))              # "atacar" com o botão esquerdo no meio do mundo
 	await fisica(5)
 	checa(not tela.visible and not Interacoes.menu_aberto and j.global_position == pos and j.velocity == vel and j.postura == postura and pausa.aberto,
-		"pausado: I, Tab, E, pulo, atalho, deitar, andar e clique não fazem nada")
+		"pausado: B, I, E, pulo, atalho, deitar, andar e clique não fazem nada")
 	await _tecla(KEY_ESCAPE)
-	await _tecla(KEY_I)
-	checa(tela.visible, "depois da pausa, I volta a abrir o inventário")
-	await _tecla(KEY_I)
+	await _tecla(KEY_B)
+	checa(tela.visible, "depois da pausa, B volta a abrir o inventário")
+	await _tecla(KEY_B)
 
 
 func _confirmacoes(cena: Node) -> MenuPrincipal:

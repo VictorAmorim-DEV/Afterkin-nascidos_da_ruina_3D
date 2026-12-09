@@ -56,7 +56,9 @@ script = ExtResource("10")
 [node name="HudJogo" type="CanvasLayer" parent="."]
 script = ExtResource("17")
 objetivo_titulo = "Área de teste"
-objetivo_texto = "Objetivo de teste: experimente a água, a fogueira e a cama. As missões chegam com os NPCs."
+objetivo_texto = "Experimente a água
+Experimente a fogueira
+Experimente a cama"
 
 [node name="InteracaoTeste" type="CanvasLayer" parent="."]
 script = ExtResource("11")

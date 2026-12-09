@@ -30,7 +30,7 @@ func _ready() -> void:
 	_coluna.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_coluna.alignment = BoxContainer.ALIGNMENT_END
 	_coluna.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_coluna.theme = TemaAfterkin.tema()          # contorno fino e sombra do tema
+	_coluna.theme = TemaAfterkin.tema_hud()          # contorno fino e sombra do tema
 	add_child(_coluna)
 	_avisos = _rotulo(Color(TemaAfterkin.DESTAQUE.lightened(0.35)))
 	_dica = _rotulo(TemaAfterkin.TEXTO)
@@ -38,7 +38,7 @@ func _ready() -> void:
 	_menu = PanelContainer.new()
 	_menu.set_anchors_preset(Control.PRESET_CENTER)
 	var estilo: StyleBoxFlat = TemaAfterkin.painel(TemaAfterkin.FUNDO_FORTE, TemaAfterkin.TRACO, 10.0)
-	_menu.theme = TemaAfterkin.tema()
+	_menu.theme = TemaAfterkin.tema_hud()
 	_menu.add_theme_stylebox_override("panel", estilo)
 	_menu_caixa = VBoxContainer.new()
 	_menu.add_child(_menu_caixa)

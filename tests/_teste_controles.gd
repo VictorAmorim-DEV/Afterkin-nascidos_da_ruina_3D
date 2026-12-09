@@ -29,6 +29,13 @@ func rodar() -> void:
 	checa(_ctrl("salvar_rapido") == KEY_F9 and _ctrl("carregar_rapido") == KEY_F10, "salvar Ctrl+F9, carregar Ctrl+F10")
 	checa(Controles._para_dict(Controles._de_dict({"tecla": KEY_F8, "ctrl": true})) == {"tecla": KEY_F8, "ctrl": true}, "o modificador vai e volta do arquivo")
 	checa(_mouse("camera_zoom_mais") == MOUSE_BUTTON_WHEEL_UP, "aproximar = rodinha para cima")
+	checa(_tecla("inventory") == KEY_B and _tecla("fabricacao") == KEY_I and _tecla("minimapa") == KEY_M and _tecla("diario") == KEY_J,
+		"revisão da HUD: B inventário, I fabricação, M mapa, J diário")
+	var tab_livre: bool = true
+	for a2 in Controles.ACOES:
+		if _tecla(str(a2[0])) == KEY_TAB:
+			tab_livre = false
+	checa(tab_livre and _tecla("morder") == KEY_V, "Tab livre; Beber sangue saiu do B (conflito) para o V")
 	checa(_tecla("camera_girar_esq") == KEY_COMMA and _tecla("camera_girar_dir") == KEY_PERIOD, "girar câmera = , e .")
 	var usadas: Dictionary = {}
 	var repetida: bool = false
@@ -67,6 +74,18 @@ func rodar() -> void:
 
 	Controles.restaurar()
 	checa(_tecla("run") == KEY_SHIFT and _tecla("transform") == KEY_Q and _tecla("crouch") == KEY_CTRL, "restaurar volta os padrões")
+
+	# migração v3 → v4: padrão antigo migra; personalização fica; tecla nova ocupada não é tomada
+	_salvar_v3({"inventory": KEY_I, "fabricacao": KEY_TAB, "morder": KEY_B})
+	checa(_tecla("inventory") == KEY_B and _tecla("fabricacao") == KEY_I and _tecla("morder") == KEY_V,
+		"arquivo antigo no padrão: migra para B, I e V")
+	checa(_versao_salva() == Controles.VERSAO_TECLAS, "arquivo regravado na versão 4")
+	_salvar_v3({"inventory": KEY_K, "fabricacao": KEY_TAB, "morder": KEY_B})
+	checa(_tecla("inventory") == KEY_K and _tecla("fabricacao") == KEY_I, "inventário personalizado (K) fica; fabricação migra para I")
+	_salvar_v3({"inventory": KEY_I, "fabricacao": KEY_TAB, "morder": KEY_B, "jump": KEY_B})
+	checa(_tecla("jump") == KEY_B and _tecla("inventory") == KEY_I and _tecla("fabricacao") == KEY_TAB and _tecla("morder") == KEY_V,
+		"B já usado pelo jogador (pulo): inventário fica no I e fabricação no Tab, sem conflito")
+	Controles.restaurar()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ))
 
 
@@ -84,3 +103,22 @@ func _mouse(acao: String) -> int:
 func _ctrl(acao: String) -> int:
 	var ev: InputEventKey = Controles.evento(acao) as InputEventKey
 	return ev.physical_keycode if ev != null and ev.ctrl_pressed else KEY_NONE
+
+
+## Grava um arquivo da versão 3 com estas teclas (o resto no padrão novo) e relê como se o jogo abrisse.
+func _salvar_v3(teclas: Dictionary) -> void:
+	Controles.restaurar()
+	var cfg := ConfigFile.new()
+	cfg.load(ARQ)
+	for acao in teclas:
+		cfg.set_value("controles", acao, {"tecla": teclas[acao]})
+	cfg.set_value("meta", "versao_teclas", 3)
+	cfg.save(ARQ)
+	Controles._carregado = false
+	Controles.iniciar()
+
+
+func _versao_salva() -> int:
+	var cfg := ConfigFile.new()
+	cfg.load(ARQ)
+	return int(cfg.get_value("meta", "versao_teclas", 0))

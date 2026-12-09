@@ -6,12 +6,19 @@ extends Control
 ## água e itens no chão, num raio de METROS. Redesenha no máximo REDESENHOS_S vezes por segundo.
 
 const METROS: float = 35.0               ## o raio do mapa mostra 35 m
-const FAIXA: float = 20.0                ## largura da moldura da bússola (px)
+const FAIXA: float = 16.0                ## largura do aro da bússola (px)
 const REDESENHOS_S: float = 30.0
 const RUMOS: Array = [["N", 0.0, true], ["NE", 45.0, false], ["E", 90.0, true], ["SE", 135.0, false],
 	["S", 180.0, true], ["SW", 225.0, false], ["W", 270.0, true], ["NW", 315.0, false]]
 
 var giro: float = 0.0                    ## da câmera (rad), atualizado pela HUD
+## Orientação (08/12/2026): true = Norte fixo no topo (padrão; mapa geográfico, -Z em cima e +X à direita, só a seta
+## gira); false = acompanhar câmera (o comportamento rotativo anterior). Preferência em PreferenciasJogo.
+var norte_fixo: bool = true:
+	set(v):
+		if v != norte_fixo:
+			norte_fixo = v
+			queue_redraw()
 var centro_mundo: Vector3 = Vector3.ZERO
 var face: float = 0.0                    ## para onde o jogador olha (rad, padrão do Jogador)
 var marcadores: Array = []               ## [[tipo, Vector3]] tipo: fogueira_acesa, fogueira, cama, agua, item, jogador
@@ -29,6 +36,27 @@ func atualizar(delta: float) -> void:
 		queue_redraw()
 
 
+## Giro usado no desenho: mapa, rumos, marcadores e seta usam a MESMA referência.
+func giro_efetivo() -> float:
+	return 0.0 if norte_fixo else giro
+
+
+## Direção na tela de um rumo do mundo (rad; 0 = N, PI/2 = L), na orientação atual.
+func rumo_tela(rumo: float) -> Vector2:
+	return EstadoHud.rumo_na_tela(rumo, giro_efetivo())
+
+
+## Deslocamento na tela (px a partir do centro) de um ponto do mundo, na orientação atual.
+func ponto_tela(p3: Vector3) -> Vector2:
+	var rel := Vector2(p3.x - centro_mundo.x, p3.z - centro_mundo.z)
+	return EstadoHud.para_tela(rel, giro_efetivo(), (raio() - FAIXA - 6.0) / METROS)
+
+
+## Direção da seta do jogador na tela (face é a rotation.y do visual: rumo = -face).
+func direcao_seta() -> Vector2:
+	return rumo_tela(-face)
+
+
 func raio() -> float:
 	return minf(size.x, size.y) * 0.5
 
@@ -37,45 +65,59 @@ func _draw() -> void:
 	var c: Vector2 = size * 0.5
 	var r: float = raio()
 	var ri: float = r - FAIXA
-	# fundo e anéis finos
-	draw_circle(c, r, Color(TemaAfterkin.FUNDO_FORTE, 0.82))
-	draw_circle(c, ri, Color(0.11, 0.115, 0.1, 0.78))
-	draw_arc(c, ri * 0.5, 0.0, TAU, 48, Color(TemaAfterkin.TRACO, 0.14), 1.0, true)
-	draw_line(c + Vector2(-ri, 0), c + Vector2(ri, 0), Color(TemaAfterkin.TRACO, 0.08), 1.0)
-	draw_line(c + Vector2(0, -ri), c + Vector2(0, ri), Color(TemaAfterkin.TRACO, 0.08), 1.0)
-	draw_arc(c, r - 1.0, 0.0, TAU, 72, TemaAfterkin.TRACO, 1.5, true)
-	draw_arc(c, ri, 0.0, TAU, 72, Color(TemaAfterkin.TRACO, 0.7), 1.0, true)
-	# marcas da bússola a cada 15° (as de 45° ficam com as letras)
+	var g: float = giro_efetivo()                 # 0 = Norte fixo no topo; senão acompanha a câmera
+	# estilo da referência (08/12/2026): miolo escuro esverdeado, aro grosso de metal gasto com dois pinos nas
+	# laterais e o "N" num selo sobre o aro (fixo às 12 h no modo Norte fixo; gira no modo acompanhar câmera)
+	draw_circle(c, ri, Color(0.10, 0.115, 0.085, 0.9))
+	draw_circle(c, ri * 0.72, Color(0.12, 0.135, 0.1, 0.35))
+	draw_arc(c, ri * 0.5, 0.0, TAU, 48, Color(TemaAfterkin.TRACO, 0.12), 1.0, true)
+	draw_line(c + Vector2(-ri, 0), c + Vector2(ri, 0), Color(TemaAfterkin.TRACO, 0.07), 1.0)
+	draw_line(c + Vector2(0, -ri), c + Vector2(0, ri), Color(TemaAfterkin.TRACO, 0.07), 1.0)
+	draw_arc(c, ri + 1.5, 0.0, TAU, 72, Color(0, 0, 0, 0.6), 3.0, true)            # sombra interna do aro
+	draw_arc(c, r - FAIXA * 0.5, 0.0, TAU, 96, Color(0.16, 0.15, 0.135, 0.97), FAIXA, true)
+	draw_arc(c, r - FAIXA * 0.5, 0.0, TAU, 96, Color(0.05, 0.05, 0.045, 0.5), FAIXA * 0.35, true)
+	TemaAfterkin.anel(self, c, r, 3.0)
+	draw_arc(c, ri + 0.5, PI * 0.75, PI * 1.75, 48, Color(0, 0, 0, 0.7), 1.2, true)
+	draw_arc(c, ri + 0.5, -PI * 0.25, PI * 0.75, 48, Color(TemaAfterkin.METAL_CLARO, 0.5), 1.0, true)
+	for lado in [-1.0, 1.0]:                                                           # pinos laterais (fixos)
+		var pino: Vector2 = c + Vector2(lado * (r - FAIXA * 0.5), 0.0)
+		draw_circle(pino, 3.2, Color(0.08, 0.08, 0.07))
+		draw_circle(pino - Vector2(0.8, 0.8), 1.6, Color(TemaAfterkin.METAL_CLARO, 0.7))
+	# marcas a cada 15° (as de 45° ficam com as letras)
 	for k in 24:
 		if k % 3 == 0:
 			continue
-		var dir: Vector2 = EstadoHud.rumo_na_tela(deg_to_rad(15.0 * k), giro)
-		draw_line(c + dir * (r - 4.0), c + dir * (r - 8.0), Color(TemaAfterkin.TRACO, 0.6), 1.0, true)
+		var dir: Vector2 = EstadoHud.rumo_na_tela(deg_to_rad(15.0 * k), g)
+		draw_line(c + dir * (r - 5.0), c + dir * (r - 8.0), Color(TemaAfterkin.METAL_CLARO, 0.45), 1.0, true)
 	var fonte: Font = get_theme_default_font()
 	for rr in RUMOS:
-		var grande: bool = rr[2]
-		var tam: int = 14 if grande else 9
-		var dir2: Vector2 = EstadoHud.rumo_na_tela(deg_to_rad(float(rr[1])), giro)
-		var pos: Vector2 = c + dir2 * (r - FAIXA * 0.5)
 		var txt: String = rr[0]
+		var dir2: Vector2 = EstadoHud.rumo_na_tela(deg_to_rad(float(rr[1])), g)
+		if txt == "N":
+			var sp: Vector2 = c + dir2 * (r - FAIXA * 0.5)
+			draw_circle(sp, 11.5, Color(0.06, 0.06, 0.055, 0.97))
+			draw_arc(sp, 11.0, 0.0, TAU, 24, Color(TemaAfterkin.METAL_CLARO, 0.8), 1.5, true)
+			var wn: float = fonte.get_string_size("N", HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+			draw_string(fonte, sp + Vector2(-wn * 0.5, 5.0), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.95, 0.93, 0.88))
+			continue
+		var grande: bool = rr[2]
+		var tam: int = 12 if grande else 9
+		var pos: Vector2 = c + dir2 * (r - FAIXA * 0.5)
 		var w: float = fonte.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
-		var cor: Color = TemaAfterkin.DESTAQUE if txt == "N" else (TemaAfterkin.TEXTO if grande else TemaAfterkin.TEXTO_FRACO)
-		draw_string_outline(fonte, pos + Vector2(-w * 0.5, tam * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 3, TemaAfterkin.SOMBRA_TEXTO)
+		var cor: Color = Color(TemaAfterkin.TEXTO, 0.7) if grande else Color(TemaAfterkin.TEXTO, 0.38)
+		draw_string_outline(fonte, pos + Vector2(-w * 0.5, tam * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 2, TemaAfterkin.SOMBRA_TEXTO)
 		draw_string(fonte, pos + Vector2(-w * 0.5, tam * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, cor)
 	# marcadores
-	var px: float = (ri - 6.0) / METROS
 	for m in marcadores:
-		var p3: Vector3 = m[1]
-		var rel := Vector2(p3.x - centro_mundo.x, p3.z - centro_mundo.z)
-		var t: Vector2 = EstadoHud.para_tela(rel, giro, px)
+		var t: Vector2 = ponto_tela(m[1])
 		if t.length() > ri - 6.0:
 			continue
 		_marcador(str(m[0]), c + t)
 	# o jogador: seta no centro, na direção para onde olha
-	var f: Vector2 = EstadoHud.rumo_na_tela(-face, giro)
+	var f: Vector2 = direcao_seta()
 	var lado := Vector2(-f.y, f.x)
-	var seta := PackedVector2Array([c + f * 9.0, c - f * 6.0 + lado * 6.0, c - f * 2.5, c - f * 6.0 - lado * 6.0])
-	draw_colored_polygon(seta, TemaAfterkin.DESTAQUE)
+	var seta := PackedVector2Array([c + f * 11.0, c - f * 7.0 + lado * 7.0, c - f * 3.0, c - f * 7.0 - lado * 7.0])
+	draw_colored_polygon(seta, Color("e8c43a"))                                    # seta amarela, como a referência
 	seta.append(seta[0])
 	draw_polyline(seta, TemaAfterkin.SOMBRA_TEXTO, 1.0, true)
 
