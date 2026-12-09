@@ -687,7 +687,7 @@ Legenda: **[aprovado]** decisão · **[conceito]** direção conceitual · **[fu
      - barra de acesso rápido vertical no canto inferior esquerdo;
      - atalhos no centro;
      - equipamento e F1–F4 no canto inferior direito.
-   - **Teclas:** Inventário **B**, Fabricação **I**, Mapa M, Diário J; **Tab livre**; Beber sangue foi de B para **V**,
+   - **Teclas** (invertidas pelo Victor em 09/12/2026, versão 5 das teclas): Inventário **I**, Fabricação **B**, Mapa M, Diário J; **Tab livre**; Beber sangue foi de B para **V**,
      por conflito (provisório e remapeável na tela de controles).
    - **Acabamento final** (08/12/2026, aprovado o layout): cores mais vivas nas barras, tipografia própria da HUD
      (Barlow Semi Condensed, SIL OFL 1.1; Regular, Medium e SemiBold) e nível integrado ao retrato.

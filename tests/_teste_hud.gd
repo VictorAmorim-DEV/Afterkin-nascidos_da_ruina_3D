@@ -356,7 +356,7 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	var ids: Array = br.botoes.keys()
 	checa(ids == ["configuracoes", "inventario", "fabricacao", "mapa", "diario"], "barra rápida na ordem: engrenagem, mochila, ferramentas, mapa, diário")
 	var teclas: Array = ids.map(func(i: String) -> String: return (br.botoes[i] as BotaoRapido).tecla)
-	checa(teclas == [Controles.nome("menu"), "B", "I", "M", "J"], "teclas mostradas: as configuradas %s" % str(teclas))
+	checa(teclas == [Controles.nome("menu"), "I", "B", "M", "J"], "teclas mostradas: as configuradas %s" % str(teclas))
 	checa(not (br.botoes["mapa"] as BotaoRapido).disponivel and not (br.botoes["diario"] as BotaoRapido).disponivel \
 		and (br.botoes["inventario"] as BotaoRapido).disponivel and (br.botoes["mapa"] as BotaoRapido).tooltip_text.contains("M3D-05"),
 		"mapa (M3D-05) e diário (C3) indisponíveis, com o motivo na dica")
@@ -403,9 +403,9 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	# fechar, teclas continuam, restaurar pelas configurações (sem mudar a preferência)
 	await _clicar(br.btn_fechar)
 	var f1: bool = not br.visible
-	await _tecla(KEY_B)
+	await _tecla(KEY_I)
 	var f2: bool = tela.visible
-	await _tecla(KEY_B)
+	await _tecla(KEY_I)
 	await _tecla(KEY_ESCAPE)
 	pausa._mostrar_config()
 	await frames(2)
@@ -416,7 +416,7 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	await _tecla(KEY_ESCAPE)
 	await _tecla(KEY_ESCAPE)
 	checa(f1 and f2 and f3 and f4 and PreferenciasJogo.barra_ao_iniciar and not pausa.aberto,
-		"fechar esconde a barra, B continua abrindo o inventário, e as configurações a mostram de novo %s" % str([f1, f2, f3, f4]))
+		"fechar esconde a barra, I continua abrindo o inventário, e as configurações a mostram de novo %s" % str([f1, f2, f3, f4]))
 	# remapeamento: a HUD mostra a tecla nova
 	var k := InputEventKey.new()
 	k.physical_keycode = KEY_K
@@ -425,7 +425,7 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	var rk: bool = (br.botoes["inventario"] as BotaoRapido).tecla == "K"
 	Controles.restaurar()
 	hud._atualizar_teclas()
-	checa(rk and (br.botoes["inventario"] as BotaoRapido).tecla == "B", "remapeado para K, a barra mostra K; restaurado, volta ao B")
+	checa(rk and (br.botoes["inventario"] as BotaoRapido).tecla == "I", "remapeado para K, a barra mostra K; restaurado, volta ao I")
 	# item na mão: destaque dourado no atalho
 	var inv: Inventario = d.inventario
 	var i_p: int = inv.slots.find(inv.slots.filter(func(x: Variant) -> bool: return x != null and str(x["id"]) == "pistola")[0])

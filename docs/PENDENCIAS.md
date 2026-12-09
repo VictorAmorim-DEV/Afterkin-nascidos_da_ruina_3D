@@ -266,7 +266,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 
 ## M3D-02.5A — Identidade visual e HUD (✅ `d5a8907`, aprovada integralmente em 03/12/2026 após o playtest em janela própria, 579 verificações)
 - ✅ **Revisão completa da HUD:** aprovada pelo Victor em 08/12/2026, com 935 verificações (`33f4023`). Alvo: `AFTERKIN_VISUAL_TARGET_GAMEPLAY_01.png`. Passa a ser a referência funcional e visual da HUD, no lugar do layout da 02.5A.
-  - **Aprovados:** retrato circular, nível integrado, cinco barras, paleta, gradientes e metal, Barlow Semi Condensed, condições e Diagnóstico, minimapa circular com Norte fixo (padrão) e acompanhar câmera, hora e temperatura, aviso do dia, painel de missões, barra de acesso rápido (minimizar, fechar, restaurar, preferência ao iniciar), atalhos B, I, M, J e ESC, hotbar 1–8, F1–F4 em 2x2, equipamento e arremessável G, integração com inventário e fabricação, escalas e resoluções.
+  - **Aprovados:** retrato circular, nível integrado, cinco barras, paleta, gradientes e metal, Barlow Semi Condensed, condições e Diagnóstico, minimapa circular com Norte fixo (padrão) e acompanhar câmera, hora e temperatura, aviso do dia, painel de missões, barra de acesso rápido (minimizar, fechar, restaurar, preferência ao iniciar), atalhos I, B, M, J e ESC (I e B invertidos em 09/12/2026), hotbar 1–8, F1–F4 em 2x2, equipamento e arremessável G, integração com inventário e fabricação, escalas e resoluções.
   - **Ajuste final:** +1 ponto nos objetivos, nas teclas da barra rápida, nos números e quantidades dos slots e nos rumos do minimapa; painel de missões 12 px mais baixo.
   - **Painel de missões (08/12/2026, aprovado pelo Victor):**
     - Desceu mais 40 px (62 px abaixo da temperatura).
@@ -283,10 +283,10 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - **Condições:** ao lado das barras, com o mesmo texto de `EstadoHud` (as regras do Diagnóstico não mudaram).
   - **Direita:** minimapa no canto superior direito, no estilo da referência (aro grosso de metal, selo do "N" girando com a câmera, seta amarela). Encostada embaixo, a cápsula com a fase e a hora, e a temperatura logo abaixo; depois, o objetivo, compacto, como a referência: título em dourado e uma caixinha por item, marcada só quando houver o sistema de missões (M3D-07). O texto do objetivo de teste foi dividido em três itens: "Experimente a água / a fogueira / a cama".
   - **Dia:** "— DIA N —" aparece no alto, no centro, ao entrar na partida e quando o dia vira. Entra em 2 s, fica 11 s e some em 2,5 s (Victor, 08/12/2026).
-  - **Barra de acesso rápido** no canto inferior esquerdo: engrenagem (ESC) abre as configurações; mochila (B) e ferramentas (I) abrem as telas. O mapa (M3D-05) e o diário (C3) ficam indisponíveis. O "−" minimiza e o "×" fecha; a barra volta pelas configurações e as teclas continuam valendo.
+  - **Barra de acesso rápido** no canto inferior esquerdo: engrenagem (ESC) abre as configurações; mochila (I) e ferramentas (B) abrem as telas. O mapa (M3D-05) e o diário (C3) ficam indisponíveis. O "−" minimiza e o "×" fecha; a barra volta pelas configurações e as teclas continuam valendo.
   - **Atalhos e habilidades:** placa central com o item na mão em dourado; F1–F4 em 2×2, aprovados; equipamento e arremessável à esquerda das habilidades.
   - **Acabamento:** moldura de metal gasto única em slots, placas, barras, retrato, bússola e botões.
-  - **Teclas (versão 4):** Inventário B, Fabricação I, Tab livre, Beber sangue V (o B era dele; a ação ainda não tem efeito). A migração só mexe em quem estava no padrão antigo e nunca toma uma tecla já usada.
+  - **Teclas (versão 5, 09/12/2026):** Inventário **I**, Fabricação **B** (invertidas a pedido do Victor; migração v4→v5 troca as duas só se ainda estiverem no padrão e a tecla nova estiver livre). Na versão 4 eram Inventário B, Fabricação I; Tab livre, Beber sangue V (o B era dele; a ação ainda não tem efeito). A migração só mexe em quem estava no padrão antigo e nunca toma uma tecla já usada.
   - **Acabamento final (08/12/2026):**
     - **Paleta:** vida `d23a33`, fome `e0873a`, sede `38a4d8`, fôlego `e3c63f`, fadiga `a187d9`; o sol do vampiro continua `c9a046`.
     - **Barras:** gradiente discreto, reflexo suave e aresta clara na ponta chanfrada.

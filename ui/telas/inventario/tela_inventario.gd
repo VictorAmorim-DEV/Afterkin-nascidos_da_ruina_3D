@@ -1,6 +1,6 @@
 class_name TelaInventario
 extends CanvasLayer
-## Inventário visual e fabricação (M3D-02.5B; ação "inventory", B desde a revisão da HUD de 08/12/2026; fabricação, I). Substitui a tela provisória da 02.3/02.4.
+## Inventário visual e fabricação (M3D-02.5B; ação "inventory", I; fabricação, B, desde 09/12/2026). Substitui a tela provisória da 02.3/02.4.
 ## Aba Inventário (revisão 2, playtest do Victor): equipamento (silhueta provisória com os encaixes ligados ao
 ## corpo), mochila (15 slots do corpo + os da mochila vestida, até 40; os que faltam aparecem com cadeado) com peso e
 ## sobrecarga pela capacidade atual, e o armazenamento externo à direita, estilo "chão + contêineres por perto": uma
@@ -201,7 +201,7 @@ func abrir_conteiner(_quem: Node3D, cont: Node3D) -> void:
 
 func _unhandled_input(evento: InputEvent) -> void:
 	var tecla_inv: bool = evento.is_action_pressed("inventory")
-	if tecla_inv or evento.is_action_pressed("fabricacao"):   # B = Inventário, I = Fabricação; a da aba atual fecha
+	if tecla_inv or evento.is_action_pressed("fabricacao"):   # I = Inventário, B = Fabricação (padrões; remapeáveis); a da aba atual fecha
 		if _digitando():
 			return
 		alternar_aba(0 if tecla_inv else 1)
@@ -225,7 +225,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 			return
 
 
-## Abre na aba pedida, troca de aba, ou fecha se ela já está aberta (tecla B/I e a barra de acesso rápido da HUD).
+## Abre na aba pedida, troca de aba, ou fecha se ela já está aberta (teclas I/B e a barra de acesso rápido da HUD).
 func alternar_aba(n: int) -> void:
 	if visible and aba == n:
 		fechar()
@@ -426,7 +426,7 @@ func _montar() -> void:
 	fechar_b.focus_mode = Control.FOCUS_NONE
 	fechar_b.custom_minimum_size = Vector2(38, 38)
 	fechar_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	fechar_b.tooltip_text = "Fechar (I)"
+	fechar_b.tooltip_text = "Fechar (ESC)"
 	fechar_b.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	fechar_b.add_theme_stylebox_override("hover", TemaAfterkin.painel(Color(TemaAfterkin.ALERTA, 0.15), Color(TemaAfterkin.ALERTA, 0.6), 0.0))
 	fechar_b.add_theme_stylebox_override("pressed", TemaAfterkin.painel(Color(TemaAfterkin.ALERTA, 0.3), TemaAfterkin.ALERTA, 0.0))

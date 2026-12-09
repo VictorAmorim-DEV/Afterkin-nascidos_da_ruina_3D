@@ -532,7 +532,7 @@ func _montar_atalhos() -> void:
 # --- barra de acesso rápido ---
 
 ## Clique num ícone: só o que já existe. Configurações abre direto a tela de configurações do menu de pausa (o ESC
-## continua com a hierarquia dele); inventário e fabricação fazem o mesmo que B e I.
+## continua com a hierarquia dele); inventário e fabricação fazem o mesmo que I e B.
 func _acionar(id: String) -> void:
 	match id:
 		"configuracoes":

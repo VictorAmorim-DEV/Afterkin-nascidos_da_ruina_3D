@@ -1,7 +1,7 @@
 class_name BarraRapidaHud
 extends Control
 ## Barra vertical de acesso rápido (revisão da HUD, 08/12/2026), no canto inferior esquerdo. De cima para baixo:
-## Configurações (ESC), Inventário (B), Fabricação (I), Mapa (M) e Diário (J). A tecla mostrada é a configurada agora.
+## Configurações (ESC), Inventário (I), Fabricação (B), Mapa (M) e Diário (J). A tecla mostrada é a configurada agora.
 ## O clique só chama o que já existe: configurações (menu de pausa), inventário e fabricação. Mapa (M3D-05) e diário
 ## (M3D-02.5C3) ficam indisponíveis, sem tela fictícia. "−" recolhe num botão pequeno; "×" esconde tudo (as teclas
 ## continuam valendo) e a barra volta pelas configurações. Ao entrar na partida ela começa expandida, salvo se o

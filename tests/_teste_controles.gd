@@ -29,8 +29,8 @@ func rodar() -> void:
 	checa(_ctrl("salvar_rapido") == KEY_F9 and _ctrl("carregar_rapido") == KEY_F10, "salvar Ctrl+F9, carregar Ctrl+F10")
 	checa(Controles._para_dict(Controles._de_dict({"tecla": KEY_F8, "ctrl": true})) == {"tecla": KEY_F8, "ctrl": true}, "o modificador vai e volta do arquivo")
 	checa(_mouse("camera_zoom_mais") == MOUSE_BUTTON_WHEEL_UP, "aproximar = rodinha para cima")
-	checa(_tecla("inventory") == KEY_B and _tecla("fabricacao") == KEY_I and _tecla("minimapa") == KEY_M and _tecla("diario") == KEY_J,
-		"revisão da HUD: B inventário, I fabricação, M mapa, J diário")
+	checa(_tecla("inventory") == KEY_I and _tecla("fabricacao") == KEY_B and _tecla("minimapa") == KEY_M and _tecla("diario") == KEY_J,
+		"padrão (09/12/2026): I inventário, B fabricação, M mapa, J diário")
 	var tab_livre: bool = true
 	for a2 in Controles.ACOES:
 		if _tecla(str(a2[0])) == KEY_TAB:
@@ -77,14 +77,22 @@ func rodar() -> void:
 
 	# migração v3 → v4: padrão antigo migra; personalização fica; tecla nova ocupada não é tomada
 	_salvar_v3({"inventory": KEY_I, "fabricacao": KEY_TAB, "morder": KEY_B})
-	checa(_tecla("inventory") == KEY_B and _tecla("fabricacao") == KEY_I and _tecla("morder") == KEY_V,
-		"arquivo antigo no padrão: migra para B, I e V")
-	checa(_versao_salva() == Controles.VERSAO_TECLAS, "arquivo regravado na versão 4")
+	checa(_tecla("inventory") == KEY_I and _tecla("fabricacao") == KEY_B and _tecla("morder") == KEY_V,
+		"arquivo v3 no padrão: passa pela v4 e pela v5 e termina em I, B e V")
+	checa(_versao_salva() == Controles.VERSAO_TECLAS, "arquivo regravado na versão atual")
 	_salvar_v3({"inventory": KEY_K, "fabricacao": KEY_TAB, "morder": KEY_B})
-	checa(_tecla("inventory") == KEY_K and _tecla("fabricacao") == KEY_I, "inventário personalizado (K) fica; fabricação migra para I")
+	checa(_tecla("inventory") == KEY_K and _tecla("fabricacao") == KEY_B, "inventário personalizado (K) fica; fabricação chega ao B")
 	_salvar_v3({"inventory": KEY_I, "fabricacao": KEY_TAB, "morder": KEY_B, "jump": KEY_B})
 	checa(_tecla("jump") == KEY_B and _tecla("inventory") == KEY_I and _tecla("fabricacao") == KEY_TAB and _tecla("morder") == KEY_V,
 		"B já usado pelo jogador (pulo): inventário fica no I e fabricação no Tab, sem conflito")
+	# migração v4 → v5: inventário e fabricação trocam de tecla; personalização fica
+	_salvar_v3({"inventory": KEY_B, "fabricacao": KEY_I, "morder": KEY_V}, 4)
+	checa(_tecla("inventory") == KEY_I and _tecla("fabricacao") == KEY_B and _versao_salva() == Controles.VERSAO_TECLAS,
+		"arquivo v4 no padrão (B inventário, I fabricação): troca para I inventário e B fabricação")
+	_salvar_v3({"inventory": KEY_B, "fabricacao": KEY_K, "morder": KEY_V}, 4)
+	checa(_tecla("inventory") == KEY_I and _tecla("fabricacao") == KEY_K, "v4 com fabricação personalizada (K): fica; inventário vai para o I livre")
+	_salvar_v3({"inventory": KEY_B, "fabricacao": KEY_K, "morder": KEY_V, "jump": KEY_I}, 4)
+	checa(_tecla("inventory") == KEY_B and _tecla("jump") == KEY_I and _tecla("fabricacao") == KEY_K, "I ocupado pelo jogador (pulo): inventário continua no B, sem conflito")
 	Controles.restaurar()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ))
 
@@ -106,13 +114,13 @@ func _ctrl(acao: String) -> int:
 
 
 ## Grava um arquivo da versão 3 com estas teclas (o resto no padrão novo) e relê como se o jogo abrisse.
-func _salvar_v3(teclas: Dictionary) -> void:
+func _salvar_v3(teclas: Dictionary, versao: int = 3) -> void:
 	Controles.restaurar()
 	var cfg := ConfigFile.new()
 	cfg.load(ARQ)
 	for acao in teclas:
 		cfg.set_value("controles", acao, {"tecla": teclas[acao]})
-	cfg.set_value("meta", "versao_teclas", 3)
+	cfg.set_value("meta", "versao_teclas", versao)
 	cfg.save(ARQ)
 	Controles._carregado = false
 	Controles.iniciar()

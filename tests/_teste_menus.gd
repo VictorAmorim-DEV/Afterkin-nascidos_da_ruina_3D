@@ -361,17 +361,17 @@ func _pausa(cena: Node) -> void:
 func _hierarquia(cena: Node) -> void:
 	var pausa: MenuPausa = cena.get_node("MenuPausa")
 	var tela: TelaInventario = cena.get_node("TelaInventario")
-	await _tecla(KEY_B)
-	checa(tela.visible and tela.aba == 0, "B abre o inventário")
+	await _tecla(KEY_I)
+	checa(tela.visible and tela.aba == 0, "I abre o inventário")
 	await _tecla(KEY_ESCAPE)
 	checa(not tela.visible and not pausa.aberto, "com o inventário aberto, ESC só fecha o inventário")
-	await _tecla(KEY_I)
-	checa(tela.visible and tela.aba == 1, "I abre a fabricação")
+	await _tecla(KEY_B)
+	checa(tela.visible and tela.aba == 1, "B abre a fabricação")
 	await _tecla(KEY_ESCAPE)
 	checa(not tela.visible and not pausa.aberto, "com a fabricação aberta, ESC só fecha a fabricação")
 	var d: PersonagemDados = Jogadores.dados_de(cena.get_node("Jogador"))
 	d.inventario.adicionar_parcial("pedra", 2)
-	await _tecla(KEY_B)
+	await _tecla(KEY_I)
 	var i: int = -1
 	for k in d.inventario.tamanho:
 		if d.inventario.slots[k] != null:
@@ -424,16 +424,16 @@ func _bloqueio(cena: Node) -> void:
 	# Espaço num botão focado da pausa é "aceitar" (padrão de interface); aqui o que se testa é o jogo parado, então
 	# sem foco. (Antes o Tab da fabricação tirava o foco de Continuar por acaso; o Tab agora está livre.)
 	get_root().gui_release_focus()
-	for k in [KEY_B, KEY_I, KEY_E, KEY_SPACE, KEY_1, KEY_Z, KEY_W]:
+	for k in [KEY_I, KEY_B, KEY_E, KEY_SPACE, KEY_1, KEY_Z, KEY_W]:
 		await _tecla(k)
 	await _clique_em(Vector2(1500, 500))              # "atacar" com o botão esquerdo no meio do mundo
 	await fisica(5)
 	checa(not tela.visible and not Interacoes.menu_aberto and j.global_position == pos and j.velocity == vel and j.postura == postura and pausa.aberto,
-		"pausado: B, I, E, pulo, atalho, deitar, andar e clique não fazem nada")
+		"pausado: I, B, E, pulo, atalho, deitar, andar e clique não fazem nada")
 	await _tecla(KEY_ESCAPE)
-	await _tecla(KEY_B)
-	checa(tela.visible, "depois da pausa, B volta a abrir o inventário")
-	await _tecla(KEY_B)
+	await _tecla(KEY_I)
+	checa(tela.visible, "depois da pausa, I volta a abrir o inventário")
+	await _tecla(KEY_I)
 
 
 func _confirmacoes(cena: Node) -> MenuPrincipal:
