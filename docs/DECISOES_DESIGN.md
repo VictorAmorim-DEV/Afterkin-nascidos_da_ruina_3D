@@ -665,7 +665,7 @@ Legenda: **[aprovado]** decisão · **[conceito]** direção conceitual · **[fu
    - o AWE vira um módulo do ADS, com o plano aprovado (A8) intacto;
    - operações reutilizáveis para o Claude (`place_asset`, `validate_world`...), com contratos a definir;
    - cada ferramenta só quando houver necessidade concreta.
-6. **[futuro] Skills do Claude Code** (centralizadas no repositório, em `.claude/skills/`): `afterkin-diretor-de-arte`, `-auditor-de-arte`, `-auditor-3d`, `-auditor-ui` e
+6. **[aprovadas em 09/12/2026] Skills do Claude Code** (no repositório, em `.claude/skills/`; regras comuns em `SKILLS_ARTE.md`): `afterkin-diretor-de-arte`, `-auditor-de-arte`, `-auditor-3d`, `-auditor-ui` e
    `-diretor-de-audio`, depois da Bíblia de Arte. A aprovação final é sempre humana.
 7. **[aprovado] Hardware e metas mantidos** (A3, `PADRAO_TECNICO.md` §5). A qualidade se valida na Godot; imagem
    conceitual não prova desempenho.

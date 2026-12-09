@@ -39,10 +39,12 @@ Princípios:
   retrabalho) é anotado.
 - **Sem infraestrutura antecipada:** a primeira operação nasce junto com a primeira necessidade (provavelmente no AWE-00/01).
 
-## Skills do Claude Code previstas (não criar ainda)
+## Skills do Claude Code (aprovadas em 09/12/2026; regras comuns em `SKILLS_ARTE.md`)
+As pipelines de produção (`PIPELINES.md`) dizem onde cada módulo e cada skill entra. Nem as pipelines nem as skills são módulos executáveis do ADS.
+
 `afterkin-diretor-de-arte`, `afterkin-auditor-de-arte`, `afterkin-auditor-3d`, `afterkin-auditor-ui` e
 `afterkin-diretor-de-audio`. Ficam no repositório (`.claude/skills/`), são compartilháveis e só carregam quando a tarefa
-pede. Todas seguem a Bíblia de Arte (`BIBLIA_DE_ARTE.md`) e as referências aprovadas.
+pede. Todas seguem a Bíblia de Arte (`BIBLIA_DE_ARTE.md`) e as referências aprovadas. São instruções, não módulos do ADS; quando o AQ existir, as medições dele viram a evidência "Medido" das auditorias.
 
 Princípios:
 - apontar problemas concretos, separando a verificação técnica (mensurável) da avaliação subjetiva (opinião, marcada como tal);

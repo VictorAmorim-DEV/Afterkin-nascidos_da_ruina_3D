@@ -124,7 +124,7 @@ Escopo oficial do marco:
 ## Direções conceituais de 08/12/2026 (não mudam a sequência dos marcos)
 - **ADS — Afterkin Development Suite** (`ADS.md`): o AWE passa a ser um de seus módulos, com o cronograma do `ROADMAP_AWE.md` intacto. Os outros módulos (AAW, ACE, AGE, ASE, AQ) entram só por necessidade de um marco, com aprovação.
 - **Menu definitivo** (`ESPEC_FUNDO_MENU.md`): referência aprovada; o vídeo é um intermediário possível; o cenário 3D (ASE) vem depois dos assets do M3D-04.
-- **Bíblia de Arte v1.0 ✅ (`BIBLIA_DE_ARTE.md`, 09/12/2026) · protótipos de arte A/B/C · skills de arte e áudio** (`DIRECAO_ARTISTICA.md` §10). Os protótipos vêm de fora e não têm data.
+- **Bíblia de Arte v1.0 ✅ (`BIBLIA_DE_ARTE.md`, 09/12/2026) · protótipos de arte A/B/C · skills de arte e áudio (criadas em 09/12/2026, `SKILLS_ARTE.md`)** (`DIRECAO_ARTISTICA.md` §10). Os protótipos vêm de fora e não têm data.
 
 ## Fora do escopo por enquanto
 - Servidor dedicado 24 h (necessário para o MMORPG; ver acima).

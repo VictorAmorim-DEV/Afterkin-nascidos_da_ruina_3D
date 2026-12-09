@@ -389,7 +389,19 @@ Ver `docs/DECISOES_DESIGN.md` A6 (1, 2 parcial, 4, 5, 6).
 - ⬜ **Protótipos de arte A/B/C:** o Victor produz e envia. Dentro da direção oficial (realismo estilizado detalhado, 09/12/2026), comparam a intensidade de estilização, a qualidade gráfica, a coerência e o desempenho, para a aprovação de estilo do M3D-04.
 - ✅ **Bíblia de Arte** v1.0: `BIBLIA_DE_ARTE.md` (aprovada em 09/12/2026, consolidada com o complemento de realismo estilizado). Divergências em aberto listadas no fim do documento.
 - ⬜ **Centralizar as skills do Afterkin no repositório** (`.claude/skills/`, compartilháveis entre desenvolvedores), avaliando a migração de `afterkin-ideia` e `afterkin-playtest`, que hoje estão na pasta de usuário. Antes, verificar instruções pessoais e caminhos locais que não devem ser compartilhados. Não migrar, criar nem modificar agora.
-- ⬜ **Skills** `afterkin-diretor-de-arte`, `-auditor-de-arte`, `-auditor-3d`, `-auditor-ui` e `-diretor-de-audio`: depois da Bíblia; não criar antes.
+- ✅ **Skills de arte (aprovadas em 09/12/2026):** `afterkin-diretor-de-arte`, `-auditor-de-arte`, `-auditor-3d`, `-auditor-ui` e `-diretor-de-audio` em `.claude/skills/`; regras comuns, relatório e quando acionar em `docs/SKILLS_ARTE.md`. O Claude Code 2.1.340 já as reconhece.
+  - **Validação prática:** só leitura, nenhum arquivo do jogo alterado.
+    - **Diretor de arte:** especificação de coqueiro e amendoeira-da-praia para a Vila dos Pescadores.
+    - **Auditor de arte:** a referência `AFTERKIN_VISUAL_TARGET_GAMEPLAY_01.png`. Achados leves: garrafa no barco fora de escala, câmera mais oblíqua que a do jogo e itens da hotbar não aprovados como gameplay.
+    - **Auditor 3D:** `barril_teste`, 26/26 em `_teste_pipeline_glb`, licença registrada; só análise estática e importação, sem benchmark.
+    - **Auditor de UI:** a captura aprovada da HUD; achados leves de legibilidade nos rumos secundários do minimapa e nas teclas da barra rápida sobre fundo claro.
+    - **Diretor de áudio:** a trilha do menu, mono, 22.050 Hz, 16 bits, 96 s, pico −4,1 dBFS, RMS −18 dBFS, sem clipping, loop inteiro ligado; a escuta continua humana.
+  - `afterkin-ideia` e `afterkin-playtest` já estão em `.claude/skills/` e versionadas: não há migração pendente.
+  - As demonstrações **não aprovam** espécies vegetais, orçamentos de geometria, assets novos nem mudanças de gameplay.
+- ⬜ **Refinamento futuro da HUD (legibilidade, achados leves da auditoria de UI de 09/12/2026; não corrigir sem pedido):**
+  - letras dos rumos secundários do minimapa (NE, SE, SO, NO) muito apagadas sobre fundo claro;
+  - teclas da barra de acesso rápido com pouco contraste sobre fundo claro.
+- ✅ **Pipelines documentadas** (`docs/PIPELINES.md`, 09/12/2026): desenvolvimento, assets, personagens, animação, mundo, audiovisual, QA e build/CI/release. O índice central aponta para os documentos donos. CI/CD só como planejamento, sem workflows.
 - 💭 **ADS** (`ADS.md`): AAW, ACE, AGE, ASE e AQ só por necessidade concreta de um marco; o AWE segue o `ROADMAP_AWE.md`.
 - 💭 **Operações reutilizáveis do Claude** (`place_asset`, `scatter_vegetation`, `validate_world`, `capture_scene`, `benchmark_scene`...): contratos definidos junto da primeira necessidade (provavelmente no AWE-00/01).
 - ⬜ **Integração ambiental:** avaliar as ferramentas de transição no AWE-03.
