@@ -146,7 +146,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 - ⬜ **MMORPG (sem marco):** infraestrutura, hospedagem, capacidade, modelo comercial; renascimento de bosses, janelas de invasão, proteção offline, extinção e destino dos extintos, fim/reinício de servidores, temporadas, equilíbrio de população; mercados negros (segurança, neutralidade, economia, taxas, NPCs, lugares); morte (saque entre aliados, habilidades, respawn, duração dos cadáveres); especializações na seleção de personagem.
 - ⬜ **Adaptar depois** o que conflitar com "apenas uma raça sobreviverá" e com os dois modos, sistema a sistema, quando cada um for implementado (sem reescrever o histórico).
 - ⬜ **Arquitetura futura (marcos apropriados, sem antecipar):** separar campanha local, co-op hospedado e MMORPG; autoridade do anfitrião/servidor; sincronização (entidades, combate, inventários, equipamentos, estruturas); IDs persistentes (personagens, servidores, itens, estruturas); persistência; validação de ações; anti-trapaça e anti-duplicação; testes de desempenho e escala.
-- ⬜ **Gráficos (M3D-04 em diante):** Baixo, Médio, Alto, Ultra e Personalizado, ajuste individual por recurso; só opções com efeito real.
+- ⬜ **Gráficos (M3D-04 em diante):** presets aprovados em 09/12/2026, Ultra, Alto, Médio, Baixo e Personalizado. Ajuste individual por recurso, com níveis de qualidade e "Desativado" quando aplicável; só opções com efeito real (`PADRAO_TECNICO.md`).
 
 ## M3D-02.5C — requisitos (06/12/2026) e etapas (07/12/2026: C1 menus, C2 configurações, C3 diário, C4 painel DEV e validação)
 - ✅ **C1 — menu principal e menu de pausa** concluída e aprovada pelo Victor em 08/12/2026 (commit `006e797`) (`DECISOES_DESIGN.md`, "Menu principal e menu de pausa"; `tests/_teste_menus.gd`, 78 verificações; capturas `tests/util/captura_menus.gd`).
@@ -386,8 +386,8 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
 Ver `docs/DECISOES_DESIGN.md` A6 (1, 2 parcial, 4, 5, 6).
 
 ## Direção audiovisual e ADS (Victor, 08/12/2026; só documentado; `DECISOES_DESIGN.md` A11)
-- ⬜ **Protótipos de arte A/B/C** (realismo cinematográfico, realismo estilizado, estilizado sombrio): o Victor produz e envia; depois, comparar e escolher, dentro da aprovação de estilo do M3D-04.
-- ⬜ **Bíblia de Arte** oficial: depois da escolha do protótipo (`DIRECAO_ARTISTICA.md` §10).
+- ⬜ **Protótipos de arte A/B/C:** o Victor produz e envia. Dentro da direção oficial (realismo estilizado detalhado, 09/12/2026), comparam a intensidade de estilização, a qualidade gráfica, a coerência e o desempenho, para a aprovação de estilo do M3D-04.
+- ✅ **Bíblia de Arte** v1.0: `BIBLIA_DE_ARTE.md` (aprovada em 09/12/2026, consolidada com o complemento de realismo estilizado). Divergências em aberto listadas no fim do documento.
 - ⬜ **Centralizar as skills do Afterkin no repositório** (`.claude/skills/`, compartilháveis entre desenvolvedores), avaliando a migração de `afterkin-ideia` e `afterkin-playtest`, que hoje estão na pasta de usuário. Antes, verificar instruções pessoais e caminhos locais que não devem ser compartilhados. Não migrar, criar nem modificar agora.
 - ⬜ **Skills** `afterkin-diretor-de-arte`, `-auditor-de-arte`, `-auditor-3d`, `-auditor-ui` e `-diretor-de-audio`: depois da Bíblia; não criar antes.
 - 💭 **ADS** (`ADS.md`): AAW, ACE, AGE, ASE e AQ só por necessidade concreta de um marco; o AWE segue o `ROADMAP_AWE.md`.

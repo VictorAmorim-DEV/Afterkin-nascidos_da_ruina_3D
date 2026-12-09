@@ -42,7 +42,7 @@ Princípios:
 ## Skills do Claude Code previstas (não criar ainda)
 `afterkin-diretor-de-arte`, `afterkin-auditor-de-arte`, `afterkin-auditor-3d`, `afterkin-auditor-ui` e
 `afterkin-diretor-de-audio`. Ficam no repositório (`.claude/skills/`), são compartilháveis e só carregam quando a tarefa
-pede. Todas seguem a Bíblia de Arte e as referências aprovadas (`DIRECAO_ARTISTICA.md` §10).
+pede. Todas seguem a Bíblia de Arte (`BIBLIA_DE_ARTE.md`) e as referências aprovadas.
 
 Princípios:
 - apontar problemas concretos, separando a verificação técnica (mensurável) da avaliação subjetiva (opinião, marcada como tal);
@@ -53,7 +53,7 @@ Princípios:
 - priorizar a coerência visual;
 - **a aprovação final é sempre humana (do Victor).**
 
-Dependência: as skills de arte só fazem sentido depois da Bíblia de Arte, que vem depois dos protótipos A/B/C.
+Dependência: as skills de arte vêm depois da Bíblia de Arte (v1.0 aprovada em 09/12/2026) e só são criadas com a autorização do Victor.
 
 ## Dependências
 - **AWE-00:** depois do M3D-02 (já aprovado).

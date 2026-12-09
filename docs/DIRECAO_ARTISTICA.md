@@ -98,16 +98,10 @@ Um **DirectionalLight3D** faz o sol e a lua, girando com a hora. O `WorldEnviron
   - `assets/new_assets/*.png` do repositório 2D;
   - `../imagens/` ao lado dele: cidades, acampamentos, cachoeira, construções.
 
-## 10. Direção audiovisual em estudo (Victor, 08/12/2026)
-**Estado:** direção em estudo. O alvo oficial (§1, `DECISOES_DESIGN.md` A2) continua valendo até a aprovação dos protótipos.
-- **Direção preferencial em estudo:** realismo estilizado em 3D, com atmosfera cinematográfica pós-apocalíptica, materiais PBR,
-  proporções realistas e geometria otimizada para a perspectiva isométrica.
-- **Realismo estilizado × mid-poly:** não são conflitantes. O primeiro é a direção artística e o segundo, a complexidade da
-  geometria; combinam-se com PBR, proporções realistas e otimização. A direção definitiva sai dos protótipos e é validada
-  tecnicamente nos marcos.
-- **Três protótipos personalizados**, produzidos fora do projeto e enviados pelo Victor, com a mesma composição para comparar
-  só a direção: **A** realismo cinematográfico · **B** realismo estilizado · **C** estilizado sombrio. O Claude não gera
-  protótipos improvisados. A escolha alimenta a "Aprovação do estilo" do M3D-04.
+## 10. Direção audiovisual (Victor, 08/12/2026; oficial desde 09/12/2026)
+**Estado:** a direção oficial é o **realismo estilizado detalhado** (`BIBLIA_DE_ARTE.md`), com o V Rising entre as principais referências gráficas e a identidade pós-apocalíptica brasileira. O §1 continua valendo como registro técnico (mid-poly, PBR, sem low poly facetado, sem cartoon, sem fotorrealismo de alto custo).
+- **Realismo estilizado × mid-poly:** não conflitam. O primeiro é a direção artística, o segundo é a complexidade da geometria.
+- **Protótipos A/B/C** (produzidos fora do projeto e enviados pelo Victor; o Claude não gera protótipos improvisados): validam intensidades de estilização, qualidade gráfica, coerência visual e desempenho dentro da direção oficial. O resultado alimenta a "Aprovação do estilo" do M3D-04.
 - **Referência aprovada do menu principal:** `referencias/3d/11_interface/AFTERKIN_VISUAL_TARGET_MENU_01.png`
   (`ESPEC_FUNDO_MENU.md`). Vale **só para o menu** (composição, luz, logo, tipografia, acabamento, integração entre
   personagens e ambiente), e não como padrão de todo o gameplay.
@@ -138,18 +132,8 @@ Um **DirectionalLight3D** faz o sol e a lua, girando com a hora. O `WorldEnviron
     - tipografia: Barlow Semi Condensed, com Regular (texto), Medium (secundário em destaque) e SemiBold (nível, hora,
       títulos e números).
 
-### Bíblia de Arte (futura; depois dos protótipos)
-Documento oficial a criar **depois da aprovação dos protótipos**. Vai cobrir:
-- identidade artística, paletas, proporções e escalas;
-- personagens e espécies, roupas e equipamentos;
-- construções, materiais PBR, vegetação, terrenos e biomas, integração ambiental;
-- iluminação e clima;
-- HUD e interfaces;
-- animações, efeitos visuais e cinematics;
-- trilha sonora e efeitos sonoros;
-- requisitos técnicos, otimização e desempenho;
-- critérios de aprovação artística;
-- proveniência e licenças.
+### Bíblia de Arte
+O documento oficial é **`BIBLIA_DE_ARTE.md`** (v1.0, aprovada em 09/12/2026): direção (realismo estilizado detalhado), referências (incluindo o V Rising), produção 3D, personagens, arquitetura, natureza, luz, animação e VFX, HUD, cinematics, áudio, desempenho, auditoria e fluxo de aprovação. Este arquivo fica com os registros técnicos (câmera, luz, materiais, HUD implementada); em conflito de direção, vale a Bíblia.
 
 As skills de arte e áudio (`ADS.md`) seguem a Bíblia.
 

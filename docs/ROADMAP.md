@@ -75,7 +75,7 @@ Escopo oficial do marco:
 - Luz das 6 fases.
 - **Teste de desempenho:** a noite do ataque com 15 vampiros e 7 NPCs, na meta de `PADRAO_TECNICO.md` §5.
 - Presets Baixo, Médio e Alto no menu. Depois: Ultra e Personalizado, com ajuste individual de cada recurso (só o que tiver efeito real; `DECISOES_DESIGN.md` A9).
-- Aprovação do Victor do estilo realista mid-poly. Desde 08/12/2026 a escolha passa pelos três protótipos A/B/C (realismo cinematográfico, realismo estilizado, estilizado sombrio; `DECISOES_DESIGN.md` A11.2), seguida da Bíblia de Arte.
+- Aprovação do Victor do estilo. A direção já é oficial desde 09/12/2026: realismo estilizado detalhado (`BIBLIA_DE_ARTE.md`). Os protótipos A/B/C validam a intensidade de estilização, a qualidade, a coerência e o desempenho dentro dela (`DECISOES_DESIGN.md` A11.2).
 
 ## M3D-05 — Mundo
 - Mapa menor aprovado pelo Victor (tamanho e lista de lugares).
@@ -124,7 +124,7 @@ Escopo oficial do marco:
 ## Direções conceituais de 08/12/2026 (não mudam a sequência dos marcos)
 - **ADS — Afterkin Development Suite** (`ADS.md`): o AWE passa a ser um de seus módulos, com o cronograma do `ROADMAP_AWE.md` intacto. Os outros módulos (AAW, ACE, AGE, ASE, AQ) entram só por necessidade de um marco, com aprovação.
 - **Menu definitivo** (`ESPEC_FUNDO_MENU.md`): referência aprovada; o vídeo é um intermediário possível; o cenário 3D (ASE) vem depois dos assets do M3D-04.
-- **Protótipos de arte A/B/C → Bíblia de Arte → skills de arte e áudio** (`DIRECAO_ARTISTICA.md` §10). Os protótipos vêm de fora e não têm data.
+- **Bíblia de Arte v1.0 ✅ (`BIBLIA_DE_ARTE.md`, 09/12/2026) · protótipos de arte A/B/C · skills de arte e áudio** (`DIRECAO_ARTISTICA.md` §10). Os protótipos vêm de fora e não têm data.
 
 ## Fora do escopo por enquanto
 - Servidor dedicado 24 h (necessário para o MMORPG; ver acima).

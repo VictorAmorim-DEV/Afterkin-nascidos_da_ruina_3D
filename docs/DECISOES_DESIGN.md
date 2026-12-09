@@ -23,7 +23,7 @@ Para achar uma regra, use `grep -n "<termo>"` neste arquivo e leia só a seção
 ## A2. Visual
 - **3D isométrico realista:** modelos mid-poly otimizados, materiais PBR, iluminação equilibrada.
 - **Não** à estética low poly facetada e **não** ao fotorrealismo de alto custo.
-- Detalhes em `DIRECAO_ARTISTICA.md`. Direção em estudo (08/12/2026): realismo estilizado com geometria mid-poly (direção e complexidade se combinam), decidido por três protótipos (A11.2).
+- **Direção oficial (09/12/2026): realismo estilizado detalhado** (`BIBLIA_DE_ARTE.md`), com geometria mid-poly. Direção e complexidade se combinam (A11.2). Registros técnicos em `DIRECAO_ARTISTICA.md`.
 
 ## A3. Hardware
 - **Não exigir hardware de alto desempenho.** A referência é o PC do Victor:
@@ -644,14 +644,15 @@ Legenda: **[aprovado]** decisão · **[conceito]** direção conceitual · **[fu
    - a frase "Apenas uma raça sobreviverá" deixa de ser obrigatória na identidade oficial (Victor, 08/12/2026): é opcional no logo definitivo, e o menu atual continua com ela.
 
    Detalhes em `ESPEC_FUNDO_MENU.md`.
-2. **[conceito] Direção artística do gameplay:**
-   - realismo estilizado 3D em estudo, decidido por três protótipos (A cinematográfico, B estilizado, C estilizado sombrio)
-     produzidos fora do projeto;
+2. **[aprovado em 09/12/2026] Direção artística do gameplay:**
+   - **realismo estilizado detalhado**, com o V Rising entre as principais referências gráficas e a identidade
+     pós-apocalíptica brasileira preservada (`BIBLIA_DE_ARTE.md`);
+   - os protótipos A/B/C, produzidos fora do projeto, **não escolhem mais a direção**: validam intensidades de
+     estilização, qualidade gráfica, coerência visual e desempenho dentro dela;
    - **não conflita com a A2:** o realismo estilizado é a direção artística, e o mid-poly é a complexidade da geometria;
      os dois se combinam com PBR, proporções realistas e otimização;
-   - a direção definitiva sai da comparação dos protótipos de gameplay e é validada tecnicamente nos marcos
-     correspondentes;
-   - depois vem a Bíblia de Arte (`DIRECAO_ARTISTICA.md` §10).
+   - a validação técnica acontece nos marcos correspondentes;
+   - Bíblia de Arte v1.0 aprovada em 09/12/2026: `BIBLIA_DE_ARTE.md` (realismo estilizado detalhado).
 3. **[aprovado] Estratégia do menu:**
    - **A:** o provisório atual;
    - **B:** o vídeo em loop, possível intermediário;
@@ -691,7 +692,7 @@ Legenda: **[aprovado]** decisão · **[conceito]** direção conceitual · **[fu
    - **Acabamento final** (08/12/2026, aprovado o layout): cores mais vivas nas barras, tipografia própria da HUD
      (Barlow Semi Condensed, SIL OFL 1.1; Regular, Medium e SemiBold) e nível integrado ao retrato.
    - **Aprovada pelo Victor em 08/12/2026:** esta HUD é a referência funcional e visual (substitui o layout da 02.5A).
-     Paleta e tipografia entram na futura Bíblia de Arte.
+     Paleta e tipografia registradas na Bíblia de Arte (`BIBLIA_DE_ARTE.md` §9).
    - **Minimapa:** Norte fixo no topo por padrão (mapa, rumos, marcadores e seta na mesma referência geográfica:
      Norte = -Z, Leste = +X). "Acompanhar câmera" fica como opção em Configurações; a definitiva vai para JOGO, na C2.
    - A barra de acesso rápido começa expandida em toda partida, salvo a preferência "mostrar ao iniciar" (categoria

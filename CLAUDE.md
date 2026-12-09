@@ -41,7 +41,8 @@ Os marcos oficiais são **M3D-00 a M3D-07** (`docs/ROADMAP.md`), um por vez, cad
 | Entender o jogo, a história, as raças, os personagens | `docs/VISAO_DO_JOGO.md` |
 | Saber o que já existe no 2D e em que estado | `docs/SISTEMAS_EXISTENTES.md` |
 | Valor, regra ou decisão de design específica | `docs/DECISOES_DESIGN.md` (procure a seção com grep; o original do 2D vem anexado, sem cortes) |
-| Visual, modelos, materiais, luz, câmera | `docs/DIRECAO_ARTISTICA.md` |
+| Direção de arte e áudio (regras oficiais) | `docs/BIBLIA_DE_ARTE.md` (só o capítulo da tarefa) |
+| Visual, modelos, materiais, luz, câmera (registros técnicos) | `docs/DIRECAO_ARTISTICA.md` |
 | Imagem de referência de arte (modelo, cenário, UI, VFX) | `docs/referencias/3d/INDICE_REFERENCIAS.md` → abrir só as imagens da tarefa |
 | O que fazer agora e depois | `docs/ROADMAP.md` + `docs/PENDENCIAS.md` |
 | Editor do mundo (AWE, EditorPlugin) | `docs/ROADMAP_AWE.md` |

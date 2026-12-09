@@ -57,7 +57,7 @@ Meta (Victor, 28/11/2026): **1080p, 40 fps estáveis no preset Médio**, buscand
   - SSAO baixo ou desligado;
   - occlusion culling, visibility ranges (HLOD), MultiMesh na vegetação;
   - streaming de lugares (cena por área).
-- Presets **Baixo, Médio e Alto** no menu Vídeo, com cada opção ajustável à mão. Nada muda sozinho.
+- Presets **aprovados (09/12/2026): Ultra, Alto, Médio, Baixo e Personalizado.** Hoje existem Baixo, Médio e Alto no menu Vídeo, ajustáveis à mão. Ultra e Personalizado entram gradualmente, conforme o roadmap (M3D-04 em diante), quando houver recursos reais para ajustar. Cada opção individual poderá ter níveis de qualidade e "Desativado", quando tecnicamente aplicável. Nada muda sozinho.
 - Medir sempre com o benchmark padronizado do laboratório (`docs/DESEMPENHO.md`, metodologia em `data/graficos/benchmark.json`) no PC do Victor, com a janela em foco. Perfis gráficos em `data/graficos/perfis.json` (`ponte/graficos.gd`).
 
 ## 6. Rede (depois do esqueleto e do núcleo; validação técnica)
