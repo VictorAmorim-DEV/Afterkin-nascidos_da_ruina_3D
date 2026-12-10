@@ -5,6 +5,10 @@ extends Node
 ## Um controlador de rede faria o mesmo papel com as intenções vindas do host.
 
 @onready var corpo: Jogador = get_parent() as Jogador
+## Postura de antes de o Ctrl sozinho alternar o agachar, enquanto o Ctrl continua seguro (-1 = nada a desfazer).
+## Se o Ctrl era o começo de uma combinação configurada (Ctrl+F5…F10 das ferramentas DEV e do salvar rápido), a
+## postura volta: o agachar com Ctrl sozinho continua igual (C2, pendência do Ctrl combinado).
+var _postura_antes_ctrl: int = -1
 
 
 func _ready() -> void:
@@ -20,11 +24,38 @@ func _physics_process(_delta: float) -> void:
 	corpo.intencao_correr = Input.is_action_pressed("run")
 
 
+## Vê a combinação antes de quem a trata (as ferramentas DEV a consomem no _unhandled_input).
+func _input(evento: InputEvent) -> void:
+	if corpo == null or not (evento is InputEventKey) or _postura_antes_ctrl < 0:
+		return
+	var k := evento as InputEventKey
+	if Controles._eh_modificador(k.physical_keycode):
+		if not k.pressed:
+			_postura_antes_ctrl = -1             # soltou o Ctrl sem combinação: o agachar fica
+		return
+	if k.pressed and not k.echo and k.ctrl_pressed and ControladorLocal.eh_combinacao_ctrl(k):
+		corpo.definir_postura(_postura_antes_ctrl as Jogador.Postura)
+		_postura_antes_ctrl = -1
+
+
+## A tecla com Ctrl seguro forma uma combinação configurada em alguma ação (ex.: Ctrl+F5)?
+static func eh_combinacao_ctrl(k: InputEventKey) -> bool:
+	var limpo: InputEvent = Controles._limpar(k)
+	for a in Controles.ACOES:
+		var ev: InputEvent = Controles.evento(str(a[0]))
+		if ev is InputEventKey and (ev as InputEventKey).ctrl_pressed and Controles._igual(ev, limpo):
+			return true
+	return false
+
+
 func _unhandled_input(evento: InputEvent) -> void:
 	if corpo == null:
 		return
 	if evento.is_action_pressed("crouch"):
+		var antes: int = corpo.postura
 		corpo.alternar_agachar()
+		var ctrl_sozinho: bool = evento is InputEventKey and Controles._eh_modificador((evento as InputEventKey).physical_keycode)
+		_postura_antes_ctrl = antes if ctrl_sozinho else -1
 	elif evento.is_action_pressed("prone"):
 		corpo.alternar_deitar()
 	elif evento.is_action_pressed("jump"):

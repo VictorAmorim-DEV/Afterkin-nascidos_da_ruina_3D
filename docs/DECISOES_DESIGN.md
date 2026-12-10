@@ -290,6 +290,24 @@ Referência: Ref. 20 Rev. 02 + imagens complementares do Victor (só inspiraçã
   (`Dev.ativo()`); no lançamento não aparece e o "Novo jogo" segue bloqueado. O botão do canto saiu. Continua
   valendo `-- --cena-teste` e rodar a cena direto no editor.
 - **M3D-02.5C1 concluída (08/12/2026):** o Victor aprovou os menus, a pausa, a hierarquia do ESC e o fluxo DEV. O fundo rev. 4 (com o vento mais forte na vegetação e no capim) fica como solução **provisória**, e não como referência audiovisual definitiva: o vídeo em loop é a solução intermediária preferencial e o cenário 3D, a definitiva (`docs/ESPEC_FUNDO_MENU.md`). Sem novos refinamentos artísticos nesta etapa.
+
+### Configurações (M3D-02.5C2, 09/12/2026; aprovada pelo Victor em 10/12/2026)
+- **Uma tela só** (`PainelConfiguracoes`) para o menu principal, a pausa e a engrenagem da HUD. Categorias à esquerda
+  (JOGO, GRÁFICOS, ÁUDIO, CONTROLES), conteúdo à direita com rolagem, Barlow Semi Condensed, dourado envelhecido só na
+  seleção. Usa a escala da interface do jogador **sem reduzir**: o que não cabe rola.
+- **Aplicar:** tudo vale na hora e fica salvo (`user://configuracoes.cfg`); Voltar/ESC nunca descartam em silêncio.
+  Só **modo de exibição e resolução** esperam: "Aplicar exibição" + confirmação de 15 s, senão voltam ao anterior;
+  sair com uma escolha de exibição não aplicada pergunta antes. **Restaurar padrões** vale para a categoria aberta,
+  pede confirmação e não toca personagens nem mundos (02.5E).
+- **Exibição:** Janela (resolução escolhida), Janela sem bordas (`WINDOW_MODE_FULLSCREEN`) e Tela cheia exclusiva; em
+  tela inteira vale a resolução do monitor (a "Escala de renderização" já reduz o 3D). Sem nada salvo, a janela fica
+  como a Godot abriu. Limite de FPS: sem limite, 30, 40, 60, 90, 120, 144. V-Sync continua no perfil gráfico.
+- **Áudio:** barramentos por categoria (`AudioJogo`): Volume geral (Master, padrão 70%) e Música (barramento
+  "Musica", padrão 100%). 0% silencia. Ambiente, efeitos, interface e vozes ficam listados, sem controle, até haver som.
+- **Controles:** lista por grupos (`ListaControles`). Tecla já usada por outra ação: pop-up "A tecla X já está em uso para Y. Deseja substituir o atalho?" com Sim/Não (Victor, 09/12/2026); Sim troca e a ação que perdeu a tecla fica destacada até o próximo clique ou tecla; Não (ou ESC) não altera nada. Ações sem efeito marcadas "em breve"; ESC do menu fixo; atalhos
+  DEV só no build de desenvolvimento. **Ctrl combinado:** se o Ctrl era o começo de uma combinação configurada
+  (Ctrl+F5…F10, e o futuro Ctrl+G), a postura volta; o Ctrl sozinho continua alternando o agachar.
+- **Animações do menu** (JOGO): desativadas, o fundo congela, as brasas e o brilho do logo param; a música segue.
 - **Identidade do menu (rev. 4, playtest de 07/12/2026; PROVISÓRIO):** a vila costeira como CENÁRIO VIVO, sem
   criaturas. As presenças da rev. 3 (olhos na janela e sob o carro, lanterna da torre, urubus) foram rejeitadas como
   truques sem corpo e retiradas; com a arte atual (uma imagem só) não há como fazer personagens vivos convincentes, e

@@ -67,7 +67,7 @@ func abrir_configuracoes() -> void:
 func fechar() -> void:
 	if not aberto:
 		return
-	config.fechar_tela()
+	config.visible = false
 	confirmacao.visible = false
 	aberto = false
 	raiz.visible = false
@@ -100,10 +100,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 		abrir()
 	elif confirmacao.visible:
 		confirmacao.cancelar()
-	elif config.fechar_tela():
-		pass
 	elif config.visible:
-		_mostrar_lista()
+		config.tratar_esc()                    # espera de tecla e confirmações internas primeiro; depois volta à lista
 	else:
 		fechar()
 	get_viewport().set_input_as_handled()
@@ -111,16 +109,17 @@ func _unhandled_input(evento: InputEvent) -> void:
 
 func _mostrar_lista() -> void:
 	config.visible = false
+	raiz.visible = aberto
 	lista.visible = true
 	nota.text = ""
 	lista.focar_primeira()
 
 
+## A tela de configurações (C2) é inteira e fica no lugar do painel da pausa (o mundo continua parado).
 func _mostrar_config() -> void:
-	lista.visible = false
-	config.visible = true
+	raiz.visible = false
 	nota.text = ""
-	config.focar()
+	config.abrir()
 
 
 func _pedir_menu_principal() -> void:
@@ -168,16 +167,14 @@ func _montar() -> void:
 	lista.opcao("Salvar jogo", Callable(), MOTIVO_SAVE)
 	lista.opcao("Carregar jogo", Callable(), MOTIVO_SAVE)
 	lista.opcao("Convidar amigos", Callable(), MOTIVO_COOP)
-	lista.opcao("Configurações", _mostrar_config, "", "Gráficos, controles e escala da interface.")
+	lista.opcao("Configurações", _mostrar_config, "", "Jogo, gráficos, áudio e controles.")
 	lista.opcao("Voltar ao menu principal", _pedir_menu_principal)
 	lista.opcao("Sair do jogo", _pedir_sair)
 	caixa.add_child(lista)
 	config = PainelConfiguracoes.new()
 	config.name = "Config"
-	config.camada_base = layer
 	config.voltar.connect(_mostrar_lista)
-	config.visible = false
-	caixa.add_child(config)
+	add_child(config)
 	var vao2 := Control.new()
 	vao2.custom_minimum_size = Vector2(0, 10)
 	caixa.add_child(vao2)
@@ -187,7 +184,6 @@ func _montar() -> void:
 	nota.custom_minimum_size = Vector2(MenuOpcoes.LARGURA + 60, 0)
 	caixa.add_child(nota)
 	lista.destacou.connect(func(s: String) -> void: nota.text = s)
-	config.lista.destacou.connect(func(s: String) -> void: nota.text = s)
 	confirmacao = Confirmacao.new()
 	raiz.add_child(confirmacao)
 	confirmacao.respondeu.connect(func(ok: bool) -> void:

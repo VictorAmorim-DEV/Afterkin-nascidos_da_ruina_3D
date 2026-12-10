@@ -16,7 +16,7 @@ const SHADER_FUNDO: String = "res://ui/telas/menu_principal/menu_fundo.gdshader"
 const SHADER_LOGO: String = "res://ui/telas/menu_principal/menu_logo.gdshader"
 const MUSICA: String = "res://assets/audio/musica/menu_trilha_provisoria.wav"
 const CREDITOS: String = "res://data/ui/creditos.json"
-const VOLUME_DB: float = -4.0                   ## a C2 traz o volume de música nas configurações
+const VOLUME_DB: float = -4.0                   ## nível da trilha no player; o volume do jogador fica no barramento "Musica" (C2)
 const FOGO_UV: Vector2 = Vector2(0.80, 0.435)    ## tambor com fogo na arte-chave (o shader usa o mesmo ponto)
 const MOTIVO_SAVE: String = "Disponível com o salvamento (M3D-02.5E)."
 const MOTIVO_CRIACAO: String = "Disponível com a criação de personagem (M3D-02.5D)."
@@ -61,6 +61,10 @@ func _ready() -> void:
 	if Graficos.atual.is_empty():
 		Graficos.carregar()
 	_montar()
+	add_child(config)                              # por cima de tudo (fundo, brasas, logo e coluna)
+	add_to_group("menu_principal")
+	PreferenciasJogo.carregar()
+	definir_animacao(PreferenciasJogo.animacoes_menu)      # opção do jogador (Configurações > Jogo, C2)
 	_tocar_musica()
 	get_tree().auto_accept_quit = false            # fechar a janela passa por _sair_limpo (solta o áudio antes)
 	mostrar("principal")
@@ -104,7 +108,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 	if not (evento.is_action_pressed("menu") or evento.is_action_pressed("ui_cancel")):
 		return
 	get_viewport().set_input_as_handled()
-	if config.fechar_tela():
+	if config.visible:
+		config.tratar_esc()
 		return
 	voltar()
 
@@ -200,6 +205,7 @@ func _tocar_musica() -> void:
 	lista.stream_count = 1
 	lista.set_list_stream(0, load(MUSICA))
 	musica.stream = lista
+	musica.bus = AudioJogo.barramento("musica")    # Configurações > Áudio > Música (e o Volume geral, no Master)
 	musica.volume_db = -40.0
 	musica.autoplay = tocar_sem_janela or DisplayServer.get_name() != "headless"
 	musica.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -234,8 +240,8 @@ func _exibir() -> void:
 	var cab: Dictionary = {
 		"historia": ["Modo História", "Uma única campanha: sozinho ou com amigos."],
 		"multiplayer": ["Multiplayer", "Mundo online compartilhado (MMORPG). Fase futura do projeto."],
-		"config": ["Configurações", "Só o que já tem efeito no jogo."],
 		"creditos": ["Créditos", ""]}
+	_coluna.visible = atual != "config"            # a tela de configurações é inteira (C2), por cima do fundo
 	_cabecalho.visible = cab.has(atual)
 	_descricao.visible = cab.has(atual) and str(cab[atual][1]) != ""
 	if cab.has(atual):
@@ -246,7 +252,7 @@ func _exibir() -> void:
 	if t is MenuOpcoes:
 		(t as MenuOpcoes).focar_primeira()
 	elif t is PainelConfiguracoes:
-		(t as PainelConfiguracoes).focar()
+		(t as PainelConfiguracoes).abrir()
 	else:
 		var b: Button = t.find_child("Op_Voltar", true, false)
 		if b != null:
@@ -295,7 +301,7 @@ func _montar() -> void:
 	var principal := MenuOpcoes.new()
 	principal.opcao("Modo História", mostrar.bind("historia"), "", "Campanha: sozinho ou com amigos.")
 	principal.opcao("Multiplayer", mostrar.bind("multiplayer"), "", "Mundo online (MMORPG): estrutura do menu, ainda sem acesso.")
-	principal.opcao("Configurações", mostrar.bind("config"), "", "Gráficos, controles e escala da interface.")
+	principal.opcao("Configurações", mostrar.bind("config"), "", "Jogo, gráficos, áudio e controles.")
 	principal.opcao("Créditos", mostrar.bind("creditos"))
 	principal.opcao("Sair", func() -> void: sair_do_jogo.call(), "", "Fechar o jogo.")
 	var historia := MenuOpcoes.new()
@@ -313,16 +319,16 @@ func _montar() -> void:
 	multi.opcao("Selecionar servidor", Callable(), MOTIVO_MMO)
 	multi.opcao("Voltar", voltar)
 	config = PainelConfiguracoes.new()
-	config.camada_base = 10
 	config.voltar.connect(voltar)
-	for par in [["principal", principal], ["historia", historia], ["multiplayer", multi], ["config", config], ["creditos", _creditos()]]:
+	for par in [["principal", principal], ["historia", historia], ["multiplayer", multi], ["creditos", _creditos()]]:
 		(par[1] as Control).name = "Tela_" + str(par[0])
 		_coluna.add_child(par[1])
 		telas[par[0]] = par[1]
+	config.name = "Tela_config"
+	telas["config"] = config
 	for t in telas.values():
 		if t is MenuOpcoes:
 			(t as MenuOpcoes).destacou.connect(func(s: String) -> void: nota.text = s)
-	config.lista.destacou.connect(func(s: String) -> void: nota.text = s)
 	_coluna.add_child(_vao(8))
 	nota = TemaAfterkin.rotulo("", TemaAfterkin.FONTE_PEQUENA, Color(TemaAfterkin.TEXTO, 0.62))
 	nota.name = "Nota"

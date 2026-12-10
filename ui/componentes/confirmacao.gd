@@ -53,13 +53,19 @@ func _init() -> void:
 	linha.add_child(_ok)
 
 
-func perguntar(titulo: String, texto: String, rotulo_ok: String, acao: Callable) -> void:
+func perguntar(titulo: String, texto: String, rotulo_ok: String, acao: Callable, rotulo_cancelar: String = "Cancelar") -> void:
+	_cancelar.text = rotulo_cancelar
 	_titulo.text = titulo.to_upper()
 	_texto.text = texto
 	_ok.text = rotulo_ok
 	_acao = acao
 	visible = true
 	_cancelar.grab_focus()
+
+
+## Troca o texto com a pergunta aberta (contagem regressiva da confirmação de exibição, C2).
+func definir_texto(texto: String) -> void:
+	_texto.text = texto
 
 
 func cancelar() -> void:

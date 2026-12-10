@@ -3,7 +3,8 @@ extends Control
 ## Ícones de traço fino das telas (revisão visual da 02.5B), desenhados em código como os da HUD (IconeHud), sem
 ## textura: PROVISÓRIOS até os ícones definitivos. Encaixes do corpo (cabeca, olhos, rosto, pescoco, tronco,
 ## roupa_externa, protecao, costas, mao, mao2, maos, cintura, pernas, pes), seções (mochila, bau, chao, peso,
-## martelo, atalho) e marcas (todas, construcao, cura, cadeado, ok, falta, fechar).
+## martelo, atalho), marcas (todas, construcao, cura, cadeado, ok, falta, fechar) e categorias das configurações
+## (cfg_jogo, cfg_graficos, cfg_audio, cfg_controles; M3D-02.5C2).
 
 var tipo: String = "":
 	set(v):
@@ -124,6 +125,25 @@ func _draw() -> void:
 			_l(p, .16, .26, .84, .26)
 			_l(p, .16, .5, .66, .5)
 			_l(p, .16, .74, .48, .74)
+		"cfg_jogo":                                  # configurações: três controles deslizantes (preferências)
+			for k in 3:
+				var y: float = .26 + .24 * k
+				var x: float = [.62, .34, .52][k]
+				_l(p, .14, y, .86, y)
+				draw_circle(p.call(x, y), s * .075, _c)
+		"cfg_graficos":                              # configurações: monitor
+			_poli([p.call(.12, .2), p.call(.88, .2), p.call(.88, .68), p.call(.12, .68)])
+			_l(p, .5, .68, .5, .82)
+			_l(p, .32, .84, .68, .84)
+		"cfg_audio":                                 # configurações: alto-falante com ondas
+			_poli([p.call(.14, .4), p.call(.3, .4), p.call(.5, .22), p.call(.5, .78), p.call(.3, .6), p.call(.14, .6)])
+			draw_arc(p.call(.5, .5), s * .2, -PI * 0.28, PI * 0.28, 8, _c, _w, true)
+			draw_arc(p.call(.5, .5), s * .34, -PI * 0.3, PI * 0.3, 10, _c, _w, true)
+		"cfg_controles":                             # configurações: teclado
+			_poli([p.call(.08, .28), p.call(.92, .28), p.call(.92, .74), p.call(.08, .74)])
+			for k in 4:
+				draw_circle(p.call(.24 + .17 * k, .42), s * .035, _c)
+			_l(p, .3, .6, .7, .6)
 		"ok":
 			draw_polyline(PackedVector2Array([p.call(.18, .52), p.call(.42, .76), p.call(.84, .26)]), _c, _w * 1.3, true)
 		"falta", "fechar":

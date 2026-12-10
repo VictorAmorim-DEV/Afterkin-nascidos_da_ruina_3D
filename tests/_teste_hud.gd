@@ -386,7 +386,7 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	await _clicar(br.botoes["configuracoes"])
 	var g1: bool = pausa.aberto and pausa.config.visible and root.get_tree().paused
 	await _tecla(KEY_ESCAPE)
-	var g2: bool = pausa.aberto and pausa.lista.visible
+	var g2: bool = pausa.aberto and pausa.lista.visible and pausa.raiz.visible and not pausa.config.visible
 	await _tecla(KEY_ESCAPE)
 	checa(g1 and g2 and not pausa.aberto and not paused, "engrenagem abre as configurações (mundo pausado); ESC volta à lista e depois ao jogo")
 	# o ESC sozinho continua abrindo a pausa (não vai direto às configurações)
@@ -454,9 +454,10 @@ func _preferencia_ao_iniciar() -> void:
 	var fechada: bool = not hud.barra_rapida.visible and not PreferenciasJogo.barra_ao_iniciar
 	var p := PainelConfiguracoes.new()
 	cena.add_child(p)
+	p.abrir("jogo")
 	await frames(1)
-	var marcado: bool = p.barra_ao_iniciar.button_pressed
-	p.barra_ao_iniciar.button_pressed = true                    # o jogador liga de novo pela opção
+	var marcado: bool = p.barra_ao_iniciar.selecionado == 0
+	p.barra_ao_iniciar.botoes[0].pressed.emit()                 # o jogador liga de novo pela opção (Sim)
 	checa(not salvo and fechada and not marcado and PreferenciasJogo.barra_ao_iniciar, "preferência desligada: salva no arquivo, a partida começa sem a barra; a opção liga de novo")
 	p.queue_free()
 	cena.queue_free()
@@ -531,6 +532,7 @@ func _painel_missoes(hud: HudJogo) -> void:
 	checa(not obj.visible and hud.missoes_fechadas, "\"x\" fecha o painel, e ele continua fechado ao trocar o objetivo")
 	var painel := PainelConfiguracoes.new()
 	hud.add_child(painel)
+	painel.abrir("jogo")
 	await frames(2)
 	checa(painel.mostrar_missoes.is_visible_in_tree(), "configurações: \"Ativar painel de missões\" aparece durante a partida")
 	painel.mostrar_missoes.pressed.emit()

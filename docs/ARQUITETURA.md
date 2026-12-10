@@ -24,7 +24,7 @@ res://
                          vida_comunidade, portaria, vigilancia, rumores, errantes, medicina
     historia/            missao_principal, noite_do_ataque, diario, diario_partida, descobertas
     save/                save_jogo (registro de todos os sistemas: zerar / dados_para_salvar / restaurar)
-  ponte/                 ADAPTADORES core ↔ 3D (classes estáticas com class_name, sem autoload): Plano, Jogadores, Controles; Sinais depois
+  ponte/                 ADAPTADORES core ↔ 3D (classes estáticas com class_name, sem autoload): Plano, Jogadores, Controles, preferências (EscalaInterface, PreferenciasJogo, Graficos, Exibicao, AudioJogo); Sinais depois
   entidades/             CORPOS 3D: cada um com <nome>.tscn + <nome>.gd + controlador
     comum/               componentes reaproveitáveis (posturas, sentidos, vida, interação)
     jogador/

@@ -16,7 +16,8 @@ static func carregar() -> void:
 	_lido = true
 	var cfg := ConfigFile.new()
 	if cfg.load(Controles.arquivo) == OK:
-		valor = _valida(float(cfg.get_value("interface", "escala", 1.0)))
+		var v: Variant = cfg.get_value("interface", "escala", 1.0)
+		valor = _valida(float(v)) if (v is float or v is int) else 1.0      # valor estranho no arquivo: 100%
 
 
 ## Troca e salva. Valores fora da lista vão para a opção mais próxima.

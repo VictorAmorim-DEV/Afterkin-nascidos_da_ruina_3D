@@ -1,17 +1,12 @@
 class_name TelaControles
 extends CanvasLayer
-## Tela provisória de controles. Desde a 02.5C1 abre pelas Configurações (menu principal e menu de pausa); sozinha
-## (cena de benchmark) ainda abre com a ação "menu" (ESC). Pausa o jogo se ninguém pausou antes e só despausa o que pausou.
-## Clique numa tecla, aperte a nova (tecla ou botão do mouse). ESC cancela a troca. A tela completa é da 02.5C2.
+## Tela avulsa de controles: só a cena de benchmark a usa (abre com a ação "menu", ESC). No jogo, as teclas ficam na
+## categoria CONTROLES das configurações (M3D-02.5C2); as duas usam a mesma ListaControles.
+## Pausa o jogo se ninguém pausou antes e só despausa o que pausou.
 
 signal fechou
 
-## Só as ações que já fazem algo neste marco. As outras continuam com as teclas do 2D, guardadas no arquivo.
-const ACOES_VISIVEIS: Array[String] = ["move_up", "move_down", "move_left", "move_right", "run", "crouch", "prone", "jump",
-	"camera_girar_esq", "camera_girar_dir", "camera_zoom_mais", "camera_zoom_menos", "inventory", "fabricacao", "graficos", "painel_dev", "monitor_desempenho", "diagnostico"]
-
-var _botoes: Dictionary = {}       ## ação -> Button
-var _esperando: String = ""        ## ação que espera a tecla nova
+var lista: ListaControles
 var _aviso: Label
 var _pausou: bool = false
 
@@ -26,48 +21,23 @@ func _ready() -> void:
 
 func abrir() -> void:
 	visible = true
-	_esperando = ""
+	lista.esperando = ""
 	_aviso.text = "Clique numa tecla para trocar."
-	_atualizar_botoes()
+	lista.atualizar()
 	_pausou = not get_tree().paused
 	get_tree().paused = true
 
 
 func fechar() -> void:
 	visible = false
-	_esperando = ""
+	lista.cancelar()
 	if _pausou:
 		get_tree().paused = false
 	_pausou = false
 	fechou.emit()
 
 
-func _input(evento: InputEvent) -> void:
-	if not visible or _esperando == "":
-		return
-	var tecla: bool = evento is InputEventKey and (evento as InputEventKey).pressed and not (evento as InputEventKey).echo
-	if evento is InputEventKey and Controles._eh_modificador((evento as InputEventKey).physical_keycode):
-		# modificador: espera a outra tecla da combinação; se soltar sozinho, ele mesmo é a tecla (o Ctrl do agachar)
-		tecla = not (evento as InputEventKey).pressed
-		if not tecla:
-			get_viewport().set_input_as_handled()
-			return
-	var mouse: bool = evento is InputEventMouseButton and (evento as InputEventMouseButton).pressed
-	if not (tecla or mouse):
-		return
-	get_viewport().set_input_as_handled()
-	if tecla and (evento as InputEventKey).physical_keycode == KEY_ESCAPE:
-		_aviso.text = "Troca cancelada."
-	else:
-		var tirada: String = Controles.trocar(_esperando, evento)
-		_aviso.text = "Ok." if tirada == "" else "\"%s\" ficou sem tecla." % tirada
-	_esperando = ""
-	_atualizar_botoes()
-
-
 func _unhandled_input(evento: InputEvent) -> void:
-	if has_meta("embutida"):                  # dentro das Configurações: o ESC é do menu que abriu
-		return
 	if evento.is_action_pressed("menu"):
 		if visible:
 			fechar()
@@ -83,6 +53,7 @@ func _montar() -> void:
 	add_child(fundo)
 	var centro := CenterContainer.new()
 	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	centro.theme = TemaAfterkin.tema_telas()
 	add_child(centro)
 	var painel := PanelContainer.new()
 	centro.add_child(painel)
@@ -93,45 +64,25 @@ func _montar() -> void:
 	titulo.text = "Controles"
 	titulo.add_theme_font_size_override("font_size", 22)
 	caixa.add_child(titulo)
-	var grade := GridContainer.new()
-	grade.columns = 2
-	grade.add_theme_constant_override("h_separation", 24)
-	caixa.add_child(grade)
-	for acao in ACOES_VISIVEIS:
-		var r := Label.new()
-		r.text = Controles.rotulo(acao)
-		grade.add_child(r)
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(180, 0)
-		b.pressed.connect(_pedir_tecla.bind(acao))
-		grade.add_child(b)
-		_botoes[acao] = b
+	var rolagem := ScrollContainer.new()
+	rolagem.custom_minimum_size = Vector2(560, 640)
+	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	caixa.add_child(rolagem)
+	lista = ListaControles.new(Dev.ativo())
+	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rolagem.add_child(lista)
 	_aviso = Label.new()
 	caixa.add_child(_aviso)
+	lista.avisou.connect(func(t: String, _alerta: bool) -> void: _aviso.text = t)
 	var linha := HBoxContainer.new()
 	caixa.add_child(linha)
 	var restaurar := Button.new()
 	restaurar.text = "Restaurar padrões"
-	restaurar.pressed.connect(_restaurar)
+	restaurar.pressed.connect(func() -> void:
+		lista.restaurar()
+		_aviso.text = "Teclas padrão restauradas.")
 	linha.add_child(restaurar)
 	var sair := Button.new()
 	sair.text = "Voltar (ESC)"
 	sair.pressed.connect(fechar)
 	linha.add_child(sair)
-
-
-func _pedir_tecla(acao: String) -> void:
-	_esperando = acao
-	_aviso.text = "Aperte a nova tecla para \"%s\" (ESC cancela)." % Controles.rotulo(acao)
-	(_botoes[acao] as Button).text = "..."
-
-
-func _restaurar() -> void:
-	Controles.restaurar()
-	_aviso.text = "Teclas padrão restauradas."
-	_atualizar_botoes()
-
-
-func _atualizar_botoes() -> void:
-	for acao in _botoes:
-		(_botoes[acao] as Button).text = Controles.nome(acao)

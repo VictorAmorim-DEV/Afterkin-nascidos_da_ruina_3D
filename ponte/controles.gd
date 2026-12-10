@@ -73,9 +73,12 @@ static func iniciar() -> void:
 			var ev: InputEvent = _de_dict(PADROES.get(acao, {}))
 			if ev != null:
 				InputMap.action_add_event(acao, ev)
-		_padroes[acao] = InputMap.action_get_events(acao).duplicate()
+		var padrao: InputEvent = _de_dict(PADROES.get(acao, {}))
+		_padroes[acao] = [padrao] if padrao != null else InputMap.action_get_events(acao).duplicate()   # padrão fixo, mesmo reiniciado
 	var cfg := ConfigFile.new()
 	if cfg.load(arquivo) != OK:
+		AudioJogo.carregar(cfg)                    # sem arquivo: volumes padrão (o resto fica como a Godot abriu)
+		AudioJogo.aplicar()
 		return
 	var versao: int = int(cfg.get_value("meta", "versao_teclas", 1))
 	var antigo: bool = versao < VERSAO_TECLAS
@@ -83,9 +86,12 @@ static func iniciar() -> void:
 		var acao2: String = a[0]
 		if (versao < 2 and MUDARAM_V2.has(acao2)) or (versao < 3 and MUDARAM_V3.has(acao2)):
 			continue
-		var ev2: InputEvent = _de_dict(cfg.get_value("controles", acao2, {}))
+		var salvo: Variant = cfg.get_value("controles", acao2, null) if cfg.has_section_key("controles", acao2) else null
+		var ev2: InputEvent = _de_dict(salvo)
 		if ev2 != null:
 			_definir(acao2, ev2)
+		elif salvo is Dictionary and (salvo as Dictionary).is_empty():
+			InputMap.action_erase_events(acao2)     # ficou sem tecla (substituída por outra ação): continua vazia
 	if versao < 4:
 		_migrar(MIGRAR_V4)
 	if versao < 5:
@@ -164,6 +170,8 @@ static func nome_evento(ev: InputEvent) -> String:
 			KEY_ALT: return "Alt"
 			KEY_TAB: return "Tab"
 			KEY_ENTER: return "Enter"
+			KEY_COMMA: return "Vírgula"
+			KEY_PERIOD: return "Ponto"
 		return _prefixo(k) + OS.get_keycode_string(code).to_upper()
 	return ev.as_text()
 
@@ -252,16 +260,17 @@ static func ler_cfg() -> ConfigFile:
 	return cfg
 
 
-## Vídeo e áudio salvos (tela cheia, V-Sync, volume).
+## Vídeo e áudio salvos (M3D-02.5C2): modo de exibição, resolução e limite de FPS (Exibicao), V-Sync do perfil
+## gráfico (Graficos) e os volumes por categoria (AudioJogo).
 static func aplicar_video_audio(cfg: ConfigFile) -> void:
-	var cheia: bool = cfg.get_value("video", "tela_cheia", false)
+	Exibicao.carregar(cfg)
+	Exibicao.aplicar_salvo()
 	if DisplayServer.get_name() != "headless":
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if cheia else DisplayServer.WINDOW_MODE_WINDOWED)
-		var vsync: bool = cfg.get_value("video", "vsync", true)
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
-	var vol: float = cfg.get_value("audio", "volume", 0.7)
-	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(vol, 0.0001)))
-	AudioServer.set_bus_mute(0, vol <= 0.001)
+		if Graficos.atual.is_empty():
+			Graficos.carregar()
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(Graficos.atual.get("vsync", true)) else DisplayServer.VSYNC_DISABLED)
+	AudioJogo.carregar(cfg)
+	AudioJogo.aplicar()
 
 
 ## Só a tecla/botão e os modificadores (Ctrl, Shift, Alt), sem estado de "pressionado". Uma tecla modificadora sozinha

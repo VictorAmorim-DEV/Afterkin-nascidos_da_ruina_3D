@@ -164,15 +164,19 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - 💭 vários cenários cinematográficos no menu (regiões e espécies); não definir agora;
   - 💭 alternativa opcional: arte 2D em camadas (especificação guardada).
 - ⬜ Logo desenhado definitivo (troca só o nó do logo). Alvo aprovado em 08/12/2026: o logo de `AFTERKIN_VISUAL_TARGET_MENU_01.png` (K avermelhado, subtítulo, desgaste), mantendo a animação. A frase "Apenas uma raça sobreviverá" é opcional. Não implementar agora.
-- ⬜ C2, C3 e C4: só quando o Victor mandar.
-- ⬜ (C2) **Categoria "JOGO"** nas configurações (Victor, 08/12/2026): mostrar a barra de acesso rápido ao iniciar (já existe provisória no painel), exibir/restaurar a barra, sensibilidade do mouse (ligada só às ações de mouse que usarem o parâmetro; sem mexer em WASD nem na mira aprovada), textos de dano (quando houver dano; nada fictício), preferências visuais da HUD e outras a detalhar.
+- ✅ **C2 aprovada pelo Victor após o playtest (10/12/2026)**, regressão 1016/1016. C3 e C4: só quando o Victor mandar.
+- ✅ (C2) **Categoria "JOGO": escala da interface, barra ao iniciar, orientação do minimapa, "Mostrar agora" e "Ativar painel de missões" (só na partida) e animações do menu.
+- ⬜ (C2 → futuro) Preferências sem uso real ainda, registradas e **sem controle na tela**: **sensibilidade do mouse** (hoje nenhum controle usa o movimento do mouse: a câmera gira por vírgula/ponto e o zoom é a rodinha; entra quando houver mira ou câmera pelo mouse), **textos flutuantes de dano** (quando houver dano), outras opções de apresentação da HUD, acessibilidade (ex.: tamanho mínimo de texto, contraste, daltonismo) e preferências de combate e de informações na tela.
+- ⬜ (futuro) **G — arremessáveis**: a ação ainda não existe em `Controles`; entra com o sistema (a tela de controles não cria ação sem efeito). Quando for Ctrl+G, a correção do Ctrl combinado já cobre.
+- ⬜ (M3D-04) Opções gráficas individuais conforme os sistemas existirem: sombras (já há), texturas, vegetação, água, reflexos, iluminação, partículas, neblina (já há a simples), pós-processamento, distância de renderização (já há) e antialiasing (já há); perfis Ultra e Personalizado completo.
+- ⬜ (futuro) Volumes de Ambiente, Efeitos sonoros, Interface e Vozes: já listados em `AudioJogo.CATEGORIAS` (disponivel = false); ligar quando houver som roteado para cada barramento.
 - ⬜ (C3) Diário de missões (J): opção "Ativar painel de missões", chamando `HudJogo.ativar_painel_missoes()`, que já existe.
 - ⬜ (M3D-04) Retrato real do personagem na HUD (aparência, gênero, espécie, transformações, equipamento visível); hoje é um busto provisório (`RetratoHud`).
-- ⬜ (C2) Volume da música (barramento próprio da trilha) na tela de configurações.
-- ⬜ (C2) Opção de desativar as animações do menu (o shader congela, as brasas param e o vídeo futuro cai para a imagem estática); `definir_animacao` já existe.
+- ✅ (C2) Volume geral (Master) e da música (barramento "Musica", a trilha do menu) com 0–100%, 0% silencia.
+- ✅ (C2) Animações do menu Ativadas/Desativadas (o shader congela, as brasas e o brilho do logo param; o vídeo futuro deve cair para a imagem estática).
 - ✅ (C1) Menu ESC: na campanha **solo offline** pausa o mundo (é o único modo que existe hoje). Deixar a estrutura pronta para, no co-op e no MMORPG, abrir sem pausar, sem criar botões falsos agora.
 - ✅ (C1) Co-op: "Convidar amigos" (pausa) e "Entrar com código" (Modo História) visíveis e bloqueados, como o Victor pediu em 07/12/2026; funcionam no M3D-06.
-- 🔄 (C1 acesso; C2 tela completa) Configurações: só o que já tem efeito real (perfis gráficos atuais, escala da interface 80–150%, controles, áudio se houver). Ultra e Personalizado ficam para quando existirem recursos para ajustar.
+- ✅ (C2) Configurações: só o que já tem efeito real. Gráficos: modo de exibição e resolução com confirmação de 15 s, V-Sync, limite de FPS, perfis Baixo/Médio/Alto e as opções existentes. Ultra e Personalizado completo ficam para o M3D-04.
 - ⬜ Diário (caderno), painel DEV (Ctrl+F5) e diagnósticos preservados, como já previsto.
 - ✅ (C1) Menu principal (Modo História · Multiplayer · Configurações · Créditos · Sair, com submenus da A9.1): **entra na 02.5C** (A10.1). O que depende de criação de personagem, salvamento, co-op ou MMORPG fica visível e desligado. Nada fictício.
 - ⬜ Nada da progressão RPG na 02.5C.
@@ -311,7 +315,7 @@ Commit da base: `ab43604`. Complementos: `36990e1`.
   - F5–F12 do editor da Godot (F8 parava o jogo, F9 pausava) → Ctrl+F5 painel DEV, Ctrl+F6 gráficos, Ctrl+F7 monitor, Ctrl+F8 diagnóstico, Ctrl+F9/Ctrl+F10 salvar/carregar. Conferido com a lista de atalhos do editor 4.7. Controles com modificador; arquivo antigo migra (versão 3).
   - Testes: `_teste_hud` 40 (3 resoluções × 5 escalas sem cortes nem sobreposição, margem de 32 px), `_teste_controles` 21. Total de **578 na Godot**, todos passando. Capturas: claro, escuro, vampiro, 150% e 80%.
 - ✅ **Rev. 3 e 4 (ajuste fino, 03/12/2026):** margem inferior de 48 px testada e revertida para 32 px (o corte era do jogo integrado ao editor); bloco do relógio na proporção de 80% como novo 100%, objetivo −10%. `_teste_hud` 41. Total de **579 na Godot**, todos passando.
-- ⬜ **Ctrl combinado com outra tecla também aciona o agachar** (o Ctrl sozinho alterna a postura): Ctrl+F5…F10 e o futuro Ctrl+G agacham o personagem. Corrigir no marco correspondente (02.5E, com o salvar rápido, ou no combate, com o Ctrl+G), sem mudar o agachar.
+- ✅ **Ctrl combinado com outra tecla também acionava o agachar**: corrigido na C2 (`ControladorLocal`): se o Ctrl era o começo de uma combinação configurada, a postura volta; o Ctrl sozinho e o Ctrl com teclas sem combinação continuam iguais (C2, aprovado em 10/12/2026).
 - ✅ 02.5B: atalhos 1–8 ligados à mochila (ver a seção da 02.5B). ⬜ 02.5C: painel DEV no Ctrl+F5 (hoje abre só as ferramentas DEV do inventário) e a escala da interface no menu.
 - 💭 Ocultar as barras sozinho quando cheias (opção futura). Sangramento como condição quando existir no 3D. Ícones originais no novo estilo. Fonte OFL própria.
 - ⬜ Arremessáveis (Ctrl+G / G / botão esquerdo), no marco do combate; ver `DECISOES_DESIGN.md` A8.
