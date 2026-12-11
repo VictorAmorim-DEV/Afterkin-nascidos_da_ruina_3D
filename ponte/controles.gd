@@ -15,7 +15,8 @@ const ACOES := [
 	["move_right", "Mover para a direita"], ["run", "Correr (segurar)"], ["crouch", "Agachar (alterna)"],
 	["prone", "Deitar (alterna)"], ["jump", "Pular"], ["interact", "Interagir / vasculhar / pegar"],
 	["attack", "Atacar / colher"], ["morder", "Beber sangue (infectado)"], ["transform", "Alternar forma (ratos)"], ["flashlight", "Lanterna"],
-	["inventory", "Inventário"], ["fabricacao", "Fabricação"], ["diario", "Diário"], ["minimapa", "Mapa do mundo"], ["salvar_rapido", "Salvar a partida"],
+	["inventory", "Inventário"], ["fabricacao", "Fabricação"], ["diario", "Diário: Missões"], ["diario_personagem", "Diário: Personagem"],
+	["diario_habilidades", "Diário: Habilidades"], ["diario_comunidades", "Diário: Comunidades"], ["diario_conhecimento", "Diário: Conhecimento"], ["minimapa", "Mapa do mundo"], ["salvar_rapido", "Salvar a partida"],
 	["carregar_rapido", "Carregar a partida salva"], ["menu", "Menu / configurações"],
 	["camera_girar_esq", "Girar a câmera para a esquerda"], ["camera_girar_dir", "Girar a câmera para a direita"],
 	["camera_zoom_mais", "Aproximar a câmera"], ["camera_zoom_menos", "Afastar a câmera"],
@@ -33,7 +34,11 @@ const ACOES := [
 ## (B era dele; a ação ainda não tem efeito). Só migra quem ainda estava no padrão antigo e só se a tecla nova estiver
 ## livre: personalização do jogador nunca é sobrescrita.
 ## Versão 5 (Victor, 09/12/2026): Inventário B → I e Fabricação I → B (troca entre as duas), com a mesma regra.
-const VERSAO_TECLAS: int = 5
+## Versão 6 (Victor, 11/12/2026; C3): atalhos individuais do diário (J Missões, P Personagem, K Habilidades,
+## O Comunidades, L Conhecimento). Ações novas: quem tem arquivo antigo e já usa uma dessas teclas em outra ação
+## continua com a sua; a ação nova fica sem tecla ("—" na tela de controles), nunca rouba a do jogador.
+const VERSAO_TECLAS: int = 6
+const NOVAS_V6: Array[String] = ["diario_personagem", "diario_habilidades", "diario_comunidades", "diario_conhecimento"]
 const MIGRAR_V4: Dictionary = {"inventory": [KEY_I, KEY_B], "fabricacao": [KEY_TAB, KEY_I], "morder": [KEY_B, KEY_V]}
 const MIGRAR_V5: Dictionary = {"inventory": [KEY_B, KEY_I], "fabricacao": [KEY_I, KEY_B]}
 const MUDARAM_V3: Array[String] = ["painel_dev", "graficos", "monitor_desempenho", "diagnostico", "salvar_rapido", "carregar_rapido"]
@@ -47,6 +52,8 @@ const PADROES := {
 	"run": {"tecla": KEY_SHIFT}, "crouch": {"tecla": KEY_CTRL}, "prone": {"tecla": KEY_Z}, "jump": {"tecla": KEY_SPACE},
 	"interact": {"tecla": KEY_E}, "attack": {"mouse": MOUSE_BUTTON_LEFT}, "morder": {"tecla": KEY_V},
 	"transform": {"tecla": KEY_Q}, "flashlight": {"tecla": KEY_F}, "inventory": {"tecla": KEY_I}, "fabricacao": {"tecla": KEY_B}, "diario": {"tecla": KEY_J},
+	"diario_personagem": {"tecla": KEY_P}, "diario_habilidades": {"tecla": KEY_K}, "diario_comunidades": {"tecla": KEY_O},
+	"diario_conhecimento": {"tecla": KEY_L},
 	"minimapa": {"tecla": KEY_M}, "salvar_rapido": {"tecla": KEY_F9, "ctrl": true}, "carregar_rapido": {"tecla": KEY_F10, "ctrl": true},
 	"menu": {"tecla": KEY_ESCAPE},
 	"camera_girar_esq": {"tecla": KEY_COMMA}, "camera_girar_dir": {"tecla": KEY_PERIOD},
@@ -96,6 +103,8 @@ static func iniciar() -> void:
 		_migrar(MIGRAR_V4)
 	if versao < 5:
 		_migrar(MIGRAR_V5)
+	if versao < 6:
+		_sem_conflito(NOVAS_V6)
 	aplicar_video_audio(cfg)
 	if antigo:
 		salvar(cfg)
@@ -121,6 +130,20 @@ static func _migrar(tabela: Dictionary) -> void:
 		if not livre:
 			novo.physical_keycode = tabela[acao][0]
 		_definir(acao, novo)
+
+
+## Ações que chegaram numa versão nova (sem nada salvo): se a tecla padrão já é de outra ação do jogador, a nova
+## fica sem tecla em vez de tomar a dele.
+static func _sem_conflito(novas: Array[String]) -> void:
+	for acao in novas:
+		var ev: InputEvent = evento(acao)
+		if ev == null:
+			continue
+		for a in ACOES:
+			var outra: String = a[0]
+			if outra != acao and not novas.has(outra) and _igual(evento(outra), ev):
+				InputMap.action_erase_events(acao)
+				break
 
 
 static func _com_modificador(k: InputEventKey) -> bool:

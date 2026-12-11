@@ -357,9 +357,9 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	checa(ids == ["configuracoes", "inventario", "fabricacao", "mapa", "diario"], "barra rápida na ordem: engrenagem, mochila, ferramentas, mapa, diário")
 	var teclas: Array = ids.map(func(i: String) -> String: return (br.botoes[i] as BotaoRapido).tecla)
 	checa(teclas == [Controles.nome("menu"), "I", "B", "M", "J"], "teclas mostradas: as configuradas %s" % str(teclas))
-	checa(not (br.botoes["mapa"] as BotaoRapido).disponivel and not (br.botoes["diario"] as BotaoRapido).disponivel \
+	checa(not (br.botoes["mapa"] as BotaoRapido).disponivel and (br.botoes["diario"] as BotaoRapido).disponivel \
 		and (br.botoes["inventario"] as BotaoRapido).disponivel and (br.botoes["mapa"] as BotaoRapido).tooltip_text.contains("M3D-05"),
-		"mapa (M3D-05) e diário (C3) indisponíveis, com o motivo na dica")
+		"mapa (M3D-05) indisponível, com o motivo na dica; diário disponível desde a C3")
 	var brr: Rect2 = br.get_global_rect()
 	checa(perto(brr.position.x, 32.0, 0.5) and perto(tela_v.end.y - brr.end.y, 32.0, 0.5), "barra rápida no canto inferior esquerdo")
 	# cliques de verdade (mouse)
@@ -376,9 +376,13 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	tela.fechar()
 	await frames(2)
 	await _clicar(br.botoes["mapa"])
-	await _clicar(br.botoes["diario"])
 	var c3: bool = not tela.visible and not pausa.aberto
-	checa(c1 and c2 and c3 and sel, "clique: mochila abre o inventário (destacada), ferramentas a fabricação; mapa e diário não abrem nada %s" % str([c1, c2, c3, sel]))
+	var diario: TelaDiario = cena.get_node("TelaDiario")
+	await _clicar(br.botoes["diario"])
+	var c4: bool = diario.visible and not tela.visible
+	diario.fechar()
+	await frames(2)
+	checa(c1 and c2 and c3 and c4 and sel, "clique: mochila abre o inventário (destacada), ferramentas a fabricação, diário o diário; mapa não abre nada %s" % str([c1, c2, c3, c4, sel]))
 	await _clicar(hud.obj_btn_minimizar)
 	var rec: bool = hud.missoes_recolhidas
 	await _clicar(hud.obj_btn_minimizar)

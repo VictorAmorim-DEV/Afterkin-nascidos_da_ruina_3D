@@ -234,7 +234,8 @@ func _controles(cfg: PainelConfiguracoes) -> void:
 	var esperado: Dictionary = {"move_up": KEY_W, "move_down": KEY_S, "move_left": KEY_A, "move_right": KEY_D, "run": KEY_SHIFT,
 		"crouch": KEY_CTRL, "prone": KEY_Z, "jump": KEY_SPACE, "camera_girar_esq": KEY_COMMA, "camera_girar_dir": KEY_PERIOD,
 		"interact": KEY_E, "inventory": KEY_I, "fabricacao": KEY_B, "minimapa": KEY_M, "diario": KEY_J, "menu": KEY_ESCAPE,
-		"morder": KEY_V, "atalho_1": KEY_1, "atalho_8": KEY_8, "habilidade_1": KEY_F1, "habilidade_4": KEY_F4}
+		"morder": KEY_V, "atalho_1": KEY_1, "atalho_8": KEY_8, "habilidade_1": KEY_F1, "habilidade_4": KEY_F4,
+		"diario_personagem": KEY_P, "diario_habilidades": KEY_K, "diario_comunidades": KEY_O, "diario_conhecimento": KEY_L}
 	var errados: Array[String] = []
 	for a in esperado:
 		var ev: InputEvent = Controles.evento(a)
@@ -247,26 +248,27 @@ func _controles(cfg: PainelConfiguracoes) -> void:
 		"ações futuras marcadas como \"em breve\" (mapa, habilidades); as que funcionam, não")
 	checa((lc.botoes["menu"] as Button).disabled and lc.find_child("Grupo_Desenvolvimento (DEV)", true, false) != null,
 		"ESC do menu fixo; atalhos DEV só aparecem no build de desenvolvimento")
+	# H: tecla livre (o K virou o atalho de Habilidades do diário na versão 6 das teclas)
 	await _clicar(lc.botoes["jump"])
-	await _tecla(KEY_K)
-	checa(Controles.nome("jump") == "K" and lc.esperando == "" and (lc.botoes["jump"] as Button).text == "K", "remapear: Pular vai para K pelo teclado real")
+	await _tecla(KEY_H)
+	checa(Controles.nome("jump") == "H" and lc.esperando == "" and (lc.botoes["jump"] as Button).text == "H", "remapear: Pular vai para H pelo teclado real")
 	await _clicar(lc.botoes["prone"])
-	await _tecla(KEY_K)
+	await _tecla(KEY_H)
 	var txt: String = (cfg.confirmacao.get("_texto") as Label).text
-	checa(cfg.confirmacao.visible and txt.contains("\"K\"") and txt.contains("Pular") and Controles.nome("prone") == "Z" and Controles.nome("jump") == "K"
+	checa(cfg.confirmacao.visible and txt.contains("\"H\"") and txt.contains("Pular") and Controles.nome("prone") == "Z" and Controles.nome("jump") == "H"
 		and (cfg.confirmacao.find_child("Confirmar", true, false) as Button).text == "Sim" and (cfg.confirmacao.find_child("Cancelar", true, false) as Button).text == "Não",
 		"tecla em uso: pergunta (Sim/Não) dizendo a tecla e a função, sem trocar nada antes")
 	await _clicar(cfg.confirmacao.find_child("Cancelar", true, false))
-	checa(not cfg.confirmacao.visible and Controles.nome("prone") == "Z" and Controles.nome("jump") == "K" and lc.destacada == "", "Não: fecha sem alterar")
+	checa(not cfg.confirmacao.visible and Controles.nome("prone") == "Z" and Controles.nome("jump") == "H" and lc.destacada == "", "Não: fecha sem alterar")
 	await _clicar(lc.botoes["prone"])
-	await _tecla(KEY_K)
+	await _tecla(KEY_H)
 	await _tecla(KEY_ESCAPE)
-	checa(not cfg.confirmacao.visible and cfg.visible and Controles.nome("prone") == "Z" and Controles.nome("jump") == "K", "ESC na pergunta: igual ao Não")
+	checa(not cfg.confirmacao.visible and cfg.visible and Controles.nome("prone") == "Z" and Controles.nome("jump") == "H", "ESC na pergunta: igual ao Não")
 	await _clicar(lc.botoes["prone"])
-	await _tecla(KEY_K)
+	await _tecla(KEY_H)
 	await _clicar(cfg.confirmacao.find_child("Confirmar", true, false))
-	checa(Controles.nome("prone") == "K" and Controles.evento("jump") == null and lc.destacada == "jump" and (lc.botoes["jump"] as Button).has_theme_color_override("font_color")
-		and cfg.aviso.text.contains("Pular"), "Sim: Deitar pega o K, Pular fica sem tecla e destacado")
+	checa(Controles.nome("prone") == "H" and Controles.evento("jump") == null and lc.destacada == "jump" and (lc.botoes["jump"] as Button).has_theme_color_override("font_color")
+		and cfg.aviso.text.contains("Pular"), "Sim: Deitar pega o H, Pular fica sem tecla e destacado")
 	await _clique_em(cfg.aviso.get_global_rect().get_center())
 	checa(lc.destacada == "" and not (lc.botoes["jump"] as Button).has_theme_color_override("font_color") and (lc.botoes["jump"] as Button).text == "—",
 		"o destaque some no próximo clique (Pular continua sem tecla: \"—\")")
@@ -275,10 +277,10 @@ func _controles(cfg: PainelConfiguracoes) -> void:
 	lc.atualizar()
 	var com_k: int = 0
 	for a in Controles.ACOES:
-		if Controles.nome(str(a[0])) == "K":
+		if Controles.nome(str(a[0])) == "H":
 			com_k += 1
 	checa(Controles.evento("jump") == null and (lc.botoes["jump"] as Button).text == "—" and com_k == 1,
-		"reaberto: Pular continua vazio (não volta à tecla padrão) e só Deitar usa o K")
+		"reaberto: Pular continua vazio (não volta à tecla padrão) e só Deitar usa o H")
 	await _clicar(lc.botoes["jump"])
 	await _tecla(KEY_ESCAPE)
 	checa(Controles.evento("jump") == null and lc.esperando == "" and cfg.visible, "ESC durante a espera só cancela a troca")
@@ -288,7 +290,7 @@ func _controles(cfg: PainelConfiguracoes) -> void:
 	await _tecla(KEY_Z)
 	checa(Controles.nome("jump") == "Espaço" and Controles.nome("prone") == "Z", "teclas devolvidas pela própria tela")
 	await _clicar(lc.botoes["jump"])
-	await _tecla(KEY_K)
+	await _tecla(KEY_H)
 
 
 ## Restaurar: pede confirmação, vale só para a categoria aberta e não toca outras seções.
@@ -296,12 +298,12 @@ func _restaurar(cfg: PainelConfiguracoes) -> void:
 	await _clicar(cfg.restaurar_btn)
 	checa(cfg.confirmacao.visible, "Restaurar padrões pede confirmação")
 	await _clicar(cfg.confirmacao.find_child("Cancelar", true, false))
-	checa(Controles.nome("jump") == "K", "Cancelar não restaura nada")
+	checa(Controles.nome("jump") == "H", "Cancelar não restaura nada")
 	await _clicar(cfg.botoes_categoria["jogo"])
 	await _clicar(cfg.escala_interface.botoes[3])
 	await _clicar(cfg.restaurar_btn)
 	await _clicar(cfg.confirmacao.find_child("Confirmar", true, false))
-	checa(is_equal_approx(EscalaInterface.valor, 1.0) and PreferenciasJogo.minimapa_norte_fixo and Controles.nome("jump") == "K" and perto(AudioJogo.volume("musica"), 0.4, 0.001),
+	checa(is_equal_approx(EscalaInterface.valor, 1.0) and PreferenciasJogo.minimapa_norte_fixo and Controles.nome("jump") == "H" and perto(AudioJogo.volume("musica"), 0.4, 0.001),
 		"restaurar Jogo: escala 100%% e Norte fixo; teclas e volumes ficam como estavam")
 	await _clicar(cfg.botoes_categoria["controles"])
 	await _clicar(cfg.restaurar_btn)
@@ -433,7 +435,7 @@ func _reabrir() -> void:
 	Exibicao.definir_fps(60)
 	Graficos.aplicar_perfil("alto")
 	var k := InputEventKey.new()
-	k.physical_keycode = KEY_K
+	k.physical_keycode = KEY_H
 	Controles.trocar("jump", k)
 	_zerar_estaticos()
 	Controles._carregado = false
@@ -443,7 +445,7 @@ func _reabrir() -> void:
 	Graficos.carregar()
 	checa(is_equal_approx(EscalaInterface.valor, 1.15) and not PreferenciasJogo.minimapa_norte_fixo and not PreferenciasJogo.animacoes_menu
 		and perto(AudioJogo.volume("musica"), 0.4, 0.001) and Exibicao.fps_max == 60 and Engine.max_fps == 60 and Graficos.perfil_atual == "alto"
-		and Controles.nome("jump") == "K", "fechar e reabrir: escala, preferências, volume, FPS, perfil e teclas voltam do arquivo")
+		and Controles.nome("jump") == "H", "fechar e reabrir: escala, preferências, volume, FPS, perfil e teclas voltam do arquivo")
 	Engine.max_fps = 0
 
 
@@ -466,7 +468,7 @@ func _invalidos() -> void:
 	checa(is_equal_approx(EscalaInterface.valor, 1.0) and PreferenciasJogo.animacoes_menu and Exibicao.modo == "janela" and Exibicao.fps_max == 0
 		and Exibicao.resolucao == Exibicao.PADRAO_RESOLUCAO and perto(AudioJogo.volume("musica"), 1.0, 0.001),
 		"valores inválidos viram os padrões (escala 100%, animações, Janela, sem limite, música 100%)")
-	checa(not PreferenciasJogo.minimapa_norte_fixo and Controles.nome("jump") == "K", "os valores válidos do mesmo arquivo continuam (minimapa, teclas)")
+	checa(not PreferenciasJogo.minimapa_norte_fixo and Controles.nome("jump") == "H", "os valores válidos do mesmo arquivo continuam (minimapa, teclas)")
 	var old := ConfigFile.new()
 	old.set_value("audio", "volume", 0.3)
 	old.set_value("video", "tela_cheia", true)

@@ -67,6 +67,7 @@ var _personagem: Control
 var _objetivo: PanelContainer
 var _obj_titulo: Label
 var _obj_itens: VBoxContainer
+var _obj_texto: String = ""               ## texto completo do objetivo (o painel mostra até MAX_ITENS_OBJ linhas)
 var obj_btn_minimizar: BotaoRapido
 var obj_btn_fechar: BotaoRapido
 var missoes_recolhidas: bool = false
@@ -532,7 +533,7 @@ func _montar_atalhos() -> void:
 # --- barra de acesso rápido ---
 
 ## Clique num ícone: só o que já existe. Configurações abre direto a tela de configurações do menu de pausa (o ESC
-## continua com a hierarquia dele); inventário e fabricação fazem o mesmo que I e B.
+## continua com a hierarquia dele); inventário, fabricação e diário fazem o mesmo que I, B e J.
 func _acionar(id: String) -> void:
 	match id:
 		"configuracoes":
@@ -543,6 +544,10 @@ func _acionar(id: String) -> void:
 			var tela: Node = get_tree().get_first_node_in_group("tela_inventario")
 			if tela != null:
 				tela.call("alternar_aba", 0 if id == "inventario" else 1)
+		"diario":
+			var diario: Node = get_tree().get_first_node_in_group("tela_diario")
+			if diario != null:
+				diario.call("alternar")
 
 
 ## Volta a mostrar a barra (expandida) sem reiniciar a partida: as configurações chamam isto.
@@ -578,6 +583,24 @@ func ativar_painel_missoes() -> void:
 	recolher_missoes(false)
 
 
+## Objetivo atual, a mesma fonte do painel de missões (o diário lê daqui, sem cópia): {titulo, linhas}.
+func objetivo_atual() -> Dictionary:
+	var linhas: Array[String] = []
+	for l in _obj_texto.strip_edges().split("\n", false):
+		if l.strip_edges() != "":
+			linhas.append(l.strip_edges())
+	return {"titulo": _obj_titulo.text, "linhas": linhas}
+
+
+## Estado do painel de missões na HUD: "vazio" (sem objetivo), "fechado", "recolhido" ou "visivel".
+func estado_painel_missoes() -> String:
+	if missoes_fechadas:
+		return "fechado"
+	if _obj_titulo.text == "" and _obj_texto.strip_edges() == "":
+		return "vazio"
+	return "recolhido" if missoes_recolhidas else "visivel"
+
+
 ## Nível e XP (M3D-03): a apresentação está pronta; ninguém chama ainda, porque não há dado real.
 func definir_progressao(nivel: int, fracao_xp: float) -> void:
 	retrato.nivel = str(nivel) if nivel > 0 else ""
@@ -596,6 +619,7 @@ func _desenhar_xp() -> void:
 # --- atualização ---
 
 func definir_objetivo(titulo: String, texto: String) -> void:
+	_obj_texto = texto
 	_obj_titulo.text = titulo
 	var linhas: PackedStringArray = texto.strip_edges().split("\n", false)
 	for i in MAX_ITENS_OBJ:
@@ -695,6 +719,9 @@ func _marcar_barra_rapida() -> void:
 	var id: String = ""
 	if tela != null and (tela as CanvasLayer).visible:
 		id = "inventario" if int(tela.get("aba")) == 0 else "fabricacao"
+	var diario: Node = get_tree().get_first_node_in_group("tela_diario")
+	if diario != null and (diario as CanvasLayer).visible:
+		id = "diario"
 	barra_rapida.marcar(id)
 
 

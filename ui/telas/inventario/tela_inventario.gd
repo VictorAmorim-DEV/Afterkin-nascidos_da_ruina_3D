@@ -171,6 +171,9 @@ func _inv() -> Inventario:
 
 ## Abre a tela; 'cont' (baú aberto com E) já fica escolhido à direita. Sem ele, mostra o chão.
 func abrir(cont: Node3D = null) -> void:
+	var diario: Node = get_tree().get_first_node_in_group("tela_diario") if is_inside_tree() else null
+	if diario != null and (diario as CanvasLayer).visible:   # uma tela por vez: o diário fecha (C3)
+		diario.call("fechar")
 	conteiner = cont
 	visible = true
 	_foco = {}

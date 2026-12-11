@@ -13,7 +13,8 @@ const GRUPOS: Array = [
 	["Movimento", ["move_up", "move_down", "move_left", "move_right", "run", "crouch", "prone", "jump"]],
 	["Câmera", ["camera_girar_esq", "camera_girar_dir", "camera_zoom_mais", "camera_zoom_menos"]],
 	["Ações", ["interact", "attack", "morder", "transform", "flashlight"]],
-	["Interface", ["inventory", "fabricacao", "minimapa", "diario", "menu"]],
+	["Interface", ["inventory", "fabricacao", "minimapa", "menu"]],
+	["Diário", ["diario", "diario_personagem", "diario_habilidades", "diario_comunidades", "diario_conhecimento"]],
 	["Atalhos de itens", ["atalho_1", "atalho_2", "atalho_3", "atalho_4", "atalho_5", "atalho_6", "atalho_7", "atalho_8"]],
 	["Habilidades", ["habilidade_1", "habilidade_2", "habilidade_3", "habilidade_4"]],
 	["Partida", ["salvar_rapido", "carregar_rapido"]],
@@ -23,7 +24,7 @@ const GRUPO_DEV: Array = ["Desenvolvimento (DEV)", ["painel_dev", "graficos", "m
 const FUTURAS: Dictionary = {
 	"attack": "Chega com o combate.", "morder": "Provisório: a ação ainda não tem efeito (infectados).",
 	"transform": "Chega com a forma de rato.", "flashlight": "Chega com a lanterna.",
-	"minimapa": "O mapa completo chega no M3D-05.", "diario": "O diário chega na M3D-02.5C3.",
+	"minimapa": "O mapa completo chega no M3D-05.",
 	"habilidade_1": "Chega com as habilidades.", "habilidade_2": "Chega com as habilidades.",
 	"habilidade_3": "Chega com as habilidades.", "habilidade_4": "Chega com as habilidades.",
 	"salvar_rapido": "Chega com o salvamento (M3D-02.5E).", "carregar_rapido": "Chega com o salvamento (M3D-02.5E).",

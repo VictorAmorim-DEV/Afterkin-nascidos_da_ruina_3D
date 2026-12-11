@@ -93,6 +93,26 @@ func rodar() -> void:
 	checa(_tecla("inventory") == KEY_I and _tecla("fabricacao") == KEY_K, "v4 com fabricação personalizada (K): fica; inventário vai para o I livre")
 	_salvar_v3({"inventory": KEY_B, "fabricacao": KEY_K, "morder": KEY_V, "jump": KEY_I}, 4)
 	checa(_tecla("inventory") == KEY_B and _tecla("jump") == KEY_I and _tecla("fabricacao") == KEY_K, "I ocupado pelo jogador (pulo): inventário continua no B, sem conflito")
+	# versão 6: atalhos individuais do diário chegam sem tomar a tecla do jogador
+	Controles.restaurar()
+	checa(_tecla("diario") == KEY_J and _tecla("diario_personagem") == KEY_P and _tecla("diario_habilidades") == KEY_K
+		and _tecla("diario_comunidades") == KEY_O and _tecla("diario_conhecimento") == KEY_L,
+		"padrão v6: J Missões, P Personagem, K Habilidades, O Comunidades, L Conhecimento")
+	var cfg6 := ConfigFile.new()
+	cfg6.load(ARQ)
+	for acao_nova in Controles.NOVAS_V6:
+		cfg6.erase_section_key("controles", acao_nova)       # arquivo de antes da v6: as ações novas não existiam
+	cfg6.set_value("controles", "jump", {"tecla": KEY_P})
+	cfg6.set_value("meta", "versao_teclas", 5)
+	cfg6.save(ARQ)
+	Controles._carregado = false
+	Controles.iniciar()
+	checa(_tecla("jump") == KEY_P and Controles.evento("diario_personagem") == null and _tecla("diario_habilidades") == KEY_K
+		and _tecla("diario_conhecimento") == KEY_L and _versao_salva() == Controles.VERSAO_TECLAS,
+		"arquivo v5 com P no pulo: o pulo continua no P e \"Diário: Personagem\" fica sem tecla (não rouba); as outras chegam")
+	Controles._carregado = false
+	Controles.iniciar()
+	checa(_tecla("jump") == KEY_P and Controles.evento("diario_personagem") == null, "reaberto: a escolha fica (sem tecla, sem voltar ao P)")
 	Controles.restaurar()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ))
 

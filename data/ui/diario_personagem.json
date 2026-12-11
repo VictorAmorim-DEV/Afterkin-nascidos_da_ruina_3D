@@ -1,0 +1,41 @@
+{
+	"_nota": "ESTRUTURA PREPARADA, NÃO É SISTEMA ATIVO (M3D-02.5C3C e refinamento C3). Atributos: proposta inicial de DECISOES_DESIGN A10.5 (em estudo); os resumos dizem só o que a palavra significa, sem efeito de jogo. Influências: áreas tiradas da referência visual do Victor, provisórias; as relações (siglas) ficam vazias até o sistema RPG do M3D-03 definir atributos, relações, valores e fórmulas.",
+	"atributos": [
+		{"sigla": "FOR", "nome": "Força", "icone": "atr_for", "resumo": "Potência física do corpo."},
+		{"sigla": "DES", "nome": "Destreza", "icone": "atr_des", "resumo": "Precisão e firmeza das mãos."},
+		{"sigla": "CON", "nome": "Constituição", "icone": "atr_con", "resumo": "Resistência e saúde do corpo."},
+		{"sigla": "AGI", "nome": "Agilidade", "icone": "atr_agi", "resumo": "Rapidez e reflexos."},
+		{"sigla": "INT", "nome": "Inteligência", "icone": "atr_int", "resumo": "Raciocínio e aprendizado."},
+		{"sigla": "PER", "nome": "Percepção", "icone": "atr_per", "resumo": "Atenção ao que está em volta."}
+	],
+	"influencias": [
+		{"nome": "Combate corpo a corpo", "icone": "inf_corpo", "atributos": []},
+		{"nome": "Pontaria", "icone": "inf_pontaria", "atributos": []},
+		{"nome": "Furtividade", "icone": "inf_furtividade", "atributos": []},
+		{"nome": "Construção", "icone": "construcao", "atributos": []},
+		{"nome": "Sobrevivência", "icone": "inf_sobrevivencia", "atributos": []},
+		{"nome": "Resistência à infecção", "icone": "inf_infeccao", "atributos": []},
+		{"nome": "Conhecimento", "icone": "dia_conhecimento", "atributos": []}
+	],
+	"_nota_efeitos": "Indicadores CANDIDATOS de interface (refinamento C3, 11/12/2026): não aprovam relações nem fórmulas. Sem valor até o sistema RPG (M3D-03): mostram \u2014.",
+	"efeitos": [
+		{"nome": "Vida máxima", "icone": "vida", "fonte": "hud"},
+		{"nome": "Fôlego máximo", "icone": "folego", "fonte": "hud"},
+		{"nome": "Capacidade de carga", "icone": "peso", "fonte": "interface"},
+		{"nome": "Precisão", "icone": "inf_pontaria", "fonte": "interface"},
+		{"nome": "Resistência à infecção", "icone": "inf_infeccao", "fonte": "interface"}
+	],
+	"_nota_regioes": "Regiões do mapa corporal (Status). Só interface: não existe dano localizado; nenhuma região tem estado até a integração futura (respeitando o Diagnóstico).",
+	"regioes": [
+		{"id": "cabeca", "nome": "Cabeça"},
+		{"id": "tronco", "nome": "Tronco"},
+		{"id": "braco_esquerdo", "nome": "Braço esquerdo"},
+		{"id": "braco_direito", "nome": "Braço direito"},
+		{"id": "mao_esquerda", "nome": "Mão esquerda"},
+		{"id": "mao_direita", "nome": "Mão direita"},
+		{"id": "perna_esquerda", "nome": "Perna esquerda"},
+		{"id": "perna_direita", "nome": "Perna direita"},
+		{"id": "pe_esquerdo", "nome": "Pé esquerdo"},
+		{"id": "pe_direito", "nome": "Pé direito"}
+	]
+}

@@ -2,8 +2,8 @@ class_name BarraRapidaHud
 extends Control
 ## Barra vertical de acesso rápido (revisão da HUD, 08/12/2026), no canto inferior esquerdo. De cima para baixo:
 ## Configurações (ESC), Inventário (I), Fabricação (B), Mapa (M) e Diário (J). A tecla mostrada é a configurada agora.
-## O clique só chama o que já existe: configurações (menu de pausa), inventário e fabricação. Mapa (M3D-05) e diário
-## (M3D-02.5C3) ficam indisponíveis, sem tela fictícia. "−" recolhe num botão pequeno; "×" esconde tudo (as teclas
+## O clique só chama o que já existe: configurações (menu de pausa), inventário, fabricação e diário (desde a C3).
+## O mapa (M3D-05) fica indisponível, sem tela fictícia. "−" recolhe num botão pequeno; "×" esconde tudo (as teclas
 ## continuam valendo) e a barra volta pelas configurações. Ao entrar na partida ela começa expandida, salvo se o
 ## jogador desligou isso (PreferenciasJogo); minimizar ou fechar não mexe na preferência.
 
@@ -21,7 +21,7 @@ const ITENS: Array = [
 	["inventario", "mochila", "inventory", "Inventário", ""],
 	["fabricacao", "ferramentas", "fabricacao", "Fabricação", ""],
 	["mapa", "mapa", "minimapa", "Mapa", "O mapa completo chega no M3D-05."],
-	["diario", "diario", "diario", "Diário do sobrevivente", "O diário chega na M3D-02.5C3."]]
+	["diario", "diario", "diario", "Diário do sobrevivente", ""]]
 
 var estado: int = Estado.EXPANDIDA
 var base_inferior: float = 0.0                ## offset da borda de baixo (a HUD põe a margem inferior)

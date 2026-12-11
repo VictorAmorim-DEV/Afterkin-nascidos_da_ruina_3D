@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="PackedScene" path="res://mundo3d/ambiente/ambiente.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://mundo3d/lugares/teste_cinza/geometria.tscn" id="2"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://ui/hud/hud_jogo.gd" id="17"]
 [ext_resource type="Script" path="res://mundo3d/interativos/conteiner_3d.gd" id="18"]
 [ext_resource type="Script" path="res://ui/telas/inventario/ferramentas_dev_inventario.gd" id="19"]
+[ext_resource type="Script" path="res://ui/telas/diario/tela_diario.gd" id="20"]
 
 [node name="TesteCinza" type="Node3D"]
 
@@ -49,6 +50,9 @@ script = ExtResource("9")
 
 [node name="FerramentasDevInventario" type="CanvasLayer" parent="."]
 script = ExtResource("19")
+
+[node name="TelaDiario" type="CanvasLayer" parent="."]
+script = ExtResource("20")
 
 [node name="MontadorEstruturas" type="Node" parent="."]
 script = ExtResource("10")
