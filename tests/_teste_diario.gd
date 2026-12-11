@@ -411,7 +411,7 @@ func _atalhos(diario: TelaDiario, hud: HudJogo, inv: TelaInventario, pausa: Menu
 
 
 func _sem_ficcao(diario: TelaDiario, d: PersonagemDados) -> void:
-	d.doenca = {}
+	d.condicoes.clear()
 	d.incubacao_h = 6.0                                # incubando: o personagem ainda não sente nada
 	diario.abrir("personagem")
 	await frames(2)
@@ -420,7 +420,7 @@ func _sem_ficcao(diario: TelaDiario, d: PersonagemDados) -> void:
 	checa(not t1.to_lower().contains("incub") and not t1.to_lower().contains("disenteria") and t1.contains("Nada fora do comum"),
 		"doença em incubação não aparece no diário")
 	d.incubacao_h = -1.0
-	d.doenca = {"tipo": Infeccao.tipo(), "estagio": 2, "horas": 30.0}
+	d.condicoes.assign([{"tipo": Infeccao.tipo(), "estagio": 2, "horas": 30.0}])
 	diario._atualizar()
 	await frames(2)
 	var t2: String = _texto_de(p)
@@ -432,7 +432,7 @@ func _sem_ficcao(diario: TelaDiario, d: PersonagemDados) -> void:
 	var hud_txt: Array = EstadoHud.condicoes(d).map(func(c: Dictionary) -> String: return str(c["texto"]))
 	var iguais: bool = hud_txt.all(func(s: String) -> bool: return t2.contains(s))
 	checa(iguais, "\"O que está acontecendo comigo?\" = as condições da HUD %s" % str(hud_txt))
-	d.doenca = {}
+	d.condicoes.clear()
 	diario._atualizar()
 	var rl: Dictionary = EstadoHud.relogio(Relogio.do_mundo)
 	checa(_texto_de(p).contains(str(rl["dia"])) and diario.subtitulo.text.contains(str(rl["hora"])), "dia e hora reais do mundo (relógio)")

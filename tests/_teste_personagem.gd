@@ -9,7 +9,7 @@ func rodar() -> void:
 	# --- início ---
 	checa(d.raca == "human" and d.forma == "human" and d.genero == "m" and d.origem == "", "começa humano, sem origem")
 	checa(d.vida == 100.0 and d.vida_max == 100.0 and d.stamina == 100.0 and d.fome == 100.0 and d.sede == 100.0 and d.descanso == 100.0, "vitais cheios (100)")
-	checa(d.doenca.is_empty() and d.incubacao_h < 0.0 and not d.morto and not d.exausto, "saudável, vivo, sem exaustão")
+	checa(Condicoes.primeira(d).is_empty() and d.incubacao_h < 0.0 and not d.morto and not d.exausto, "saudável, vivo, sem exaustão")
 	checa(perto(d.fome_por_hora, 2.78, 0.0001) and perto(d.sede_por_hora, 5.56, 0.0001) and perto(d.cansaco_por_hora, 5.0, 0.0001), "taxas do 2D (fome 2,78/h, sede 5,56/h, cansaço 5/h)")
 	d.definir_origem("enfermeiro")
 	checa(d.origem == "enfermeiro" and Origens.nome(d.origem) == "Enfermeiro(a)" and Origens.IDS.size() == 4, "origem guardada (Origens do 2D)")
@@ -124,12 +124,12 @@ func rodar() -> void:
 	s.definir_origem("mecanico")
 	s.genero = "f"
 	s.fome = 33.0
-	s.doenca = {"tipo": "Disenteria", "horas": 10.0}
+	s.condicoes.assign([{"tipo": "Disenteria", "horas": 10.0}])
 	s.sangue_t = 2.0
 	var s2 := PersonagemDados.new()
 	s2.de_dict(JSON.parse_string(JSON.stringify(s.para_dict())))
 	checa(s2.raca == "rat" and s2.forma_rato() and s2.origem == "mecanico" and s2.genero == "f" and perto(s2.fome, 33.0, 0.001), "para_dict/de_dict pelo JSON: identidade e vitais")
-	checa(str(s2.doenca.get("tipo")) == "Disenteria" and perto(s2.sangue_t, 2.0, 0.001) and s2.vida_max == 60.0, "doença, sangue e vida máxima voltam")
+	checa(str(Condicoes.primeira(s2).get("tipo")) == "Disenteria" and perto(s2.sangue_t, 2.0, 0.001) and s2.vida_max == 60.0, "doença, sangue e vida máxima voltam")
 	s2.de_dict({"fome": 500.0, "sede": -20.0, "vida": 900.0, "stamina": -5.0})
 	checa(s2.fome == 100.0 and s2.sede == 0.0 and s2.vida == s2.vida_max and s2.stamina == 0.0, "de_dict limita valores fora da faixa")
 

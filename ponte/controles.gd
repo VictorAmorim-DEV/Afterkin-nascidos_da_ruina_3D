@@ -23,8 +23,11 @@ const ACOES := [
 	["atalho_1", "Atalho 1"], ["atalho_2", "Atalho 2"], ["atalho_3", "Atalho 3"], ["atalho_4", "Atalho 4"],
 	["atalho_5", "Atalho 5"], ["atalho_6", "Atalho 6"], ["atalho_7", "Atalho 7"], ["atalho_8", "Atalho 8"],
 	["habilidade_1", "Habilidade 1"], ["habilidade_2", "Habilidade 2"], ["habilidade_3", "Habilidade 3"], ["habilidade_4", "Habilidade 4"],
-	["painel_dev", "Painel DEV"], ["graficos", "Configurações gráficas"], ["monitor_desempenho", "Monitor de desempenho (DEV)"],
-	["diagnostico", "Diagnóstico do personagem (DEV)"]]
+	["painel_dev", "Painel DEV"], ["graficos", "Gráficos (laboratório de benchmark)"]]
+## C4 (Victor, 11/12/2026): o painel DEV (Ctrl+F5) é o acesso às ferramentas DEV. O monitor (antes Ctrl+F7) e o
+## diagnóstico (antes Ctrl+F8) saíram dos controles e abrem pelo painel; o que estiver salvo para eles no arquivo
+## antigo é ignorado. O diagnóstico de áudio do menu principal usa Ctrl+F8 fixo, só no menu (MenuPrincipal).
+## Ctrl+F6 só tem efeito no laboratório de benchmark; Ctrl+F9/F10 ficam reservados para a 02.5E.
 
 ## 02.5A: F1–F4 ficaram para as habilidades e 1–8 para os atalhos (versão 2). F5–F12 sozinhas são do editor da Godot
 ## quando o jogo roda integrado (F5/F6 rodar, F7 pausar, F8 parar, F9 pausa forçada, F10–F12 depurador), então as
@@ -61,8 +64,7 @@ const PADROES := {
 	"atalho_1": {"tecla": KEY_1}, "atalho_2": {"tecla": KEY_2}, "atalho_3": {"tecla": KEY_3}, "atalho_4": {"tecla": KEY_4},
 	"atalho_5": {"tecla": KEY_5}, "atalho_6": {"tecla": KEY_6}, "atalho_7": {"tecla": KEY_7}, "atalho_8": {"tecla": KEY_8},
 	"habilidade_1": {"tecla": KEY_F1}, "habilidade_2": {"tecla": KEY_F2}, "habilidade_3": {"tecla": KEY_F3}, "habilidade_4": {"tecla": KEY_F4},
-	"painel_dev": {"tecla": KEY_F5, "ctrl": true}, "graficos": {"tecla": KEY_F6, "ctrl": true},
-	"monitor_desempenho": {"tecla": KEY_F7, "ctrl": true}, "diagnostico": {"tecla": KEY_F8, "ctrl": true}}
+	"painel_dev": {"tecla": KEY_F5, "ctrl": true}, "graficos": {"tecla": KEY_F6, "ctrl": true}}
 
 static var _padroes: Dictionary = {}        ## ação -> Array[InputEvent] padrão
 static var _carregado: bool = false

@@ -94,8 +94,8 @@ func _cena() -> void:
 	var inv: Inventario = d.inventario
 	var bau: Conteiner3D = cena.get_node("Sobrevivencia/BauTeste")
 	checa(tela != null and not cena.has_node("TelaInventarioTeste"), "a tela visual substitui a provisória")
-	checa(not cena.get_node("FerramentasDevInventario").visible and tela.find_children("*", "SpinBox", true, false).is_empty(),
-		"ferramentas artificiais fora do inventário normal (só no DEV, Ctrl+F5)")
+	checa(not cena.get_node("PainelDev").visible and tela.find_children("*", "SpinBox", true, false).is_empty(),
+		"ferramentas artificiais fora do inventário normal (no painel DEV, Ctrl+F5, desde a C4)")
 	for i in inv.tamanho:
 		inv.slots[i] = null
 	inv.equipado = -1

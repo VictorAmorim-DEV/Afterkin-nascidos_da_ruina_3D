@@ -15,15 +15,16 @@ func rodar() -> void:
 	checa(_tecla("crouch") == KEY_CTRL, "agachar = Ctrl (como no 2D)")
 	checa(_tecla("menu") == KEY_ESCAPE, "menu = ESC")
 	checa(_tecla("transform") == KEY_Q and _tecla("prone") == KEY_Z, "teclas do 2D sem uso ainda ficam preservadas")
-	checa(_ctrl("painel_dev") == KEY_F5 and _ctrl("graficos") == KEY_F6 and _ctrl("monitor_desempenho") == KEY_F7 \
-		and _ctrl("diagnostico") == KEY_F8, "DEV com Ctrl (F5–F12 são do editor): Ctrl+F5 painel, Ctrl+F6 gráficos, Ctrl+F7 monitor, Ctrl+F8 diagnóstico")
-	checa(Controles.nome("monitor_desempenho") == "Ctrl+F7" and Controles.nome("crouch") == "Ctrl", "nome com o modificador; o Ctrl do agachar continua sozinho")
-	var f7 := InputEventKey.new()
-	f7.physical_keycode = KEY_F7
-	f7.pressed = true
-	var cf7: InputEventKey = f7.duplicate()
-	cf7.ctrl_pressed = true
-	checa(cf7.is_action_pressed("monitor_desempenho") and not f7.is_action_pressed("monitor_desempenho"), "Ctrl+F7 abre o monitor; F7 sozinho (pausa do editor) não")
+	# C4: monitor (Ctrl+F7) e diagnóstico (Ctrl+F8) saíram dos controles; abrem pelo painel DEV
+	checa(_ctrl("painel_dev") == KEY_F5 and _ctrl("graficos") == KEY_F6 and not InputMap.has_action("monitor_desempenho") \
+		and not InputMap.has_action("diagnostico"), "DEV com Ctrl (F5–F12 são do editor): Ctrl+F5 painel, Ctrl+F6 gráficos; monitor e diagnóstico sem atalho próprio (C4)")
+	checa(Controles.nome("painel_dev") == "Ctrl+F5" and Controles.nome("crouch") == "Ctrl", "nome com o modificador; o Ctrl do agachar continua sozinho")
+	var f5 := InputEventKey.new()
+	f5.physical_keycode = KEY_F5
+	f5.pressed = true
+	var cf5: InputEventKey = f5.duplicate()
+	cf5.ctrl_pressed = true
+	checa(cf5.is_action_pressed("painel_dev") and not f5.is_action_pressed("painel_dev"), "Ctrl+F5 abre o painel; F5 sozinho (rodar do editor) não")
 	checa(_tecla("habilidade_1") == KEY_F1 and _tecla("habilidade_4") == KEY_F4 and _tecla("atalho_1") == KEY_1 \
 		and _tecla("atalho_8") == KEY_8, "F1–F4 = habilidades; 1–8 = atalhos")
 	checa(_ctrl("salvar_rapido") == KEY_F9 and _ctrl("carregar_rapido") == KEY_F10, "salvar Ctrl+F9, carregar Ctrl+F10")

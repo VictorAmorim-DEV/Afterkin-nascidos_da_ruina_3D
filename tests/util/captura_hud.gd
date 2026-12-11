@@ -50,7 +50,7 @@ func _rodar() -> void:
 	d.descanso = 72.0
 	d.inventario.adicionar_parcial("machado", 1)
 	d.inventario.alternar_equipado(d.inventario.slots.find(d.inventario.slots.filter(func(s: Variant) -> bool: return s != null and str(s["id"]) == "machado")[0]))
-	d.doenca = Doencas.nova("Leptospirose")
+	d.condicoes.assign([Doencas.nova("Leptospirose")])
 	d.inventario.adicionar_parcial("pedra", 3)
 	_vincular(d, 0, "machado")                   # atalhos reais da mochila (o machado na mão fica dourado)
 	(cena.get_node("InteracaoTeste") as InteracaoTeste).aviso("Você sente o corpo quente e pesado.")
@@ -113,7 +113,7 @@ func _rodar() -> void:
 		env.ambient_light_energy = amb
 		env.background_energy_multiplier = bg
 	# 3) vampiro à tarde, ao sol, com sangue e pistola
-	d.doenca = {}
+	d.condicoes.clear()
 	d.definir_raca("vampire")
 	d.sol = 40.0
 	d.sangue_t = 3.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://mundo3d/lugares/benchmark/laboratorio.gd" id="1"]
 [ext_resource type="PackedScene" path="res://mundo3d/ambiente/ambiente.tscn" id="2"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://ui/hud/monitor_desempenho.gd" id="5"]
 [ext_resource type="Script" path="res://ui/telas/controles/tela_controles.gd" id="6"]
 [ext_resource type="Script" path="res://ui/telas/graficos/tela_graficos.gd" id="7"]
+[ext_resource type="Script" path="res://ui/telas/dev/painel_dev.gd" id="8"]
 
 [node name="LaboratorioGrafico" type="Node3D"]
 script = ExtResource("1")
@@ -26,3 +27,6 @@ script = ExtResource("6")
 
 [node name="TelaGraficos" type="CanvasLayer" parent="."]
 script = ExtResource("7")
+
+[node name="PainelDev" type="CanvasLayer" parent="."]
+script = ExtResource("8")

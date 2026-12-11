@@ -1,9 +1,11 @@
 class_name DiagnosticoPersonagem
 extends CanvasLayer
-## Painel PROVISÓRIO de diagnóstico do M3D-02.2/02.4 (Ctrl+F8, só DEV): relógio do mundo e estado do personagem local, com botões
+## Painel PROVISÓRIO de diagnóstico do M3D-02.2/02.4 (abre pelo painel DEV desde a C4; só DEV): relógio do mundo e estado do personagem local, com botões
 ## para o playtest (tempo, necessidades, doenças, infecção, sangue, espécie, sol e habilidades).
-## Não é o HUD (M3D-02.5) nem o modo dev.
-## Só lê o core pela ponte (Relogio.do_mundo, Jogadores.dados_de) e chama funções do core.
+## Não é o HUD (M3D-02.5) nem o modo dev. Desde a C4 os botões chamam AcoesDev (a mesma fonte do painel DEV,
+## Ctrl+F5) e o texto vem das funções estáticas abaixo, que o painel também usa. Fora da build de depuração o nó
+## se remove ao entrar na árvore. Só lê e escreve no estado enquanto está visível. A escala da interface saiu
+## daqui: desde a C2 ela fica nas Configurações (JOGO).
 
 const INTERVALO: float = 0.2
 
@@ -17,6 +19,10 @@ var _relogio_ligado: Relogio = null
 
 func _ready() -> void:
 	layer = 95
+	add_to_group("diagnostico_dev")                 # o painel DEV liga e desliga por aqui
+	if not Dev.ativo():
+		queue_free()
+		return
 	Controles.iniciar()
 	var fundo := PanelContainer.new()
 	fundo.anchor_left = 1.0
@@ -34,16 +40,27 @@ func _ready() -> void:
 	_rotulo = Label.new()
 	_rotulo.add_theme_font_size_override("font_size", 14)
 	caixa.add_child(_rotulo)
-	_linha(caixa, [["Pausar", _pausar], ["×1", _escala.bind(1.0)], ["×10", _escala.bind(10.0)], ["×60", _escala.bind(60.0)]])
-	_linha(caixa, [["+1 h", _avancar.bind(1.0)], ["+6 h", _avancar.bind(6.0)], ["+24 h", _avancar.bind(24.0)]])
-	_linha(caixa, [["Fome −25", _mexer.bind("fome")], ["Sede −25", _mexer.bind("sede")], ["Descanso −25", _mexer.bind("descanso")]])
-	_linha(caixa, [["Dano 20", _dano], ["Renascer", _renascer], ["Meio-dia", _hora.bind(12.0)], ["Noite", _hora.bind(22.0)]])
-	_linha(caixa, [["Lepto", _doenca.bind("Leptospirose")], ["Febre", _doenca.bind("Febre da carniça")], ["Disent.", _doenca.bind("Disenteria")], ["Incubar", _incubar]])
-	_linha(caixa, [["Mordida vamp.", _mordida], ["+12 h infecção", _avancar_infeccao], ["Curar", _curar]])
-	_linha(caixa, [["Sangue bicho", _sangue.bind("bicho")], ["Sangue corpo", _sangue.bind("corpo")], ["Espécie ⟳", _especie]])
-	_linha(caixa, [["Diagnóstico", _hab.bind("diagnostico")], ["Ferimentos", _hab.bind("tratar_ferimentos")], ["Cirurgia", _hab.bind("cirurgia")]])
-	_linha(caixa, EscalaInterface.OPCOES.map(func(e: float) -> Array: return ["UI %d%%" % roundi(e * 100.0), EscalaInterface.definir.bind(e)]))
+	var dl: Callable = AcoesDev.dados_local
+	_linha(caixa, [["Pausar", AcoesDev.pausar_relogio], ["×1", AcoesDev.escala_relogio.bind(1.0)], ["×10", AcoesDev.escala_relogio.bind(10.0)], ["×60", AcoesDev.escala_relogio.bind(60.0)]])
+	_linha(caixa, [["+1 h", AcoesDev.avancar_horas.bind(1.0)], ["+6 h", AcoesDev.avancar_horas.bind(6.0)], ["+24 h", AcoesDev.avancar_horas.bind(24.0)]])
+	_linha(caixa, [["Fome −25", func() -> void: AcoesDev.reduzir(dl.call(), "fome")], ["Sede −25", func() -> void: AcoesDev.reduzir(dl.call(), "sede")],
+		["Descanso −25", func() -> void: AcoesDev.reduzir(dl.call(), "descanso")]])
+	_linha(caixa, [["Dano 20", func() -> void: AcoesDev.dano(dl.call())], ["Renascer", func() -> void: AcoesDev.renascer(dl.call())],
+		["Meio-dia", AcoesDev.definir_hora.bind(12.0)], ["Noite", AcoesDev.definir_hora.bind(22.0)]])
+	var doencas: Array = []
+	for dz in AcoesDev.DOENCAS_TESTE:
+		doencas.append([str(dz[1]), func() -> void: AcoesDev.doenca(dl.call(), str(dz[0]))])
+	doencas.append(["Incubar", func() -> void: AcoesDev.incubar(dl.call())])
+	_linha(caixa, doencas)
+	_linha(caixa, [["Mordida vamp.", func() -> void: AcoesDev.mordida(dl.call())], ["+12 h corpo", func() -> void: AcoesDev.avancar_corpo(dl.call())],
+		["Limpar (DEV)", func() -> void: AcoesDev.remover_todas(dl.call())]])
+	_linha(caixa, [["Sangue bicho", func() -> void: AcoesDev.sangue(dl.call(), "bicho")], ["Sangue corpo", func() -> void: AcoesDev.sangue(dl.call(), "corpo")],
+		["Espécie ⟳", func() -> void: AcoesDev.proxima_especie(dl.call())]])
+	_linha(caixa, [["Diagnóstico", func() -> void: AcoesDev.alternar_habilidade(dl.call(), "diagnostico")],
+		["Ferimentos", func() -> void: AcoesDev.alternar_habilidade(dl.call(), "tratar_ferimentos")],
+		["Cirurgia", func() -> void: AcoesDev.alternar_habilidade(dl.call(), "cirurgia")]])
 	visible = visivel_ao_iniciar
+	set_process(visible)
 
 
 func _linha(pai: Node, botoes: Array) -> void:
@@ -57,10 +74,10 @@ func _linha(pai: Node, botoes: Array) -> void:
 		h.add_child(bt)
 
 
-func _unhandled_input(evento: InputEvent) -> void:
-	if evento.is_action_pressed("diagnostico") and Dev.ativo():
-		visible = not visible
-		get_viewport().set_input_as_handled()
+func alternar() -> void:
+	visible = not visible and Dev.ativo()
+	set_process(visible)                         # fechado: nada roda por frame
+	_acumulado = INTERVALO
 
 
 func _process(delta: float) -> void:
@@ -91,18 +108,26 @@ func _dados() -> PersonagemDados:
 
 
 func texto() -> String:
+	return "DIAGNÓSTICO (DEV) — pelo painel DEV\n" + texto_relogio(_eventos) + "\n" + texto_personagem(_dados())
+
+
+## Relógio do mundo (o painel DEV também usa).
+static func texto_relogio(eventos: Array[String] = []) -> String:
 	var r: Relogio = Relogio.do_mundo
-	var s: String = "DIAGNÓSTICO (DEV) — F8\n"
-	if r != null:
-		s += "%s%s\nvelocidade ×%s · calor %.2f · %s\n" % [r.texto_relogio(), "  [PAUSADO]" if r.pausado else "",
-			str(r.escala), r.calor(), "noite" if r.eh_noite() else "dia"]
-		s += "eventos: %s\n" % (", ".join(_eventos) if not _eventos.is_empty() else "—")
-	else:
-		s += "sem relógio do mundo nesta cena\n"
-	var d: PersonagemDados = _dados()
+	if r == null:
+		return "sem relógio do mundo nesta cena\n"
+	var s: String = "%s%s\nvelocidade ×%s · calor %.2f · %s\n" % [r.texto_relogio(), "  [PAUSADO]" if r.pausado else "",
+		str(r.escala), r.calor(), "noite" if r.eh_noite() else "dia"]
+	if not eventos.is_empty():
+		s += "eventos: %s\n" % ", ".join(eventos)
+	return s
+
+
+## Estado do personagem (o painel DEV também usa). Só leitura.
+static func texto_personagem(d: PersonagemDados) -> String:
 	if d == null:
-		return s + "sem personagem"
-	s += "\n%s · %s · %s\n" % [d.nome_raca(), Origens.nome(d.origem), "masculino" if d.genero == "m" else "feminino"]
+		return "sem personagem"
+	var s: String = "%s · %s · %s\n" % [d.nome_raca(), Origens.nome(d.origem), "masculino" if d.genero == "m" else "feminino"]
 	s += "Vida %.1f / %.0f%s\n" % [d.vida, d.vida_max, "  MORTO (%s)" % d.causa_morte() if d.morto else ""]
 	s += "Fôlego %.1f (%+.2f/s, teto %d%%)%s\n" % [d.stamina, d.variacao_folego_s, roundi(d.teto_folego() * 100.0),
 		"  EXAUSTO (volta a correr com %d)" % roundi(d.limite_exaustao) if d.exausto else ""]
@@ -112,10 +137,10 @@ func texto() -> String:
 		s += "Movimento: %s · %.2f m/s (máx. %.2f)%s\n" % [Jogador.NOMES_ESTADO[j.estado_movimento], j.vel_plano.length(), j.velocidade_atual(), extra]
 	s += "Fome %.1f · Sede %.1f\n" % [d.fome, d.sede]
 	s += "Descanso %.1f (%s)\n" % [d.descanso, d.nome_cansaco()]
-	s += "Saúde: %s\n" % Doencas.texto(d)
-	if not d.doenca.is_empty():
-		s += "  [teste] %s · estágio %d · %.1f h restantes%s\n" % [str(d.doenca["tipo"]), int(d.doenca.get("estagio", 0.0)),
-			float(d.doenca["horas"]), " · soro segura %.1f h" % float(d.doenca["pausa_h"]) if d.doenca.has("pausa_h") else ""]
+	s += "Saúde: %s\n" % Condicoes.texto(d)
+	for c in Condicoes.ativas(d):                       # DEV: estágio e horas de cada uma, sem depender do Diagnóstico
+		s += "  [teste] %s · estágio %d · %.1f h restantes%s%s\n" % [str(c["tipo"]), Condicoes.estagio(c), float(c["horas"]),
+			" · soro segura %.1f h" % float(c["pausa_h"]) if c.has("pausa_h") else "", " · FIM (transformação pendente)" if bool(c.get("completa", false)) else ""]
 	if d.incubacao_h >= 0.0:
 		s += "  [teste] disenteria incubando: %.1f h\n" % d.incubacao_h
 	s += "Sintomas ×: fôlego %.2f · veloc. %.2f · fome %.2f · sede %.2f · vida −%.2f/s\n" % [d.sintoma(0), d.sintoma(1), d.sintoma(2), d.sintoma(4), d.sintoma(3)]
@@ -128,102 +153,3 @@ func texto() -> String:
 	s += "Cama: %s · habilidades: %s\n" % ["descansando" if d.descansando else "—", ", ".join(d.habilidades) if not d.habilidades.is_empty() else "nenhuma"]
 	s += "Velocidade ×%.2f" % d.fator_velocidade()
 	return s
-
-
-func _pausar() -> void:
-	if Relogio.do_mundo != null:
-		Relogio.do_mundo.pausado = not Relogio.do_mundo.pausado
-
-
-func _escala(e: float) -> void:
-	if Relogio.do_mundo != null:
-		Relogio.do_mundo.escala = e
-
-
-func _avancar(h: float) -> void:
-	if Relogio.do_mundo != null:
-		Relogio.do_mundo.avancar_horas(h)
-
-
-func _mexer(campo: String) -> void:
-	var d: PersonagemDados = _dados()
-	if d != null:
-		d.set(campo, maxf(0.0, float(d.get(campo)) - 25.0))
-
-
-func _dano() -> void:
-	var d: PersonagemDados = _dados()
-	if d != null:
-		d.receber_dano(20.0)
-
-
-## Hora certa sem fazer o tempo passar (para testar o sol).
-func _hora(h: float) -> void:
-	if Relogio.do_mundo != null:
-		Relogio.do_mundo.definir(Relogio.do_mundo.dia, h * 60.0)
-
-
-func _doenca(tipo: String) -> void:
-	var d: PersonagemDados = _dados()
-	if d != null:
-		d.doenca = Doencas.nova(tipo)
-		d.avisar("[teste] %s." % tipo)
-
-
-func _incubar() -> void:
-	var d: PersonagemDados = _dados()
-	if d != null and d.doenca.is_empty():
-		d.incubacao_h = RegrasSobrevivencia.num("bebida", "incubacao_min_h")
-		d.avisar("[teste] disenteria incubando (2 h).")
-
-
-func _mordida() -> void:
-	var d: PersonagemDados = _dados()
-	if d != null:
-		d.avisar(Infeccao.morder(d))
-
-
-func _avancar_infeccao() -> void:
-	var d: PersonagemDados = _dados()
-	if d != null and Infeccao.ativa(d):
-		d.passar_horas(12.0, false)              # só o personagem, sem mexer no relógio do mundo
-
-
-func _curar() -> void:
-	var d: PersonagemDados = _dados()
-	if d != null:
-		d.doenca = {}
-		d.incubacao_h = -1.0
-		d.sol = 0.0
-
-
-func _sangue(fonte: String) -> void:
-	var d: PersonagemDados = _dados()
-	if d != null:
-		var msg: String = Sangue.beber(d, fonte)
-		d.avisar(msg if msg != "" else "Você não tem por que beber sangue.")
-
-
-func _especie() -> void:
-	var d: PersonagemDados = _dados()
-	if d == null:
-		return
-	var ordem: Array = PersonagemDados.NOMES_RACA.keys()
-	d.definir_raca(str(ordem[(ordem.find(d.raca) + 1) % ordem.size()]), false)
-	d.avisar("[teste] espécie: %s." % d.nome_raca())
-
-
-func _hab(h: String) -> void:
-	var d: PersonagemDados = _dados()
-	if d == null:
-		return
-	if d.habilidades.has(h):
-		d.habilidades.erase(h)
-	else:
-		d.habilidades.append(h)
-
-
-func _renascer() -> void:
-	var d: PersonagemDados = _dados()
-	if d != null and d.morto:
-		d.renascer()

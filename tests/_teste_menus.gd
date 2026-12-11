@@ -293,7 +293,7 @@ func _foto(cena: Node) -> Dictionary:
 	var d: PersonagemDados = Jogadores.dados_de(j)
 	var f: FogueiraDados = (cena.get_node("Sobrevivencia/FogueiraComunidade") as Node).get("dados")
 	return {"min": Relogio.do_mundo.total_minutos(), "pos": j.global_position, "vel": j.velocity, "fome": d.fome, "sede": d.sede,
-		"folego": d.stamina, "descanso": d.descanso, "incub": d.incubacao_h, "doenca": float(d.doenca.get("horas", -1.0)),
+		"folego": d.stamina, "descanso": d.descanso, "incub": d.incubacao_h, "doenca": float(Condicoes.primeira(d).get("horas", -1.0)),
 		"sangue": d.sangue_t, "sequela": d.sequela_h, "comb": f.combustivel_h, "calor": d.calor_atual, "temp": d.temperatura_ambiente}
 
 
@@ -312,7 +312,7 @@ func _pausa(cena: Node) -> void:
 	d.stamina = 40.0
 	d.descanso = 60.0
 	d.incubacao_h = 5.0
-	d.doenca = {"tipo": "Disenteria", "horas": 10.0, "total": 10.0, "estagio": 1, "origem": "teste"}
+	d.condicoes.assign([{"tipo": "Disenteria", "horas": 10.0, "total": 10.0, "estagio": 1, "origem": "teste"}])
 	d.sangue_t = 3.0
 	d.sequela_h = 2.0
 	var f: FogueiraDados = (cena.get_node("Sobrevivencia/FogueiraComunidade") as Node).get("dados")
@@ -355,7 +355,7 @@ func _pausa(cena: Node) -> void:
 	checa(Relogio.do_mundo.total_minutos() > float(ret["min"]) and j.global_position.y < float(antes["pos"].y),
 		"depois da pausa o mundo anda de novo (relógio e gravidade)")
 	Relogio.do_mundo.escala = 1.0
-	d.doenca = {}
+	d.condicoes.clear()
 	d.incubacao_h = -1.0
 	await fisica(40)
 

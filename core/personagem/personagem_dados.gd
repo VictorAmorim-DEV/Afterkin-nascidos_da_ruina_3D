@@ -70,13 +70,19 @@ var inventario: Inventario = Inventario.new()
 var atalhos: Atalhos = Atalhos.new()          ## teclas 1–8 (02.5B): vínculos com itens reais da mochila
 
 # --- saúde, infecção e sangue (regras em Doencas, Infeccao e Sangue; números em data/sobrevivencia/regras.json) ---
-var doenca: Dictionary = {}                  ## vazio = saudável; {tipo, horas, total, estagio, origem}
+var condicoes: Array[Dictionary] = []        ## condições ativas (vazia = saudável), uma por tipo; regras em Condicoes
+var causa_condicao: String = ""              ## a condição cujo fim matou (para a causa da morte); limpa ao renascer
 var incubacao_h: float = -1.0                ## horas até a disenteria aparecer (< 0 = nada incubando)
 var sol: float = 0.0                         ## exposição solar do vampiro, em segundos ao sol direto
 var sangue_t: float = 0.0                    ## horas que ainda restam do efeito do sangue
 var sangue_forca: float = 0.0
 var sangue_vel: float = 0.0
 var sequela_h: float = 0.0                   ## horas de sequela do tratamento da Sede (vida máxima menor)
+# --- travas de teste (C4): só o painel DEV liga, por AcoesDev, que confere Dev.ativo(). Começam desligadas, ficam
+# só na memória (para_dict não as grava) e valem só para este personagem. Sem elas ligadas, nada muda nas regras.
+var dev_invencivel: bool = false             ## não perde vida nem morre (dano, fome, sede, sol, doença)
+var dev_necessidades_congeladas: bool = false  ## fome, sede e descanso não baixam (comer, beber e dormir ainda sobem)
+var dev_folego_infinito: bool = false        ## o fôlego não gasta (correr, pular) e a exaustão não acontece
 var habilidades: Array[String] = []          ## habilidades aprendidas (Medicina...), por personagem (regra do co-op)
 
 # --- o que o corpo informa a cada quadro (não vai para o save) ---
@@ -156,7 +162,7 @@ func definir_raca(r: String, reiniciar: bool = true) -> void:
 		sede = 100.0
 		incubacao_h = -1.0
 		sol = 0.0
-		doenca = {}
+		Condicoes.limpar(self)
 		sangue_t = 0.0
 		sangue_forca = 0.0
 		sangue_vel = 0.0
@@ -201,6 +207,8 @@ func pode_pular() -> bool:
 
 
 func gastar_pulo() -> void:
+	if dev_folego_infinito:
+		return
 	stamina = maxf(0.0, stamina - gasto_pulo * (1.0 + carga))
 
 
@@ -227,9 +235,10 @@ func fator_esforco(agachado: bool, deitado: bool) -> float:
 	return consumo_em_pe
 
 
-## Efeito de doença no índice i: 0 fôlego, 1 velocidade, 2 fome, 3 vida perdida por segundo, 4 sede (Doencas).
+## Efeito das condições no índice i: 0 fôlego, 1 velocidade, 2 fome, 3 vida perdida por segundo, 4 sede.
+## Com várias, vale o pior de cada tipo (Condicoes.COMBINACAO).
 func sintoma(i: int) -> float:
-	return Doencas.sintoma(self, i)
+	return Condicoes.sintoma(self, i)
 
 
 # =====================================================================
@@ -243,7 +252,11 @@ func atualizar(delta: float, rapido: bool, rapidez_m_s: float, agachado: bool, d
 		variacao_folego_s = 0.0
 		return
 	var antes: float = stamina
+	var vida_antes: float = vida
 	_atualizar_folego(delta, rapido, rapidez_m_s, agachado, deitado, calor)
+	if dev_folego_infinito:
+		stamina = maxf(stamina, antes)
+		exausto = false
 	variacao_folego_s = (stamina - antes) / delta if delta > 0.0 else 0.0
 	if fome <= 0.0:
 		vida = maxf(0.0, vida - delta * dano_fome_s)
@@ -252,6 +265,8 @@ func atualizar(delta: float, rapido: bool, rapidez_m_s: float, agachado: bool, d
 	_atualizar_sol(delta)
 	atualizar_calor(delta)
 	vida = maxf(0.0, vida - sintoma(3) * delta)   # doença grave: vida por segundo real (2D)
+	if dev_invencivel:
+		vida = maxf(vida, vida_antes)
 	_checar_morte()
 
 
@@ -317,6 +332,17 @@ func _atualizar_folego(delta: float, rapido: bool, rapidez_m_s: float, agachado:
 func passar_horas(horas: float, pulado: bool, esforco: float = 0.0, calor: float = 0.0, na_cama: bool = false) -> void:
 	if morto or horas <= 0.0:
 		return
+	var antes: Array[float] = [fome, sede, descanso, vida]
+	_passar_horas(horas, pulado, esforco, calor, na_cama)
+	if dev_necessidades_congeladas:
+		fome = maxf(fome, antes[0])
+		sede = maxf(sede, antes[1])
+		descanso = maxf(descanso, antes[2])
+	if dev_invencivel:
+		vida = maxf(vida, antes[3])
+
+
+func _passar_horas(horas: float, pulado: bool, esforco: float, calor: float, na_cama: bool) -> void:
 	var piso: float = RegrasSobrevivencia.num("sono", "piso_doenca_h")
 	if dormindo:                               # 2D: _passar_horas_dormindo (fome e sede a 60%, sem sintomas)
 		var k_sono: float = RegrasSobrevivencia.num("sono", "fator_fome_sede")
@@ -345,7 +371,7 @@ func passar_horas(horas: float, pulado: bool, esforco: float = 0.0, calor: float
 
 ## Doença, incubação, sequela e efeito do sangue andam com o relógio. 'piso' > 0: nada se resolve (sono, pulo).
 func _passar_saude(horas: float, piso: float) -> void:
-	Doencas.passar(self, horas, piso)
+	Condicoes.passar(self, horas, piso)
 	if sequela_h > 0.0:
 		sequela_h -= horas
 		if sequela_h <= 0.0:
@@ -383,7 +409,7 @@ func beber(qtd: float, chance_doenca: float, de_onde: String, extra: String = ""
 		avisar(motivo + extra)
 		return false
 	sede = minf(100.0, sede + qtd)
-	if chance_doenca > 0.0 and doenca.is_empty() and incubacao_h < 0.0 and sortear() < chance_doenca:
+	if chance_doenca > 0.0 and not Condicoes.tem(self, "Disenteria") and incubacao_h < 0.0 and sortear() < chance_doenca:
 		var b: Dictionary = RegrasSobrevivencia.secao("bebida")
 		incubacao_h = lerpf(float(b["incubacao_min_h"]), float(b["incubacao_max_h"]), sortear())
 	avisar("Você bebeu %s.%s" % [de_onde, extra])
@@ -437,7 +463,7 @@ func acordar() -> void:
 # =====================================================================
 
 func receber_dano(n: float, quem: String = "") -> void:
-	if morto:
+	if morto or dev_invencivel:
 		return
 	_ultimo_dano = quem
 	if raca == "zombie" and quem == "rat":
@@ -454,16 +480,35 @@ func causa_morte() -> String:
 		return "de sede"
 	var por: Dictionary = {"zombie": "atacado por um zumbi", "rat": "atacado por um rato gigante",
 		"vampire": "atacado por um vampiro", "humano": "atacado por uma pessoa"}
-	return str(por.get(_ultimo_dano, "de %s" % str(doenca.get("tipo", "ferimentos")).to_lower()))
+	return str(por.get(_ultimo_dano, "de %s" % _condicao_fatal().to_lower()))
+
+
+## Que condição matou: a que chegou ao fim; senão a que mais tira vida agora; senão "ferimentos".
+func _condicao_fatal() -> String:
+	if causa_condicao != "":
+		return causa_condicao
+	var pior: String = "ferimentos"
+	var maior: float = 0.0
+	for c in condicoes:
+		var v: float = Condicoes._sintoma_de(self, c, 3)
+		if v > maior:
+			maior = v
+			pior = str(c["tipo"])
+	return pior
 
 
 ## Morte por regra (doença terminal): zera a vida e avisa.
 func matar() -> void:
+	if dev_invencivel:
+		return
 	vida = 0.0
 	_checar_morte()
 
 
 func _checar_morte() -> void:
+	if dev_invencivel and vida <= 0.0:
+		vida = minf(1.0, vida_max)              # trava de teste: nenhum caminho de regra mata
+		return
 	if vida <= 0.0 and not morto:
 		morto = true
 		morreu.emit(causa_morte())
@@ -481,7 +526,8 @@ func renascer() -> void:
 	exausto = false
 	incubacao_h = -1.0
 	sol = 0.0
-	doenca = {}
+	Condicoes.limpar(self)
+	causa_condicao = ""
 	sangue_t = 0.0
 	sangue_forca = 0.0
 	sangue_vel = 0.0
@@ -497,7 +543,7 @@ func renascer() -> void:
 func para_dict() -> Dictionary:
 	return {"raca": raca, "forma": forma, "vida": vida, "fome": fome, "sede": sede, "origem": origem,
 		"genero": genero, "local_inicio": local_inicio, "incubacao": incubacao_h, "stamina": stamina,
-		"descanso": descanso, "sol": sol, "doenca": doenca.duplicate(true),
+		"descanso": descanso, "sol": sol, "condicoes": Condicoes.para_lista(self),
 		"sangue": [sangue_t, sangue_forca, sangue_vel], "sequela": sequela_h,
 		"habilidades": habilidades.duplicate(), "atalhos": atalhos.para_dict()}.merged(inventario.para_dict())
 
@@ -519,7 +565,7 @@ func de_dict(d: Dictionary) -> void:
 	stamina = clampf(float(d.get("stamina", stamina_max)), 0.0, stamina_max)
 	descanso = clampf(float(d.get("descanso", 100.0)), 0.0, 100.0)
 	sol = maxf(0.0, float(d.get("sol", 0.0)))
-	doenca = (d.get("doenca", {}) as Dictionary).duplicate(true)
+	Condicoes.de_salvo(self, d)                # lê "condicoes"; o "doenca" antigo (uma só) vira lista
 	var sg: Array = d.get("sangue", [0.0, 0.0, 0.0])
 	sangue_t = float(sg[0])
 	sangue_forca = float(sg[1])

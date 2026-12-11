@@ -35,15 +35,15 @@ static func barras(d: PersonagemDados) -> Array[Dictionary]:
 static func condicoes(d: PersonagemDados) -> Array[Dictionary]:
 	var c: Array[Dictionary] = []
 	var diag: bool = d.tem_habilidade("diagnostico")
-	if not d.doenca.is_empty():
-		var horas: String = " · %dh" % maxi(0, ceili(float(d.doenca["horas"]))) if diag else ""
-		if Infeccao.ativa(d):
-			var e: int = int(d.doenca.get("estagio", 0))
+	for x in Condicoes.ativas(d):              # uma linha por condição ativa (C4: várias coexistem)
+		var horas: String = " · %dh" % maxi(0, ceili(float(x["horas"]))) if diag else ""
+		var e: int = Condicoes.estagio(x)
+		if Condicoes.categoria(x) == Condicoes.INFECCAO:
 			c.append({"id": "infeccao", "icone": "infeccao", "cor": TemaAfterkin.ALERTA,
 				"texto": "Infecção — %s%s" % [Infeccao.nome_estagio(e).capitalize(), (" · estágio %d" % e + horas) if diag else ""]})
 		else:
-			c.append({"id": "doenca", "icone": "doenca", "cor": TemaAfterkin.DOENCA,
-				"texto": str(d.doenca["tipo"]) + ((" · estágio %d" % int(d.doenca.get("estagio", 0)) + horas) if diag else "")})
+			c.append({"id": "doenca:" + str(x["tipo"]), "icone": "doenca", "cor": TemaAfterkin.DOENCA,
+				"texto": str(x["tipo"]) + ((" · estágio %d" % e + horas) if diag else "")})
 	if d.sequela_h > 0.0:
 		c.append({"id": "sequela", "icone": "sequela", "cor": TemaAfterkin.VIDA, "texto": "Sequela do tratamento"})
 	if d.sangue_t > 0.0:

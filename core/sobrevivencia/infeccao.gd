@@ -1,5 +1,6 @@
 # Portado de: scripts/systems/infeccao.gd (2D v2d-final). Mesmas regras e números (agora em
-# data/sobrevivencia/regras.json, seção "infeccao"); o estado continua no personagem (doenca), por jogador.
+# data/sobrevivencia/regras.json, seção "infeccao"). O estado é uma entrada da lista de condições do personagem
+# (Condicoes, categoria "infeccao"), por jogador; coexiste com as doenças comuns desde a C4.
 # Fica de fora: o diário, o diário da partida e o fim da infecção (virar vampiro), que é transformação (pendência).
 class_name Infeccao
 extends RefCounted
@@ -20,18 +21,24 @@ static func total_h() -> float:
 
 
 static func nova() -> Dictionary:
-	return {"tipo": tipo(), "horas": total_h(), "total": total_h(), "estagio": 0.0, "origem": "vampire"}
+	return {"tipo": tipo(), "categoria": Condicoes.INFECCAO, "horas": total_h(), "total": total_h(), "estagio": 0.0, "origem": "vampire"}
+
+
+## A entrada da infecção no personagem (a mesma referência) ou {}.
+static func entrada(d: PersonagemDados) -> Dictionary:
+	return Condicoes.de(d, tipo())
 
 
 static func ativa(d: PersonagemDados) -> bool:
-	return str(d.doenca.get("tipo", "")) == tipo()
+	return Condicoes.tem(d, tipo())
 
 
 ## Estágio (0 Marca … 3 Limiar) pelas horas que restam; -1 sem a infecção.
 static func estagio(d: PersonagemDados) -> int:
-	if not ativa(d):
+	var c: Dictionary = entrada(d)
+	if c.is_empty():
 		return -1
-	return estagio_por_horas(float(d.doenca["horas"]))
+	return estagio_por_horas(float(c["horas"]))
 
 
 static func estagio_por_horas(restam: float) -> int:
@@ -51,29 +58,29 @@ static func horas_ate_proximo(d: PersonagemDados) -> float:
 	var e: int = estagio(d)
 	if e < 0:
 		return 0.0
-	return float((r()["fim_estagio_h"] as Array)[e]) - (total_h() - float(d.doenca["horas"]))
+	return float((r()["fim_estagio_h"] as Array)[e]) - (total_h() - float(entrada(d)["horas"]))
 
 
 static func no_limiar(d: PersonagemDados) -> bool:
 	return estagio(d) >= 3
 
 
-## Passa 'h' horas de jogo na infecção: o soro de contenção (pausa_h) segura primeiro.
-static func passar(d: PersonagemDados, h: float) -> void:
-	var pausa: float = float(d.doenca.get("pausa_h", 0.0))
+## Passa 'h' horas de jogo na entrada da infecção: o soro de contenção (pausa_h) segura primeiro.
+static func passar_entrada(d: PersonagemDados, c: Dictionary, h: float) -> void:
+	var pausa: float = float(c.get("pausa_h", 0.0))
 	if pausa > 0.0:
 		var usa: float = minf(pausa, h)
-		d.doenca["pausa_h"] = pausa - usa
+		c["pausa_h"] = pausa - usa
 		h -= usa
-		if float(d.doenca["pausa_h"]) <= 0.0:
-			d.doenca.erase("pausa_h")
+		if float(c["pausa_h"]) <= 0.0:
+			c.erase("pausa_h")
 			d.avisar("O efeito do soro de contenção passou. A infecção volta a andar.")
-	d.doenca["horas"] = maxf(0.0, float(d.doenca["horas"]) - h)
+	c["horas"] = maxf(0.0, float(c["horas"]) - h)
 
 
-## Fator do sintoma 'i' (0 fôlego, 1 velocidade, 2 fome, 3 vida/s, 4 sede) no estágio atual.
-static func sintoma(d: PersonagemDados, i: int) -> float:
-	var e: int = estagio(d)
+## Fator do sintoma 'i' (0 fôlego, 1 velocidade, 2 fome, 3 vida/s, 4 sede) da infecção 'c', no estágio dela.
+static func sintoma_de(d: PersonagemDados, c: Dictionary, i: int) -> float:
+	var e: int = estagio_por_horas(float(c.get("horas", total_h())))
 	var v: float = float(((r()["sintomas"] as Array)[e] as Array)[i])
 	if i == 3 and d.sangue_t > 0.0:
 		v = 0.0                                  # Limiar: com sangue no corpo, a vida não cai
@@ -108,9 +115,11 @@ static func olhos_mudados(d: PersonagemDados) -> bool:
 	return estagio(d) >= 2
 
 
+## Tira só a infecção (as doenças comuns ficam). A exposição ao sol só existia por causa dela.
 static func curar(d: PersonagemDados) -> void:
-	d.doenca = {}
-	d.sol = 0.0
+	Condicoes.remover(d, tipo())
+	if d.raca != "vampire":
+		d.sol = 0.0
 
 
 ## Tratamento da Sede (o antídoto já foi gasto): com 'chance', cura; falhando, a infecção segue e fica a sequela.
@@ -124,17 +133,21 @@ static func tratar_sede(d: PersonagemDados, chance: float) -> String:
 	return "O tratamento não pegou. O antídoto se perdeu, a infecção continua, e o corpo ficou fraco (vida máxima −%d por 3 dias)." % int(PersonagemDados.SEQUELA_VIDA)
 
 
-## Começa a infecção, ou adianta +6 h se já estiver infectado. Devolve o aviso.
+## Começa a infecção, ou adianta +6 h se já estiver infectado. Devolve o aviso. As doenças comuns ficam.
 static func morder(d: PersonagemDados) -> String:
-	if ativa(d):
+	var c: Dictionary = entrada(d)
+	if not c.is_empty():
 		var antes: int = estagio(d)
-		d.doenca["horas"] = maxf(0.01, float(d.doenca["horas"]) - float(r()["avanco_mordida_h"]))
-		d.doenca["estagio"] = float(estagio(d))
+		c["horas"] = maxf(0.01, float(c["horas"]) - float(r()["avanco_mordida_h"]))
+		c["estagio"] = float(estagio(d))
 		var txt: String = "A mordida rompeu fundo de novo: a infecção avançou."
 		if estagio(d) > antes:
 			txt += " " + str((r()["avisos"] as Array)[estagio(d)])
 		return txt
-	d.doenca = nova()
+	var motivo: String = Condicoes.motivo_incompativel(d, tipo())
+	if motivo != "":
+		return motivo
+	Condicoes.aplicar(d, tipo())
 	return "Ele cravou os dentes fundo. Você sente o veneno entrando: você foi infectado."
 
 
@@ -168,7 +181,7 @@ static func diagnostico(d: PersonagemDados) -> String:
 	var e: int = estagio(d)
 	if e < 0:
 		return "Não vejo mordida nenhuma. Você está limpo."
-	var pausa: String = " O soro está segurando, por enquanto." if float(d.doenca.get("pausa_h", 0.0)) > 0.0 else ""
+	var pausa: String = " O soro está segurando, por enquanto." if float(entrada(d).get("pausa_h", 0.0)) > 0.0 else ""
 	var falta: int = ceili(horas_ate_proximo(d))
 	match e:
 		0:
@@ -177,4 +190,4 @@ static func diagnostico(d: PersonagemDados) -> String:
 			return "Já é a fome. Faltam umas %d horas para a sede. Até lá, o antídoto sozinho ainda cura.%s" % [falta, pausa]
 		2:
 			return "É a sede: os olhos já mudaram. Faltam umas %d horas para não ter mais volta. Agora só o antídoto com tratamento, e pode dar errado.%s" % [falta, pausa]
-	return "Passou do ponto. Eu sinto muito. Faltam umas %d horas, e não há nada que eu possa fazer." % ceili(float(d.doenca["horas"]))
+	return "Passou do ponto. Eu sinto muito. Faltam umas %d horas, e não há nada que eu possa fazer." % ceili(float(entrada(d)["horas"]))

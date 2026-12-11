@@ -242,17 +242,7 @@ func _montar() -> void:
 	subtitulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	subtitulo.size_flags_vertical = Control.SIZE_SHRINK_END
 	cab.add_child(subtitulo)
-	var fechar := Button.new()
-	fechar.name = "Fechar"
-	fechar.tooltip_text = "Voltar (ESC)"
-	fechar.custom_minimum_size = Vector2(36, 36)
-	fechar.focus_mode = Control.FOCUS_NONE
-	fechar.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	fechar.pressed.connect(pedir_voltar)
-	var xi: IconeInterface = IconeInterface.novo("fechar", TemaAfterkin.TEXTO_FRACO, 16.0)
-	xi.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_KEEP_SIZE)
-	fechar.add_child(xi)
-	cab.add_child(fechar)
+	cab.add_child(_botao_fechar())
 	v.add_child(_traco(Color(TemaAfterkin.OURO, 0.35)))
 	# corpo: categorias | conteúdo
 	var corpo := HBoxContainer.new()
@@ -808,3 +798,40 @@ static func _caixa(fundo: Color, traco: Color) -> StyleBoxFlat:
 	s.content_margin_top = 5
 	s.content_margin_bottom = 5
 	return s
+
+
+## X de fechar (como o do Diário): área clicável de 40x40, quadrado visível de 30x30 no meio dela e o X centrado
+## exatamente no quadrado. Estilo do tema; clareia ao passar o mouse e escurece ao apertar.
+func _botao_fechar() -> Button:
+	const LADO: float = 40.0
+	const PLACA: float = 30.0
+	const LADO_X: float = 14.0
+	var b := Button.new()
+	b.name = "Fechar"
+	b.tooltip_text = "Voltar (ESC)"
+	b.custom_minimum_size = Vector2(LADO, LADO)
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for estado in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(estado, StyleBoxEmpty.new())
+	b.pressed.connect(pedir_voltar)
+	var placa := Control.new()
+	placa.name = "Placa"
+	placa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	placa.size = Vector2(PLACA, PLACA)
+	placa.position = Vector2.ONE * (LADO - PLACA) * 0.5
+	var estilos: Dictionary = {"normal": TemaAfterkin.painel(TemaAfterkin.FUNDO_SECAO, TemaAfterkin.TRACO_FRACO, 0.0),
+		"hover": TemaAfterkin.painel(TemaAfterkin.FUNDO_CABECALHO, TemaAfterkin.TRACO, 0.0),
+		"pressed": TemaAfterkin.painel(TemaAfterkin.FUNDO_JANELA, TemaAfterkin.OURO, 0.0)}
+	placa.draw.connect(func() -> void:
+		var e: String = "pressed" if b.is_pressed() else ("hover" if b.is_hovered() else "normal")
+		placa.draw_style_box(estilos[e], Rect2(Vector2.ZERO, placa.size)))
+	for sinal in [b.mouse_entered, b.mouse_exited, b.button_down, b.button_up]:
+		(sinal as Signal).connect(placa.queue_redraw)
+	b.add_child(placa)
+	var xi: IconeInterface = IconeInterface.novo("fechar", TemaAfterkin.TEXTO_FRACO, LADO_X)
+	xi.name = "X"
+	xi.size = Vector2(LADO_X, LADO_X)
+	xi.position = Vector2.ONE * (PLACA - LADO_X) * 0.5
+	placa.add_child(xi)
+	return b

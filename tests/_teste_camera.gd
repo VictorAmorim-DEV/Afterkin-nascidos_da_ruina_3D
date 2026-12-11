@@ -58,14 +58,14 @@ func rodar() -> void:
 	root.add_child(mon)
 	await frames(2)
 	checa(not mon.visible, "monitor começa escondido")
-	_acao("monitor_desempenho")
-	checa(mon.visible, "Ctrl+F7 mostra o monitor")
+	mon.alternar()                                     # C4: sem atalho próprio, abre pelo painel DEV
+	checa(mon.visible, "o monitor aparece")
 	await frames(20)
 	var t: String = mon.texto()
 	for parte in ["FPS:", "Frame:", "Objetos:", "Draw calls:", "RAM:", "VRAM:", "Jogador:"]:
 		checa(t.contains(parte), "monitor mostra \"%s\"" % parte)
-	_acao("monitor_desempenho")
-	checa(not mon.visible, "Ctrl+F7 de novo esconde")
+	mon.alternar()
+	checa(not mon.visible, "e some de novo")
 
 
 func _acao(acao: String) -> void:

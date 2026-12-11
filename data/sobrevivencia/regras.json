@@ -400,6 +400,8 @@
 		"vel_max": 0.35,
 		"vida": 10.0,
 		"fome": 10.0,
+		"sede": 10.0,
+		"_sede": "PROVISÓRIO (C4, 11/12/2026): sem valor aprovado; igual à fome (+10 × mult). Só o vampiro: o infectado ainda é humano e mata a sede com água.",
 		"fresco_h": 1.0
 	},
 	"rachar": {

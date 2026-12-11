@@ -101,7 +101,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if evento.is_action_pressed("diagnostico") and Dev.ativo():
+	if eh_diag_audio(evento) and Dev.ativo():
 		alternar_diag_audio()
 		get_viewport().set_input_as_handled()
 		return
@@ -163,6 +163,16 @@ func abrir_cena_teste() -> void:
 ## A música fica num player filho direto da raiz (não do menu): com o player aninhado, fechar o jogo à força deixa a
 ## reprodução presa no servidor de áudio (aviso de vazamento da Godot 4.7). O menu o libera ao sair.
 ## DEV: liga/desliga o diagnóstico de áudio no canto da tela (só em build de depuração).
+## Desde a C4 a tecla é fixa (Ctrl+F8, só aqui no menu): o diagnóstico do personagem saiu dos controles e abre
+## pelo painel DEV da partida. Não é remapeável e não aparece na lista de controles.
+static func eh_diag_audio(evento: InputEvent) -> bool:
+	if not (evento is InputEventKey):
+		return false
+	var k: InputEventKey = evento
+	return k.pressed and not k.echo and k.physical_keycode == KEY_F8 and k.ctrl_pressed and not k.shift_pressed and not k.alt_pressed
+
+
+
 func alternar_diag_audio() -> void:
 	if diag_audio == null:
 		diag_audio = TemaAfterkin.rotulo("", TemaAfterkin.FONTE_PEQUENA - 1, Color(TemaAfterkin.TEXTO, 0.85))

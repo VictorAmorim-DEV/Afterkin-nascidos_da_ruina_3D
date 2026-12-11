@@ -71,8 +71,8 @@ func _comer() -> void:
 	UsoItens.usar(d, _slot(d, "comida"))
 	checa(d.fome == 100.0 and d.inventario.contar("comida") == 0, "fome não passa de 100 (o 2D deixa comer cheio)")
 	var inf := _novo([["comida", 1]])
-	inf.doenca = Infeccao.nova()
-	inf.doenca["horas"] = 30.0                    # passou 18 h: Fome
+	inf.condicoes.assign([Infeccao.nova()])
+	Condicoes.primeira(inf)["horas"] = 30.0                    # passou 18 h: Fome
 	inf.fome = 20.0
 	UsoItens.usar(inf, 0)
 	checa(perto(inf.fome, 37.5, 0.001), "infectado na Fome: a comida sacia metade (+17,5)")
@@ -89,7 +89,7 @@ func _beber() -> void:
 	s.sede = 10.0
 	s.sorteador = _sempre
 	UsoItens.usar(s, 0)
-	checa(s.incubacao_h >= 2.0 and s.incubacao_h <= 5.0 and s.doenca.is_empty(), "água suja contaminada: incuba 2–5 h, sem aviso na hora")
+	checa(s.incubacao_h >= 2.0 and s.incubacao_h <= 5.0 and Condicoes.primeira(s).is_empty(), "água suja contaminada: incuba 2–5 h, sem aviso na hora")
 	checa(s.inventario.contar("garrafa") == 1, "água suja também devolve a garrafa")
 	var cheia := _novo([["agua_limpa", 1]])
 	cheia.sede = 99.0
@@ -143,54 +143,54 @@ func _remedios() -> void:
 	checa(perto(b.vida, 85.0, 0.001), "com Tratar ferimentos: +35")
 	var a := _novo([["antibiotico", 3]])
 	checa(not bool(UsoItens.usar(a, 0)["ok"]) and a.inventario.contar("antibiotico") == 3, "antibiótico saudável: não gasta")
-	a.doenca = Doencas.nova("Disenteria")
+	a.condicoes.assign([Doencas.nova("Disenteria")])
 	UsoItens.usar(a, 0)
-	checa(a.doenca.is_empty() and a.inventario.contar("antibiotico") == 2, "antibiótico cura a disenteria")
-	a.doenca = Doencas.nova("Leptospirose")
+	checa(Condicoes.primeira(a).is_empty() and a.inventario.contar("antibiotico") == 2, "antibiótico cura a disenteria")
+	a.condicoes.assign([Doencas.nova("Leptospirose")])
 	UsoItens.usar(a, _slot(a, "antibiotico"))
-	checa(a.doenca.is_empty() and a.inventario.contar("antibiotico") == 0, "leptospirose: dois antibióticos curam")
+	checa(Condicoes.primeira(a).is_empty() and a.inventario.contar("antibiotico") == 0, "leptospirose: dois antibióticos curam")
 	var l := _novo([["antibiotico", 1]])
-	l.doenca = Doencas.nova("Leptospirose")
-	l.doenca["horas"] = 20.0
+	l.condicoes.assign([Doencas.nova("Leptospirose")])
+	Condicoes.primeira(l)["horas"] = 20.0
 	UsoItens.usar(l, 0)
-	checa(perto(float(l.doenca["horas"]), 32.0, 0.001), "leptospirose com 1 antibiótico: alivia 12 h")
+	checa(perto(float(Condicoes.primeira(l)["horas"]), 32.0, 0.001), "leptospirose com 1 antibiótico: alivia 12 h")
 	var f := _novo([["antibiotico", 1]])
-	f.doenca = Doencas.nova("Febre da carniça")
+	f.condicoes.assign([Doencas.nova("Febre da carniça")])
 	UsoItens.usar(f, 0)
-	checa(f.doenca.is_empty(), "antibiótico cura a febre da carniça")
+	checa(Condicoes.primeira(f).is_empty(), "antibiótico cura a febre da carniça")
 	var v := _novo([["antibiotico", 1], ["antidoto", 2], ["soro_contencao", 1]])
-	v.doenca = Infeccao.nova()
-	v.doenca["horas"] = 40.0
+	v.condicoes.assign([Infeccao.nova()])
+	Condicoes.primeira(v)["horas"] = 40.0
 	UsoItens.usar(v, 0)
-	checa(Infeccao.ativa(v) and perto(float(v.doenca["horas"]), 46.0, 0.001), "antibiótico só retarda a infecção (+6 h)")
+	checa(Infeccao.ativa(v) and perto(float(Condicoes.primeira(v)["horas"]), 46.0, 0.001), "antibiótico só retarda a infecção (+6 h)")
 	UsoItens.usar(v, _slot(v, "soro_contencao"))
-	checa(perto(float(v.doenca["pausa_h"]), 6.0, 0.001), "soro de contenção segura 6 h")
+	checa(perto(float(Condicoes.primeira(v)["pausa_h"]), 6.0, 0.001), "soro de contenção segura 6 h")
 	v.passar_horas(4.0, false)
-	checa(perto(float(v.doenca["horas"]), 46.0, 0.001), "com o soro, a infecção não anda")
+	checa(perto(float(Condicoes.primeira(v)["horas"]), 46.0, 0.001), "com o soro, a infecção não anda")
 	UsoItens.usar(v, _slot(v, "antidoto"))
-	checa(v.doenca.is_empty() and v.inventario.contar("antidoto") == 1, "antídoto na Marca: cura")
-	v.doenca = Infeccao.nova()
-	v.doenca["horas"] = 20.0                      # passou 28 h: Sede
+	checa(Condicoes.primeira(v).is_empty() and v.inventario.contar("antidoto") == 1, "antídoto na Marca: cura")
+	v.condicoes.assign([Infeccao.nova()])
+	Condicoes.primeira(v)["horas"] = 20.0                      # passou 28 h: Sede
 	checa(not bool(UsoItens.usar(v, _slot(v, "antidoto"))["ok"]) and v.inventario.contar("antidoto") == 1, "antídoto na Sede sem Cirurgia: recusa")
 	v.habilidades.append("cirurgia")
 	v.sorteador = _sempre
 	UsoItens.usar(v, _slot(v, "antidoto"))
-	checa(v.doenca.is_empty() and v.inventario.contar("antidoto") == 0, "na Sede com Cirurgia de campo: tratamento (50%) deu certo")
+	checa(Condicoes.primeira(v).is_empty() and v.inventario.contar("antidoto") == 0, "na Sede com Cirurgia de campo: tratamento (50%) deu certo")
 	var q := _novo([["antidoto", 1]])
 	q.habilidades.append("cirurgia")
-	q.doenca = Infeccao.nova()
-	q.doenca["horas"] = 20.0
+	q.condicoes.assign([Infeccao.nova()])
+	Condicoes.primeira(q)["horas"] = 20.0
 	UsoItens.usar(q, 0)
 	checa(Infeccao.ativa(q) and q.sequela_h == 72.0 and q.vida_max == 90.0, "tratamento falhou: antídoto perdido e sequela (vida máx. −10 por 72 h)")
-	q.doenca["horas"] = 5.0
+	Condicoes.primeira(q)["horas"] = 5.0
 	q.inventario.adicionar_parcial("antidoto", 1)
 	checa(not bool(UsoItens.avaliar(q, 0)["pode"]), "no Limiar nada cura")
 	var s := _novo([["soro", 1]])
-	s.doenca = Doencas.nova("Disenteria")
-	s.doenca["horas"] = 20.0
+	s.condicoes.assign([Doencas.nova("Disenteria")])
+	Condicoes.primeira(s)["horas"] = 20.0
 	s.sede = 100.0
 	UsoItens.usar(s, 0)
-	checa(perto(float(s.doenca["horas"]), 10.0, 0.001) and s.inventario.contar("garrafa") == 1, "soro com disenteria: corta pela metade e devolve a garrafa (mesmo sem sede)")
+	checa(perto(float(Condicoes.primeira(s)["horas"]), 10.0, 0.001) and s.inventario.contar("garrafa") == 1, "soro com disenteria: corta pela metade e devolve a garrafa (mesmo sem sede)")
 	var k := _novo([["kit_cirurgico", 1]])
 	k.vida = 30.0
 	checa(not bool(UsoItens.avaliar(k, 0)["pode"]), "kit cirúrgico sem Cirurgia de campo: recusa")
@@ -249,13 +249,13 @@ func _sono() -> void:
 	checa(Sono.dormir(d, rel, true).contains("perigo") and d.descanso == 50.0, "com perigo por perto não dorme")
 	var doente := _novo()
 	doente.descanso = 10.0
-	doente.doenca = Doencas.nova("Disenteria")
-	doente.doenca["horas"] = 2.0
+	doente.condicoes.assign([Doencas.nova("Disenteria")])
+	Condicoes.primeira(doente)["horas"] = 2.0
 	doente.incubacao_h = -1.0
 	var rel2 := Relogio.new()
 	rel2.tempo_passou.connect(func(h: float, p: bool) -> void: doente.passar_horas(h, p))
 	Sono.dormir(doente, rel2, false)
-	checa(not doente.doenca.is_empty() and perto(float(doente.doenca["horas"]), 0.05, 0.001), "dormindo a doença anda, mas não se resolve")
+	checa(not Condicoes.primeira(doente).is_empty() and perto(float(Condicoes.primeira(doente)["horas"]), 0.05, 0.001), "dormindo a doença anda, mas não se resolve")
 	var c := _novo()
 	c.descanso = 30.0
 	checa(Sono.descansar(c, false) != "" and c.descansando, "deitar para descansar")
@@ -271,18 +271,18 @@ func _doencas() -> void:
 	var avisos: Array = []
 	d.aviso.connect(func(t: String) -> void: avisos.append(t))
 	d.passar_horas(2.5, false)
-	checa(str(d.doenca.get("tipo", "")) == "Disenteria" and d.incubacao_h < 0.0, "incubação acabou: disenteria")
+	checa(str(Condicoes.primeira(d).get("tipo", "")) == "Disenteria" and d.incubacao_h < 0.0, "incubação acabou: disenteria")
 	checa(avisos.any(func(t: String) -> bool: return t.contains("contaminada")), "o aviso é o sintoma")
 	d.passar_horas(1.0, false)
-	checa(int(d.doenca["estagio"]) == 1 and perto(d.sintoma(4), 1.6, 0.001), "disenteria 1 h: estágio 1 (sede ×1,6)")
+	checa(int(Condicoes.primeira(d)["estagio"]) == 1 and perto(d.sintoma(4), 1.6, 0.001), "disenteria 1 h: estágio 1 (sede ×1,6)")
 	d.passar_horas(3.0, false)
-	checa(int(d.doenca["estagio"]) == 2 and perto(d.sintoma(4), 2.0, 0.001) and perto(d.sintoma(0), 0.8, 0.001), "3 h: platô do estágio 2 (sede ×2, fôlego −20%)")
+	checa(int(Condicoes.primeira(d)["estagio"]) == 2 and perto(d.sintoma(4), 2.0, 0.001) and perto(d.sintoma(0), 0.8, 0.001), "3 h: platô do estágio 2 (sede ×2, fôlego −20%)")
 	d.passar_horas(40.0, false)
-	checa(d.doenca.is_empty() and not d.morto, "a disenteria passa sozinha")
+	checa(Condicoes.primeira(d).is_empty() and not d.morto, "a disenteria passa sozinha")
 	var l := _novo()
-	l.doenca = Doencas.nova("Leptospirose")
+	l.condicoes.assign([Doencas.nova("Leptospirose")])
 	l.passar_horas(37.0, false)
-	checa(int(l.doenca["estagio"]) == 3 and perto(l.sintoma(3), 0.12, 0.001) and perto(l.sintoma(1), 0.85, 0.001), "leptospirose grave: perde vida (0,12/s) e anda mais devagar")
+	checa(int(Condicoes.primeira(l)["estagio"]) == 3 and perto(l.sintoma(3), 0.12, 0.001) and perto(l.sintoma(1), 0.85, 0.001), "leptospirose grave: perde vida (0,12/s) e anda mais devagar")
 	var vel_antes: float = _novo().fator_velocidade()
 	checa(perto(l.fator_velocidade(), vel_antes * 0.85, 0.001), "a velocidade do corpo sente o sintoma")
 	l.fome = 100.0
@@ -292,29 +292,29 @@ func _doencas() -> void:
 	checa(perto(vida0 - l.vida, 0.12, 0.001), "a perda de vida corre em segundos reais")
 	l.sorteador = _sempre
 	l.passar_horas(20.0, false)
-	checa(l.morto and l.doenca.is_empty(), "leptospirose sem tratamento: 70% de morte (sorteado)")
+	checa(l.morto and Condicoes.primeira(l).is_empty(), "leptospirose sem tratamento: 70% de morte (sorteado)")
 	var r := _novo()
-	r.doenca = Doencas.nova("Leptospirose")
+	r.condicoes.assign([Doencas.nova("Leptospirose")])
 	r.passar_horas(49.0, false)
-	checa(not r.morto and r.doenca.is_empty(), "ou o organismo resiste (30%)")
+	checa(not r.morto and Condicoes.primeira(r).is_empty(), "ou o organismo resiste (30%)")
 	var f := _novo()
-	f.doenca = Doencas.nova("Febre da carniça")
-	checa(float(f.doenca["total"]) == 72.0, "febre da carniça: 3 dias")
+	f.condicoes.assign([Doencas.nova("Febre da carniça")])
+	checa(float(Condicoes.primeira(f)["total"]) == 72.0, "febre da carniça: 3 dias")
 	f.passar_horas(73.0, false)
 	checa(f.morto and f.causa_morte() != "", "ignorada, a febre da carniça mata")
 	var c := _novo()
 	c.sorteador = _sempre
-	checa(Doencas.infectar(c, "rat") and str(c.doenca["tipo"]) == "Leptospirose", "mordida de rato: leptospirose")
+	checa(Doencas.infectar(c, "rat") and str(Condicoes.primeira(c)["tipo"]) == "Leptospirose", "mordida de rato: leptospirose")
 	var z := _novo()
 	z.sorteador = _sempre
-	checa(Doencas.infectar(z, "zombie") and str(z.doenca["tipo"]) == "Febre da carniça", "mordida de zumbi: febre da carniça")
+	checa(Doencas.infectar(z, "zombie") and str(Condicoes.primeira(z)["tipo"]) == "Febre da carniça", "mordida de zumbi: febre da carniça")
 	var n := _novo()
-	checa(not Doencas.infectar(n, "rat") and n.doenca.is_empty(), "sem azar, não pega nada")
+	checa(not Doencas.infectar(n, "rat") and Condicoes.primeira(n).is_empty(), "sem azar, não pega nada")
 	var pul := _novo()
-	pul.doenca = Doencas.nova("Disenteria")
-	pul.doenca["horas"] = 1.0
+	pul.condicoes.assign([Doencas.nova("Disenteria")])
+	Condicoes.primeira(pul)["horas"] = 1.0
 	pul.passar_horas(5.0, true)
-	checa(not pul.doenca.is_empty(), "tempo pulado: a doença não se resolve")
+	checa(not Condicoes.primeira(pul).is_empty(), "tempo pulado: a doença não se resolve")
 
 
 func _infeccao_e_sangue() -> void:
@@ -327,12 +327,12 @@ func _infeccao_e_sangue() -> void:
 	d.fome = 50.0
 	Sangue.beber(d, "corpo")
 	checa(d.sangue_forca == 0.3 and d.sangue_t == 4.0 and d.fome == 60.0, "sangue de corpo na Fome: força +30% por 4 h, fome +10")
-	checa(perto(float(d.doenca["horas"]), 32.0, 0.001), "e adianta a infecção 3 h")
+	checa(perto(float(Condicoes.primeira(d)["horas"]), 32.0, 0.001), "e adianta a infecção 3 h")
 	d.passar_horas(12.0, false)
 	checa(Infeccao.estagio(d) == 2 and Infeccao.sol(d) == 0.6 and Infeccao.olhos_mudados(d), "Sede: o sol queima (0,6) e os olhos mudam")
 	checa(d.sangue_t == 0.0 and d.sangue_forca == 0.0, "o efeito do sangue passou")
 	Infeccao.morder(d)
-	checa(perto(float(d.doenca["horas"]), 14.0, 0.001), "mordida nova adianta 6 h")
+	checa(perto(float(Condicoes.primeira(d)["horas"]), 14.0, 0.001), "mordida nova adianta 6 h")
 	d.passar_horas(8.0, false)
 	checa(Infeccao.no_limiar(d) and perto(d.sintoma(3), 0.08, 0.001), "Limiar: perde vida sem sangue")
 	Sangue.beber(d, "bicho")
@@ -394,8 +394,8 @@ func _especies_e_sol() -> void:
 
 func _serializacao() -> void:
 	var d := _novo([["agua_limpa", 1]])
-	d.doenca = Infeccao.nova()
-	d.doenca["pausa_h"] = 3.0
+	d.condicoes.assign([Infeccao.nova()])
+	Condicoes.primeira(d)["pausa_h"] = 3.0
 	d.incubacao_h = 2.5
 	d.sangue_t = 2.0
 	d.sangue_forca = 0.3
@@ -406,7 +406,7 @@ func _serializacao() -> void:
 	checa(JSON.parse_string(JSON.stringify(dic)) is Dictionary, "o estado da sobrevivência vira JSON")
 	var c := PersonagemDados.new()
 	c.de_dict(JSON.parse_string(JSON.stringify(dic)) as Dictionary)
-	checa(Infeccao.ativa(c) and float(c.doenca["pausa_h"]) == 3.0 and c.incubacao_h == 2.5, "volta: infecção, soro e incubação")
+	checa(Infeccao.ativa(c) and float(Condicoes.primeira(c)["pausa_h"]) == 3.0 and c.incubacao_h == 2.5, "volta: infecção, soro e incubação")
 	checa(c.sangue_t == 2.0 and c.sequela_h == 10.0 and c.vida_max == 90.0 and c.habilidades == ["cirurgia"] and c.sol == 12.0, "volta: sangue, sequela, habilidades e sol")
 	checa(not c.dormindo and not c.descansando, "dormindo/descansando não vão para o save (são do corpo)")
 	var f := FogueiraDados.montada()

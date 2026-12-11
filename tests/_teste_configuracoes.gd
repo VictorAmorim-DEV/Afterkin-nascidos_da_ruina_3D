@@ -27,6 +27,7 @@ func rodar() -> void:
 	await frames(4)
 	var cfg: PainelConfiguracoes = await _abrir_pelo_menu(menu)
 	await _navegacao(cfg)
+	_botao_fechar(cfg)
 	await _jogo(cfg, menu)
 	await _audio(cfg, menu)
 	await _graficos(cfg)
@@ -545,3 +546,15 @@ func _clique_em(p: Vector2) -> void:
 ## Clique no centro, em coordenadas de tela (a tela de configurações é ampliada pela escala da interface).
 func _clicar(c: Control) -> void:
 	await _clique_em(c.get_global_transform_with_canvas() * (c.size * 0.5))
+
+
+## O X de fechar (como o do Diário): área 40x40, quadrado visível 30x30 no meio, X centrado no quadrado.
+func _botao_fechar(cfg: PainelConfiguracoes) -> void:
+	var b: Button = cfg.find_child("Fechar", true, false)
+	var placa: Control = b.get_node("Placa")
+	var x: Control = placa.get_node("X")
+	var cb: Vector2 = b.get_global_rect().get_center()
+	var cp: Vector2 = placa.get_global_rect().get_center()
+	var cx: Vector2 = x.get_global_rect().get_center()
+	checa(b.size == Vector2(40, 40) and placa.size == Vector2(30, 30) and cb.distance_to(cp) < 0.6 and cp.distance_to(cx) < 0.6,
+		"configurações: X de fechar com quadrado 30x30 no meio da área 40x40 e o X centrado nele (%s %s %s)" % [cb, cp, cx])

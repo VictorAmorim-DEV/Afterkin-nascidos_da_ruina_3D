@@ -6,6 +6,7 @@ extends RefCounted
 ## Beber sangue: o jeito de ceder à infecção. Na Marca não dá; da Fome em diante dá força (e, da Sede em diante,
 ## velocidade) por algumas horas de jogo, e no Limiar segura a perda de vida. Cada gole adianta a infecção.
 ## Fontes: bicho (meio efeito, +1 h), corpo fresco (inteiro, +3 h) e pessoa viva (dobrado, +6 h).
+## Fome +10 × fonte para todos; sede +10 × fonte só para o vampiro (valor provisório, C4). Não mexe no sol.
 
 
 static func r() -> Dictionary:
@@ -36,8 +37,11 @@ static func beber(d: PersonagemDados, fonte: String) -> String:
 	d.sangue_t = maxf(d.sangue_t, float(ef[2]) * mult)
 	d.vida = minf(d.vida_max, d.vida + float(r()["vida"]) * mult)
 	d.fome = minf(100.0, d.fome + float(r()["fome"]) * mult)
-	if Infeccao.ativa(d):
-		d.doenca["horas"] = maxf(0.01, float(d.doenca["horas"]) - float(f["avanco_h"]))
+	if d.raca == "vampire":                      # o sangue é a fome e a sede do vampiro (a água não serve mais)
+		d.sede = minf(100.0, d.sede + float(r()["sede"]) * mult)
+	var inf: Dictionary = Infeccao.entrada(d)
+	if not inf.is_empty():
+		inf["horas"] = maxf(0.01, float(inf["horas"]) - float(f["avanco_h"]))
 	return {"bicho": "Você bebe o sangue. Pouco, mas a fraqueza passa.",
 		"corpo": "Você bebe o sangue. Ainda está morno. A força volta inteira.",
 		"pessoa": "Você crava os dentes e bebe o sangue. Nunca se sentiu tão forte."}[fonte]

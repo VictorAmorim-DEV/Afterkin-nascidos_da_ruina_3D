@@ -18,7 +18,7 @@
 [ext_resource type="Script" path="res://mundo3d/interativos/item_no_chao_3d.gd" id="16"]
 [ext_resource type="Script" path="res://ui/hud/hud_jogo.gd" id="17"]
 [ext_resource type="Script" path="res://mundo3d/interativos/conteiner_3d.gd" id="18"]
-[ext_resource type="Script" path="res://ui/telas/inventario/ferramentas_dev_inventario.gd" id="19"]
+[ext_resource type="Script" path="res://ui/telas/dev/painel_dev.gd" id="19"]
 [ext_resource type="Script" path="res://ui/telas/diario/tela_diario.gd" id="20"]
 
 [node name="TesteCinza" type="Node3D"]
@@ -48,9 +48,6 @@ script = ExtResource("8")
 [node name="TelaInventario" type="CanvasLayer" parent="."]
 script = ExtResource("9")
 
-[node name="FerramentasDevInventario" type="CanvasLayer" parent="."]
-script = ExtResource("19")
-
 [node name="TelaDiario" type="CanvasLayer" parent="."]
 script = ExtResource("20")
 
@@ -66,6 +63,9 @@ Experimente a cama"
 
 [node name="InteracaoTeste" type="CanvasLayer" parent="."]
 script = ExtResource("11")
+
+[node name="PainelDev" type="CanvasLayer" parent="."]
+script = ExtResource("19")
 
 [node name="Sobrevivencia" type="Node3D" parent="."]
 

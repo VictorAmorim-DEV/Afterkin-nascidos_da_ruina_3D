@@ -56,12 +56,12 @@ static func usar(d: PersonagemDados, i: int, ctx: Dictionary = {}) -> Dictionary
 			d.beber(float(c["sede"]), float(c["chance_doenca"]), str(c["de_onde"]))
 			msg = _devolver(inv, c, ctx)
 		"soro":
-			var disenteria: bool = str(d.doenca.get("tipo", "")) == "Disenteria"
+			var disenteria: Dictionary = Condicoes.de(d, "Disenteria")   # age só na disenteria
 			inv.retirar(i, 1)
 			d.sede = minf(100.0, d.sede + float(c["sede"]))
 			var no_chao: String = _devolver(inv, c, ctx)
-			if disenteria:
-				d.doenca["horas"] = maxf(0.05, float(d.doenca["horas"]) * 0.5)
+			if not disenteria.is_empty():
+				disenteria["horas"] = maxf(0.05, float(disenteria["horas"]) * 0.5)
 				msg = "O soro repõe o que a disenteria levou. Ela vai passar mais cedo."
 			else:
 				msg = "Você bebeu o soro caseiro."
@@ -83,7 +83,8 @@ static func usar(d: PersonagemDados, i: int, ctx: Dictionary = {}) -> Dictionary
 		"soro_contencao":
 			inv.retirar(i, 1)
 			var pausa: float = float(Infeccao.r()["pausa_soro_h"])
-			d.doenca["pausa_h"] = maxf(float(d.doenca.get("pausa_h", 0.0)), pausa)
+			var inf: Dictionary = Infeccao.entrada(d)
+			inf["pausa_h"] = maxf(float(inf.get("pausa_h", 0.0)), pausa)
 			msg = "O soro desce queimando. A febre para de subir: a infecção está segura por %d horas." % int(pausa)
 		"cirurgia":
 			inv.retirar(i, 1)
@@ -120,28 +121,42 @@ static func _cura_bandagem(d: PersonagemDados, c: Dictionary) -> float:
 
 
 ## Antibiótico (2D): leptospirose pede 2 para curar (1 só alivia 12 h); disenteria e febre da carniça curam;
-## a infecção vampírica só retarda (+6 h).
+## a infecção vampírica só retarda (+6 h). Cada dose age numa condição só (alvo_antibiotico).
 static func _antibiotico(d: PersonagemDados, i: int, c: Dictionary) -> String:
 	var inv: Inventario = d.inventario
 	inv.retirar(i, 1)
-	var tipo: String = str(d.doenca["tipo"])
-	if Infeccao.ativa(d):
-		Doencas.aliviar(d, float(c["alivio_h"]))
+	var alvo: Dictionary = alvo_antibiotico(d)
+	var tipo: String = str(alvo["tipo"])
+	if Condicoes.categoria(alvo) == Condicoes.INFECCAO:
+		Doencas.aliviar(alvo, float(c["alivio_h"]))
 		return "O antibiótico só retardou a infecção (+6h). Ela não se cura assim."
 	var def: Dictionary = RegrasSobrevivencia.doenca(tipo)
 	var precisa: int = int(def.get("antibioticos_cura", 1))
 	if precisa >= 2:
 		if inv.contar("antibiotico") >= precisa - 1:
 			inv.remover("antibiotico", precisa - 1)
-			d.doenca = {}
+			Condicoes.remover(d, tipo)
 			return "Dois antibióticos eliminaram a leptospirose."
-		Doencas.aliviar(d, float(c["alivio_leptospirose_h"]))
+		Doencas.aliviar(alvo, float(c["alivio_leptospirose_h"]))
 		return "Um antibiótico reduziu os sintomas e prolongou o prazo em 12h."
 	if def.is_empty():
-		Doencas.aliviar(d, float(c["alivio_h"]))
+		Doencas.aliviar(alvo, float(c["alivio_h"]))
 		return "O antibiótico aliviou um pouco (+6h)."
-	d.doenca = {}
+	Condicoes.remover(d, tipo)
 	return "O antibiótico curou a %s." % tipo.to_lower()
+
+
+## Em que condição a dose age (PROVISÓRIO, C4; aguarda a decisão do Victor): a doença comum mais perto do fim
+## (menos horas restando; empate, a mais antiga). Sem doença comum, a infecção vampírica (só retarda), se ela ainda
+## aceita remédio. Com uma condição só, é sempre ela, como no 2D. {} = nada em que agir.
+static func alvo_antibiotico(d: PersonagemDados) -> Dictionary:
+	var alvo: Dictionary = {}
+	for x in Condicoes.doencas(d):
+		if alvo.is_empty() or float(x["horas"]) < float(alvo["horas"]):
+			alvo = x
+	if alvo.is_empty() and Infeccao.ativa(d) and not Infeccao.no_limiar(d):
+		alvo = Infeccao.entrada(d)
+	return alvo
 
 
 ## Por que não dá para usar ("" = dá). Mesmas recusas do 2D; nada é gasto quando recusa.
@@ -154,16 +169,16 @@ static func _motivo(d: PersonagemDados, i: int, id: String, c: Dictionary, ctx: 
 			if m != "":
 				return m
 		"soro":
-			var m2: String = d.motivo_nao_beber(str(d.doenca.get("tipo", "")) == "Disenteria")
+			var m2: String = d.motivo_nao_beber(Condicoes.tem(d, "Disenteria"))
 			if m2 != "":
 				return m2
 		"curativo":
 			if d.vida >= d.vida_max:
 				return "Você não está ferido."
 		"antibiotico":
-			if d.doenca.is_empty():
+			if not Condicoes.alguma(d):
 				return "Você não possui uma doença ativa."
-			if Infeccao.no_limiar(d):
+			if alvo_antibiotico(d).is_empty():
 				return "O antibiótico não faz mais nada. A infecção passou do ponto."
 		"antidoto":
 			if not Infeccao.ativa(d):

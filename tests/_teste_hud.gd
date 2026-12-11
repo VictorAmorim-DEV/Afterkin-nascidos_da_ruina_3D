@@ -55,7 +55,7 @@ func _estado() -> void:
 	var t2: String = _textos(EstadoHud.condicoes(inf))
 	checa(t2.contains("estágio") and t2.contains("h"), "com Diagnóstico: estágio e horas (\"%s\")" % t2)
 	var lep := _novo()
-	lep.doenca = Doencas.nova("Leptospirose")
+	lep.condicoes.assign([Doencas.nova("Leptospirose")])
 	checa(_textos(EstadoHud.condicoes(lep)) == "Leptospirose", "doença comum: só o nome")
 	var c := _novo()
 	c.calor_alvo = 5.0
@@ -115,26 +115,27 @@ func _mapa() -> void:
 
 
 func _controles() -> void:
-	# arquivo antigo (F3 = monitor) recebe as teclas novas uma vez e passa à versão 2
+	# arquivo antigo (F3 = painel DEV) recebe as teclas novas uma vez e passa à versão 2 (C4: o exemplo era o monitor,
+	# que saiu dos controles; o painel e os gráficos seguem a mesma migração)
 	var cfg := ConfigFile.new()
-	cfg.set_value("controles", "monitor_desempenho", {"tecla": KEY_F3})
+	cfg.set_value("controles", "painel_dev", {"tecla": KEY_F3})
 	cfg.set_value("controles", "move_up", {"tecla": KEY_UP})
 	cfg.save(Controles.arquivo)
 	Controles._carregado = false
 	Controles.iniciar()
-	var mon: InputEventKey = Controles.evento("monitor_desempenho") as InputEventKey
+	var mon: InputEventKey = Controles.evento("painel_dev") as InputEventKey
 	var cima: InputEventKey = Controles.evento("move_up") as InputEventKey
-	checa(mon != null and mon.physical_keycode == KEY_F7 and mon.ctrl_pressed and cima.physical_keycode == KEY_UP,
-		"arquivo antigo: monitor vai para Ctrl+F7, as outras trocas do jogador ficam")
+	checa(mon != null and mon.physical_keycode == KEY_F5 and mon.ctrl_pressed and cima.physical_keycode == KEY_UP,
+		"arquivo antigo: painel DEV vai para Ctrl+F5, as outras trocas do jogador ficam")
 	cfg.set_value("meta", "versao_teclas", 2)
-	cfg.set_value("controles", "diagnostico", {"tecla": KEY_F8})
+	cfg.set_value("controles", "graficos", {"tecla": KEY_F6})
 	cfg.set_value("controles", "atalho_1", {"tecla": KEY_Z})
 	cfg.save(Controles.arquivo)
 	Controles._carregado = false
 	Controles.iniciar()
-	var dg: InputEventKey = Controles.evento("diagnostico") as InputEventKey
-	checa(dg.physical_keycode == KEY_F8 and dg.ctrl_pressed and (Controles.evento("atalho_1") as InputEventKey).physical_keycode == KEY_Z,
-		"arquivo da versão 2: F8 (parar do editor) vira Ctrl+F8; o atalho trocado pelo jogador fica")
+	var dg: InputEventKey = Controles.evento("graficos") as InputEventKey
+	checa(dg.physical_keycode == KEY_F6 and dg.ctrl_pressed and (Controles.evento("atalho_1") as InputEventKey).physical_keycode == KEY_Z,
+		"arquivo da versão 2: F6 (rodar cena do editor) vira Ctrl+F6; o atalho trocado pelo jogador fica")
 	var lido := ConfigFile.new()
 	lido.load(Controles.arquivo)
 	checa(int(lido.get_value("meta", "versao_teclas", 0)) == Controles.VERSAO_TECLAS, "o arquivo passou para a versão nova das teclas")
@@ -142,16 +143,13 @@ func _controles() -> void:
 	# DEV: só com build de depuração (forçado aqui)
 	var m := MonitorDesempenho.new()
 	root.add_child(m)
-	var ev := InputEventAction.new()
-	ev.action = "monitor_desempenho"
-	ev.pressed = true
 	var antes: bool = m.visible
 	Dev.forcar = 0
-	m._unhandled_input(ev)
-	checa(m.visible == antes, "versão comercial: Ctrl+F7 não abre o monitor")
+	m.alternar()
+	checa(m.visible == antes, "versão comercial: o monitor não abre (nem chamado direto)")
 	Dev.forcar = 1
-	m._unhandled_input(ev)
-	checa(m.visible != antes, "DEV: Ctrl+F7 abre o monitor")
+	m.alternar()
+	checa(m.visible != antes, "DEV: o monitor abre (pelo painel DEV, desde a C4)")
 	Dev.forcar = -1
 	checa(Dev.ativo() == OS.is_debug_build(), "sem forçar, DEV = build de depuração")
 	m.queue_free()
@@ -211,7 +209,7 @@ func _cena() -> void:
 	var dica: InteracaoTeste = cena.get_node("InteracaoTeste")
 	dica.aviso("Aviso de teste um.")
 	dica.aviso("Aviso de teste dois, mais comprido, para ocupar a largura.")
-	d.doenca = Doencas.nova("Leptospirose")          # pior caso: várias condições e equipamento com nome
+	d.condicoes.assign([Doencas.nova("Leptospirose")])          # pior caso: várias condições e equipamento com nome
 	d.sangue_t = 2.0
 	d.sequela_h = 2.0
 	d.inventario.adicionar_parcial("pistola", 1)
@@ -339,7 +337,7 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 		and itens == ["Experimente a água", "Experimente a fogueira", "Experimente a cama"] and obj.size.x < 300.0,
 		"objetivo de teste abaixo do relógio, compacto, com um item por linha %s" % str(itens))
 	# condições: perto das barras, com o mesmo texto de EstadoHud (as regras de conhecimento ficam lá)
-	d.doenca = Doencas.nova("Leptospirose")
+	d.condicoes.assign([Doencas.nova("Leptospirose")])
 	hud.atualizar_agora(d)
 	await frames(2)
 	var cond: Rect2 = (hud.raiz.get_node("Condicoes") as Control).get_global_rect()
@@ -350,7 +348,7 @@ func _revisao_hud(cena: Node, hud: HudJogo, d: PersonagemDados) -> void:
 	var esperado: Array = EstadoHud.condicoes(d).map(func(x: Dictionary) -> String: return str(x["texto"]))
 	checa(cond.position.x >= pers.end.x and cond.position.y < pers.end.y and textos == esperado and textos.has("Leptospirose") \
 		and not textos.any(func(t: String) -> bool: return t.contains("h")), "condições ao lado das barras, só o que o personagem sabe %s" % str(textos))
-	d.doenca = {}
+	d.condicoes.clear()
 	# barra de acesso rápido: ordem, teclas, estados
 	var br: BarraRapidaHud = hud.barra_rapida
 	var ids: Array = br.botoes.keys()

@@ -19,7 +19,7 @@ const GRUPOS: Array = [
 	["Habilidades", ["habilidade_1", "habilidade_2", "habilidade_3", "habilidade_4"]],
 	["Partida", ["salvar_rapido", "carregar_rapido"]],
 ]
-const GRUPO_DEV: Array = ["Desenvolvimento (DEV)", ["painel_dev", "graficos", "monitor_desempenho", "diagnostico"]]
+const GRUPO_DEV: Array = ["Desenvolvimento (DEV)", ["painel_dev", "graficos"]]
 ## Ação sem efeito ainda -> quando chega (o rótulo "em breve" mostra isto na dica).
 const FUTURAS: Dictionary = {
 	"attack": "Chega com o combate.", "morder": "Provisório: a ação ainda não tem efeito (infectados).",
